@@ -1,0 +1,6 @@
+SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Ingredient: Baking Powder (ING-016)
+Supplier: SUP-002
+Version: 1
+Ingredients: sodium bicarbonate, acid salts, rice starch.
+Allergen statement: none declared.

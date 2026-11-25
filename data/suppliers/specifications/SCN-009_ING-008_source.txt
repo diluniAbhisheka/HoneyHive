@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-006
+Ingredient: Peanut Paste (ING-008)
+Version: 1.0
+Ingredientes: cacahuetes. Alérgenos: contiene cacahuetes.

@@ -1,0 +1,21 @@
+﻿ingredient_id,ingredient_name,ingredient_type,declared_allergen_ids,supplier_id,data_status,notes
+ING-001,Wheat Flour,single,ALG-001,SUP-001,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-002,Granulated Sugar,single,,SUP-002,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-003,Salt,single,,SUP-002,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-004,Butter,single,ALG-002,SUP-003,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-005,Egg Powder,single,ALG-003,SUP-004,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-006,Cocoa Powder,single,,SUP-005,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-007,Chocolate Chips,compound,ALG-002;ALG-004,SUP-005,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-008,Peanut Paste,single,ALG-005,SUP-006,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-009,Almond Flour,single,ALG-006,SUP-006,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-010,Oat Flour,single,ALG-001,SUP-001,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-011,Sunflower Oil,single,,SUP-002,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-012,Palm Oil,single,,SUP-007,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-013,Soy Lecithin,single,ALG-004,SUP-004,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-014,Cream Filling,compound,ALG-002;ALG-004,SUP-008,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-015,Vanilla Flavouring,compound,,SUP-008,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-016,Baking Powder,compound,,SUP-002,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-017,Honey,single,,SUP-003,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-018,Sesame Seeds,single,ALG-007,SUP-006,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-019,Coconut Flakes,single,,SUP-007,SIMULATED,Illustrative only; check current supplier specification before production use.
+ING-020,Dried Fruit Mix,compound,ALG-008,SUP-008,SIMULATED,Illustrative only; check current supplier specification before production use.

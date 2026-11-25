@@ -1,0 +1,6 @@
+SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Ingredient: Chocolate Chips (ING-007)
+Supplier: SUP-005
+Version: 1
+Ingredients: sugar, cocoa, milk powder, lecithin.
+Contains milk.

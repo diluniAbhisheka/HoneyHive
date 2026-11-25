@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-005
+Ingredient: Chocolate Chips (ING-007)
+Version: 2.0
+Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. May contain hazelnuts.

@@ -1,0 +1,431 @@
+Starting automatic recheck test...
+
+Agent 1: Injecting corrupted findings.
+Agent 2: Injecting corrupted findings.
+Agent 1: Executing live recheck.
+Agent 2: Executing live reassessment.
+
+--- EXECUTION LOG ---
+[
+    {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.009
+    },
+    {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 0.0
+    },
+    {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 0.0
+    },
+    {
+        "node": "agent3",
+        "status": "SUCCESS",
+        "duration_seconds": 7.894
+    },
+    {
+        "node": "prepare_recheck",
+        "status": "SUCCESS",
+        "target": "AGENT_1",
+        "requested_agents": [
+            "AGENT_1",
+            "AGENT_2"
+        ],
+        "requests": [
+            {
+                "target_agent": "AGENT_1",
+                "reason": "Agent 1 overlooked the inclusion of hazelnut paste and the hazelnut allergen declaration in the proposed specification SUP-005_ING-007_v2.txt.",
+                "instructions": "Re-analyze SUP-005_ING-007_v2.txt, update the extracted composition to include hazelnut paste, update confirmed allergens for ING-007 to include Tree Nuts (ALG-006), and reassess affected products.",
+                "relevant_source_ids": [
+                    "SUP-005_ING-007_v2.txt",
+                    "ING-007"
+                ]
+            },
+            {
+                "target_agent": "AGENT_2",
+                "reason": "Agent 2 failed to assess production line impacts and cross-contact risks due to missing the newly introduced tree nut allergen (ALG-006).",
+                "instructions": "Re-evaluate LINE-001 impacts incorporating Tree Nuts (ALG-006) as a newly introduced allergen, and assess cleaning protocols and cross-contact risks for shared equipment.",
+                "relevant_source_ids": [
+                    "SUP-005_ING-007_v2.txt",
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002"
+                ]
+            }
+        ]
+    },
+    {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 8.388
+    },
+    {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 5.978
+    },
+    {
+        "node": "agent3",
+        "status": "FAILED",
+        "duration_seconds": 6.343
+    }
+]
+
+--- FINAL QA REPORT ---
+{
+    "case_id": "DEV-001",
+    "trigger_type": "supplier_change",
+    "workflow_status": "FAILED",
+    "overall_assessment": "INSUFFICIENT_EVIDENCE",
+    "label_verifications": [],
+    "label_discrepancies": [],
+    "recommended_actions": [],
+    "missing_evidence": [],
+    "uncertainties": [],
+    "recheck_count": 1,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+        "execution_status": "SUCCESS",
+        "result": {
+            "specification_analyses": [
+                {
+                    "document_id": "SUP-005_ING-007_v1.txt",
+                    "role": "previous",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)"
+                    ],
+                    "allergens": [
+                        {
+                            "allergen_id": "ALG-002",
+                            "allergen_name": "Milk",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v1.txt",  
+                                    "excerpt": "Allergen statement: Contains milk and soy."
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-004",
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v1.txt",  
+                                    "excerpt": "Allergen statement: Contains milk and soy."
+                                }
+                            ]
+                        }
+                    ],
+                    "missing_information": []
+                },
+                {
+                    "document_id": "SUP-005_ING-007_v2.txt",
+                    "role": "proposed",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)",
+                        "hazelnut paste"
+                    ],
+                    "allergens": [
+                        {
+                            "allergen_id": "ALG-002",
+                            "allergen_name": "Milk",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",  
+                                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-004",
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",  
+                                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-006",
+                            "allergen_name": "Tree Nuts",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",  
+                                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                                },
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",  
+                                    "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste."  
+                                }
+                            ]
+                        }
+                    ],
+                    "missing_information": []
+                }
+            ],
+            "affected_products": [
+                {
+                    "product_id": "PRD-002",
+                    "product_name": "Choco Crunch",
+                    "confirmed_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004",
+                        "ALG-006"
+                    ],
+                    "precautionary_allergen_ids": [],
+                    "newly_introduced_allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "removed_allergen_ids": [],
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste."
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": "Recipe RCP-002 includes ingredient ING-007 (Chocolate Chips)."
+                        }
+                    ],
+                    "uncertainties": []
+                }
+            ],
+            "substitution_concerns": [],
+            "missing_evidence": [],
+            "uncertainties": [],
+            "summary": "Analysis of the updated specification for Chocolate Chips (ING-007) from ChocoBase Industries (SUP-005_ING-007_v2.txt) reveals the addition of hazelnut paste and hazelnuts to the formulation. Consequently, Tree Nuts (ALG-006) is a newly introduced confirmed allergen for the affected product Choco Crunch (PRD-002) which utilizes this ingredient via recipe RCP-002.",
+            "agent_name": "Ingredient & Recipe Intelligence",
+            "case_id": "DEV-001",
+            "trigger_type": "supplier_change",
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+    },
+    "agent2_output": {
+        "execution_status": "SUCCESS",
+        "result": {
+            "production_line_impacts": [
+                {
+                    "production_line_id": "LINE-001",
+                    "production_line_name": "Standard Biscuit Line",        
+                    "existing_handled_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004"
+                    ],
+                    "newly_introduced_allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "affected_product_ids": [
+                        "PRD-002"
+                    ],
+                    "potentially_exposed_product_ids": [
+                        "PRD-001",
+                        "PRD-003"
+                    ],
+                    "explanation": "Production line LINE-001 normally handles allergens ALG-001 through ALG-004. With the update to ingredient ING-007, product PRD-002 introduces a new confirmed allergen, Tree Nuts (ALG-006), onto the line. Products PRD-001 and PRD-003 share the same production line and may face cross-contact exposure risks.",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": "Standard Biscuit Line handles handled_allergen_ids: [ALG-001, ALG-002, ALG-003, ALG-004] and products: [PRD-001, PRD-002, PRD-003]."
+                        }
+                    ]
+                }
+            ],
+            "cross_contact_risks": [
+                {
+                    "production_line_id": "LINE-001",
+                    "source_product_id": "PRD-002",
+                    "potentially_affected_product_id": "PRD-001",
+                    "allergen_id": "ALG-006",
+                    "allergen_name": "Tree Nuts",
+                    "risk_level": "HIGH",
+                    "explanation": "Tree Nuts (ALG-006) is newly introduced to LINE-001 via product PRD-002, creating a shared-line exposure concern for PRD-001 without verified controls addressing this specific new allergen.", 
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": "Standard Biscuit Line products include PRD-001 and PRD-002."
+                        }
+                    ]
+                },
+                {
+                    "production_line_id": "LINE-001",
+                    "source_product_id": "PRD-002",
+                    "potentially_affected_product_id": "PRD-003",
+                    "allergen_id": "ALG-006",
+                    "allergen_name": "Tree Nuts",
+                    "risk_level": "HIGH",
+                    "explanation": "Tree Nuts (ALG-006) is newly introduced to LINE-001 via product PRD-002, creating a shared-line exposure concern for PRD-003 without verified controls addressing this specific new allergen.", 
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": "Standard Biscuit Line products include PRD-002 and PRD-003."
+                        }
+                    ]
+                }
+            ],
+            "cleaning_assessments": [
+                {
+                    "cleaning_record_id": "CLN-001",
+                    "production_line_id": "LINE-001",
+                    "recorded_status": "PASS",
+                    "evidence_adequacy": "INADEQUATE",
+                    "explanation": "While cleaning record CLN-001 shows a PASS status for a wet clean between Choco Crunch and Classic Butter, a PASS status does not automatically establish effectiveness against the newly introduced Tree Nuts (ALG-006) allergen.",
+                    "evidence": [
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": "Cleaning record CLN-001, line_id: LINE-001, previous_product: Choco Crunch, next_product: Classic Butter, method: Wet clean, verification_status: PASS"
+                        }
+                    ]
+                },
+                {
+                    "cleaning_record_id": "CLN-002",
+                    "production_line_id": "LINE-001",
+                    "recorded_status": "PASS",
+                    "evidence_adequacy": "INADEQUATE",
+                    "explanation": "Cleaning record CLN-002 records a PASS status for a dry clean between Classic Butter and Cream Sandwich, but it does not establish validated effectiveness against the newly introduced Tree Nuts (ALG-006) allergen profile.",
+                    "evidence": [
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": "Cleaning record CLN-002, line_id: LINE-001, previous_product: Classic Butter, next_product: Cream Sandwich, method: Dry clean, verification_status: PASS"
+                        }
+                    ]
+                }
+            ],
+            "recommended_actions": [
+                "Perform a comprehensive QA review of the new Tree Nuts (ALG-006) allergen introduction on LINE-001.",
+                "Evaluate and validate the adequacy of existing cleaning protocols (CLN-001 and CLN-002) specifically for the removal of Tree Nuts (hazelnuts).",
+                "Review recipes and validation data for shared-line products PRD-001 and PRD-003 to determine if precautionary allergen labeling or process modifications are necessary."
+            ],
+            "missing_evidence": [
+                "Validation studies demonstrating that the current wet and dry cleaning methods effectively remove Tree Nuts (ALG-006) from LINE-001 equipment.",
+                "Complete recipe and allergen profile documentation for products PRD-001 and PRD-003."
+            ],
+            "uncertainties": [
+                "It is uncertain whether existing cleaning procedures (CLN-001 and CLN-002) are sufficient to prevent cross-contact with newly introduced Tree Nuts (ALG-006).",
+                "The baseline allergen profiles and potential undeclared allergen risks for products PRD-001 and PRD-003 remain unverified due to lack of recipe details."
+            ],
+            "summary": "The introduction of hazelnut paste in ingredient ING-007 adds Tree Nuts (ALG-006) as a new confirmed allergen for product PRD-002 on production line LINE-001. This creates high cross-contact risks for other shared-line products (PRD-001 and PRD-003). Available cleaning records (CLN-001 and CLN-002) show PASS statuses, but lack specific evidence supporting their effectiveness against the newly introduced tree nut allergen. Human QA review is mandatory.",
+            "agent_name": "Production Risk Intelligence",
+            "case_id": "DEV-001",
+            "trigger_type": "supplier_change",
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+    },
+    "agent3_output": {
+        "execution_status": "FAILED",
+        "agent_name": "Independent Compliance Verifier",
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "errors": [
+        "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "execution_log": [
+        {
+            "node": "evidence_processor",
+            "status": "SUCCESS",
+            "duration_seconds": 0.009
+        },
+        {
+            "node": "agent1",
+            "status": "SUCCESS",
+            "duration_seconds": 0.0
+        },
+        {
+            "node": "agent2",
+            "status": "SUCCESS",
+            "duration_seconds": 0.0
+        },
+        {
+            "node": "agent3",
+            "status": "SUCCESS",
+            "duration_seconds": 7.894
+        },
+        {
+            "node": "prepare_recheck",
+            "status": "SUCCESS",
+            "target": "AGENT_1",
+            "requested_agents": [
+                "AGENT_1",
+                "AGENT_2"
+            ],
+            "requests": [
+                {
+                    "target_agent": "AGENT_1",
+                    "reason": "Agent 1 overlooked the inclusion of hazelnut paste and the hazelnut allergen declaration in the proposed specification SUP-005_ING-007_v2.txt.",
+                    "instructions": "Re-analyze SUP-005_ING-007_v2.txt, update the extracted composition to include hazelnut paste, update confirmed allergens for ING-007 to include Tree Nuts (ALG-006), and reassess affected products.",
+                    "relevant_source_ids": [
+                        "SUP-005_ING-007_v2.txt",
+                        "ING-007"
+                    ]
+                },
+                {
+                    "target_agent": "AGENT_2",
+                    "reason": "Agent 2 failed to assess production line impacts and cross-contact risks due to missing the newly introduced tree nut allergen (ALG-006).",
+                    "instructions": "Re-evaluate LINE-001 impacts incorporating Tree Nuts (ALG-006) as a newly introduced allergen, and assess cleaning protocols and cross-contact risks for shared equipment.",
+                    "relevant_source_ids": [
+                        "SUP-005_ING-007_v2.txt",
+                        "LINE-001",
+                        "CLN-001",
+                        "CLN-002"
+                    ]
+                }
+            ]
+        },
+        {
+            "node": "agent1",
+            "status": "SUCCESS",
+            "duration_seconds": 8.388
+        },
+        {
+            "node": "agent2",
+            "status": "SUCCESS",
+            "duration_seconds": 5.978
+        },
+        {
+            "node": "agent3",
+            "status": "FAILED",
+            "duration_seconds": 6.343
+        }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+}
+Workflow execution incomplete. Recheck test is inconclusive.

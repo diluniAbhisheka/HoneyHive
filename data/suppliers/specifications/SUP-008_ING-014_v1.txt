@@ -1,0 +1,7 @@
+SIMULATED SUPPLIER SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Supplier: BakeFill Solutions (SUP-008)
+Ingredient: Cream Filling (ING-014)
+Specification version: 1.0 | Issue date: 2026-03-10
+Ingredients: Sugar, vegetable fat, milk powder, whey powder, soy lecithin.
+Allergen statement: Contains milk and soy.
+Synthetic test data only.

@@ -1,0 +1,36 @@
+{
+    "execution_status": "SUCCESS",
+    "result": {
+        "production_line_impacts": [
+            {
+                "production_line_id": "LINE-001",
+                "production_line_name": "Standard Biscuit Line",
+                "existing_handled_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "affected_product_ids": [
+                    "PRD-002"
+                ],
+                "potentially_exposed_product_ids": [],
+                "explanation": "No newly introduced allergens were identified on this production line.",
+                "evidence": []
+            }
+        ],
+        "cross_contact_risks": [],
+        "cleaning_assessments": [],
+        "recommended_actions": [
+            "Conduct routine human QA review."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [],
+        "summary": "No additional allergen cross-contact concerns were identified because the product allergen profile remains unchanged.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "DEV-001",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    }
+}

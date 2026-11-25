@@ -1,0 +1,234 @@
+Starting automatic recheck test...
+
+Agent 1: Injecting corrupted findings.
+Agent 2: Injecting corrupted findings.
+
+--- EXECUTION LOG ---
+[
+    {
+        "node": "evidence_processor",
+        "status": "SUCCESS",  
+        "duration_seconds": 0.206
+    },
+    {
+        "node": "agent1",     
+        "status": "SUCCESS",  
+        "duration_seconds": 0.0
+    },
+    {
+        "node": "agent2",     
+        "status": "SUCCESS",  
+        "duration_seconds": 0.0
+    },
+    {
+        "node": "agent3",     
+        "status": "FAILED",   
+        "duration_seconds": 8.42
+    }
+]
+
+--- FINAL QA REPORT ---       
+{
+    "case_id": "DEV-001",     
+    "trigger_type": "supplier_change",
+    "workflow_status": "FAILED",
+    "verification_status": "FINAL_VERIFICATION_INCOMPLETE", 
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "UNAVAILABLE",
+    "overall_assessment": "INSUFFICIENT_EVIDENCE",
+    "label_verifications": [],
+    "label_discrepancies": [],
+    "recommended_actions": [],
+    "missing_evidence": [],   
+    "uncertainties": [],      
+    "recheck_count": 0,       
+    "unresolved_recheck_requests": [],
+    "agent1_output": {        
+        "execution_status": "SUCCESS",
+        "result": {
+            "specification_analyses": [
+                {
+                    "document_id": "SUP-005_ING-007_v1.txt",
+                    "role": "previous",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)"
+                    ],        
+                    "allergens": [
+                        {     
+                            "allergen_id": "ALG-002",       
+                            "allergen_name": "Milk",        
+                            "status": "confirmed",
+                            "evidence": [
+                              
+  {
+                              
+      "source_id": "SUP-005_ING-007_v1.txt",
+                              
+      "excerpt": "Allergen statement: Contains milk and soy."
+                              
+  }
+                            ] 
+                        },    
+                        {     
+                            "allergen_id": "ALG-004",       
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                              
+  {
+                              
+      "source_id": "SUP-005_ING-007_v1.txt",
+                              
+      "excerpt": "Allergen statement: Contains milk and soy."
+                              
+  }
+                            ] 
+                        }     
+                    ],        
+                    "missing_information": []
+                },
+                {
+                    "document_id": "SUP-005_ING-007_v2.txt",
+                    "role": "proposed",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)"
+                    ],        
+                    "allergens": [
+                        {     
+                            "allergen_id": "ALG-002",       
+                            "allergen_name": "Milk",        
+                            "status": "confirmed",
+                            "evidence": [
+                              
+  {
+                              
+      "source_id": "SUP-005_ING-007_v2.txt",
+                              
+      "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                              
+  }
+                            ] 
+                        },    
+                        {     
+                            "allergen_id": "ALG-004",       
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                              
+  {
+                              
+      "source_id": "SUP-005_ING-007_v2.txt",
+                              
+      "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                              
+  }
+                            ] 
+                        }     
+                    ],        
+                    "missing_information": []
+                }
+            ],
+            "affected_products": [
+                {
+                    "product_id": "PRD-002",
+                    "product_name": "Choco Crunch",
+                    "confirmed_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004"
+                    ],        
+                    "precautionary_allergen_ids": [],       
+                    "newly_introduced_allergen_ids": [],    
+                    "removed_allergen_ids": [],
+                    "evidence": [],
+                    "uncertainties": []
+                }
+            ],
+            "substitution_concerns": [],
+            "missing_evidence": [],
+            "uncertainties": [],
+            "summary": "The supplier specification update does not introduce any new confirmed allergens. The existing allergen profile of PRD-002 remains unchanged.",
+            "agent_name": "Ingredient & Recipe Intelligence",
+            "case_id": "DEV-001",
+            "trigger_type": "supplier_change",
+            "review_status": "HUMAN_REVIEW_REQUIRED"        
+        }
+    },
+    "agent2_output": {        
+        "execution_status": "SUCCESS",
+        "result": {
+            "production_line_impacts": [
+                {
+                    "production_line_id": "LINE-001",       
+                    "production_line_name": "Standard Biscuit Line",
+                    "existing_handled_allergen_ids": [      
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004"
+                    ],        
+                    "newly_introduced_allergen_ids": [],    
+                    "affected_product_ids": [
+                        "PRD-002"
+                    ],        
+                    "potentially_exposed_product_ids": [],  
+                    "explanation": "No newly introduced allergens were identified on this production line.",
+                    "evidence": []
+                }
+            ],
+            "cross_contact_risks": [],
+            "cleaning_assessments": [],
+            "recommended_actions": [
+                "Conduct routine human QA review."
+            ],
+            "missing_evidence": [],
+            "uncertainties": [],
+            "summary": "No additional allergen cross-contact concerns were identified because the product allergen profile remains unchanged.",       
+            "agent_name": "Production Risk Intelligence",   
+            "case_id": "DEV-001",
+            "trigger_type": "supplier_change",
+            "review_status": "HUMAN_REVIEW_REQUIRED"        
+        }
+    },
+    "agent3_output": {        
+        "execution_status": "FAILED",
+        "agent_name": "Independent Compliance Verifier",    
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "errors": [
+        "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"      
+    ],
+    "execution_log": [        
+        {
+            "node": "evidence_processor",
+            "status": "SUCCESS",
+            "duration_seconds": 0.206
+        },
+        {
+            "node": "agent1", 
+            "status": "SUCCESS",
+            "duration_seconds": 0.0
+        },
+        {
+            "node": "agent2", 
+            "status": "FAILED",
+            "status": "FAILED",
+            "status": "FAILED",
+            "duration_seconds": 8.42
+        }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+}
+Workflow execution incomplete. Recheck test is inconclusive.

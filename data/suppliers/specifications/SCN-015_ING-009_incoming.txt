@@ -1,0 +1,4 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-006
+Ingredient: Almond Flour (ING-009)
+Ingredients: almonds. Contains almonds.

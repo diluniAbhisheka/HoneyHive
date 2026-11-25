@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-008
+Ingredient: Dried Fruit Mix (ING-020)
+Version: 1.0
+Ingredientes: pasas, arándanos secos, aceite vegetal, dióxido de azufre. Contiene sulfitos.

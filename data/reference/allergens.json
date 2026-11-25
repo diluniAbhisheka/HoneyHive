@@ -1,0 +1,79 @@
+[
+  {
+    "allergen_id": "ALG-001",
+    "name": "Wheat/Gluten",
+    "aliases": [
+      "wheat",
+      "gluten"
+    ],
+    "note": "Illustrative project category; validate terminology against applicable regulations."
+  },
+  {
+    "allergen_id": "ALG-002",
+    "name": "Milk",
+    "aliases": [
+      "milk",
+      "dairy",
+      "whey",
+      "casein"
+    ],
+    "note": "Illustrative project category."
+  },
+  {
+    "allergen_id": "ALG-003",
+    "name": "Egg",
+    "aliases": [
+      "egg",
+      "albumen"
+    ],
+    "note": "Illustrative project category."
+  },
+  {
+    "allergen_id": "ALG-004",
+    "name": "Soy",
+    "aliases": [
+      "soy",
+      "soya",
+      "soy lecithin"
+    ],
+    "note": "Illustrative project category."
+  },
+  {
+    "allergen_id": "ALG-005",
+    "name": "Peanut",
+    "aliases": [
+      "peanut",
+      "groundnut"
+    ],
+    "note": "Illustrative project category."
+  },
+  {
+    "allergen_id": "ALG-006",
+    "name": "Tree Nuts",
+    "aliases": [
+      "almond",
+      "cashew",
+      "hazelnut"
+    ],
+    "note": "Illustrative project category; specific nut identity should be retained."
+  },
+  {
+    "allergen_id": "ALG-007",
+    "name": "Sesame",
+    "aliases": [
+      "sesame",
+      "sesame seed"
+    ],
+    "note": "Illustrative project category."
+  },
+  {
+    "allergen_id": "ALG-008",
+    "name": "Sulphites",
+    "aliases": [
+      "sulphite",
+      "sulfite",
+      "sulphur dioxide"
+    ],
+    "note": "Illustrative project category; thresholds and declaration rules are jurisdiction-dependent."
+  }
+]

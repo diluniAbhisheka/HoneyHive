@@ -1,0 +1,5 @@
+SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Ingredient: Dried Fruit Mix (ING-020)
+Supplier: SUP-008
+Version: 1
+Ingredients: dried fruit, sulphur dioxide. Contains sulphites.

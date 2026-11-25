@@ -1,0 +1,44 @@
+
+TEST: Independent Verifier Error Injection
+Case ID: DEV-001
+Test script: test_verifier_recheck.py
+Date: 2026-11-24
+
+Record type: Recovered test result summary.
+The complete original terminal output is unavailable.
+
+TEST OBJECTIVE
+Evaluate whether the Independent Compliance Verifier
+can detect deliberately introduced errors in the
+findings of Agent 1 and Agent 2.
+
+INJECTED ERRORS
+- Agent 1 omitted the newly introduced allergen ALG-006.
+- Agent 1 incorrectly reported an unchanged allergen profile.
+- Agent 2 omitted the shared-line cross-contact risks.
+- Original source evidence remained unchanged.
+
+OBSERVED RESULTS
+- Agent 3 detected the missing tree nut allergen.
+- Agent 3 identified the draft label discrepancy.
+- Agent 1 findings: CONTRADICTED.
+- Agent 2 findings: CONTRADICTED.
+- Targeted recheck requested for AGENT_1.
+- Targeted recheck requested for AGENT_2.
+- Overall assessment: DISCREPANCIES_FOUND.
+- Review status: HUMAN_REVIEW_REQUIRED.
+
+TEST CHECKS
+PASS: Missing allergen ALG-006 detected.
+PASS: Agent 1 incorrect findings challenged.
+PASS: Agent 2 incorrect findings challenged.
+PASS: Agent 1 recheck requested.
+PASS: Mandatory human review preserved.
+
+Total: 5/5 checks passed.
+
+LIMITATIONS
+This test evaluates independent error detection
+using deliberately corrupted upstream findings.
+It does not establish overall system accuracy
+or successful completion of automatic rechecks.
