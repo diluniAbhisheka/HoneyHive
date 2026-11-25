@@ -1,0 +1,443 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ag-bg-main: #0B1120;
+    --ag-bg-secondary: #0F172A;
+    --ag-bg-card: #131E30;
+    --ag-bg-elevated: #1E293B;
+    --ag-border: #253349;
+    --ag-accent: #2DD4BF;
+    --ag-accent-sec: #38BDF8;
+    --ag-success: #34D399;
+    --ag-warning: #FBBF24;
+    --ag-critical: #F87171;
+    --ag-text: #F1F5F9;
+    --ag-text-sec: #CBD5E1;
+    --ag-text-muted: #94A3B8;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ag-text);
+}
+
+.stApp {
+    background-color: var(--ag-bg-main);
+}
+
+/* Main workspace padding for 1366x768 and 1920x1080 (clears Streamlit's 60px top bar) */
+.block-container {
+    padding-top: 3.85rem !important;
+    padding-bottom: 2.25rem !important;
+    padding-left: 1.75rem !important;
+    padding-right: 1.75rem !important;
+    max-width: 1440px;
+}
+
+/* Enterprise SaaS Sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--ag-bg-secondary);
+    border-right: 1px solid var(--ag-border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 0.75rem !important;
+}
+
+[data-testid="stSidebar"] .stElementContainer {
+    margin-bottom: 0.2rem !important;
+}
+
+.ag-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0.35rem 0.75rem 0.35rem;
+    border-bottom: 1px solid var(--ag-border);
+    margin-bottom: 0.35rem;
+}
+
+.ag-sidebar-section {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--ag-text-muted);
+    text-transform: uppercase;
+    margin: 0.85rem 0 0.3rem 0.35rem;
+}
+
+/* Left-aligned, borderless compact sidebar navigation buttons */
+[data-testid="stSidebar"] .stButton > button,
+[data-testid="stSidebar"] .stButton > button > div {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    padding: 0.42rem 0.75rem !important;
+    min-height: 2.15rem !important;
+    border-radius: 7px !important;
+    font-size: 0.86rem !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--ag-text-sec) !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+    background-color: rgba(45, 212, 191, 0.08) !important;
+    color: var(--ag-text) !important;
+    border-color: rgba(45, 212, 191, 0.18) !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background-color: rgba(45, 212, 191, 0.14) !important;
+    border: 1px solid rgba(45, 212, 191, 0.35) !important;
+    border-left: 3px solid var(--ag-accent) !important;
+    color: var(--ag-accent) !important;
+    font-weight: 600 !important;
+}
+
+/* Compact Enterprise Header (~90-110px desktop) */
+.ag-header {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.65rem 1.05rem;
+    margin-bottom: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    min-height: 68px;
+}
+
+.ag-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.ag-brand-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--ag-text);
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.ag-brand-team {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ag-text-muted);
+    background-color: var(--ag-bg-elevated);
+    border: 1px solid var(--ag-border);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+}
+
+.ag-brand-sub {
+    font-size: 0.76rem;
+    color: var(--ag-text-muted);
+    line-height: 1.25;
+    margin-top: 0.12rem;
+}
+
+.ag-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Badges & Status Pills */
+.ag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.20rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    border: 1px solid var(--ag-border);
+    background-color: var(--ag-bg-elevated);
+    color: var(--ag-text-sec);
+    white-space: nowrap;
+}
+
+.ag-badge-teal {
+    background-color: rgba(45, 212, 191, 0.12);
+    border-color: rgba(45, 212, 191, 0.35);
+    color: var(--ag-accent);
+}
+
+.ag-badge-blue {
+    background-color: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: var(--ag-accent-sec);
+}
+
+.ag-badge-success {
+    background-color: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: var(--ag-success);
+}
+
+.ag-badge-warning {
+    background-color: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.38);
+    color: var(--ag-warning);
+}
+
+.ag-badge-critical {
+    background-color: rgba(248, 113, 113, 0.14);
+    border-color: rgba(248, 113, 113, 0.4);
+    color: var(--ag-critical);
+}
+
+.ag-badge-muted {
+    background-color: rgba(148, 163, 184, 0.10);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: var(--ag-text-muted);
+}
+
+/* Cards */
+.ag-card {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.ag-card-elevated {
+    background-color: var(--ag-bg-elevated);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 0.7rem;
+}
+
+.ag-card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ag-text);
+    margin-bottom: 0.3rem;
+}
+
+.ag-card-sub {
+    font-size: 0.82rem;
+    color: var(--ag-text-muted);
+}
+
+/* Metric KPI cards */
+.ag-kpi {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    height: 100%;
+}
+
+.ag-kpi-label {
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ag-text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.ag-kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ag-text);
+    line-height: 1.15;
+}
+
+.ag-kpi-foot {
+    font-size: 0.75rem;
+    color: var(--ag-text-sec);
+    margin-top: 0.25rem;
+}
+
+/* Simulated mode & safety banners */
+.ag-banner-sim {
+    background-color: rgba(56, 189, 248, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-left: 4px solid var(--ag-accent-sec);
+    border-radius: 8px;
+    padding: 0.6rem 0.95rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--ag-text-sec);
+}
+
+.ag-banner-safety {
+    background-color: rgba(251, 191, 36, 0.09);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-left: 4px solid var(--ag-warning);
+    border-radius: 8px;
+    padding: 0.65rem 0.95rem;
+    margin: 0.65rem 0 0.85rem 0;
+    font-size: 0.83rem;
+    color: var(--ag-text);
+}
+
+/* Stepper bar */
+.ag-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.ag-step {
+    flex: 1;
+    min-width: 130px;
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.80rem;
+    color: var(--ag-text-muted);
+}
+
+.ag-step-active {
+    border-color: var(--ag-accent);
+    background-color: rgba(45, 212, 191, 0.10);
+    color: var(--ag-text);
+    font-weight: 600;
+}
+
+.ag-step-done {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--ag-success);
+}
+
+/* Side-by-side label comparison */
+.ag-label-panel {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    height: 100%;
+}
+
+.ag-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.ag-allergen-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.ag-chip-confirmed {
+    background-color: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    color: var(--ag-accent);
+}
+
+.ag-chip-missing {
+    background-color: rgba(248, 113, 113, 0.16);
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: var(--ag-critical);
+}
+
+.ag-chip-unsupported {
+    background-color: rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.48);
+    color: var(--ag-warning);
+}
+
+.ag-chip-precautionary {
+    background-color: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: var(--ag-accent-sec);
+}
+
+/* Evidence excerpt box */
+.ag-excerpt {
+    background-color: var(--ag-bg-secondary);
+    border: 1px solid var(--ag-border);
+    border-left: 3px solid var(--ag-accent-sec);
+    border-radius: 6px;
+    padding: 0.55rem 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.79rem;
+    color: var(--ag-text-sec);
+    margin: 0.35rem 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Workflow node cards */
+.ag-node-card {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+}
+
+.ag-node-card-completed {
+    border-top: 3px solid var(--ag-success);
+}
+
+.ag-node-card-recheck {
+    border-top: 3px solid var(--ag-warning);
+}
+
+.ag-node-card-failed {
+    border-top: 3px solid var(--ag-critical);
+}
+
+.ag-node-card-pending {
+    border-top: 3px solid var(--ag-text-muted);
+}
+
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+}
+
+h1 {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem !important;
+}
+
+h2 {
+    font-size: 1.18rem !important;
+    font-weight: 600 !important;
+    margin-top: 0.65rem !important;
+}
+
+h3 {
+    font-size: 1.0rem !important;
+    font-weight: 600 !important;
+}
