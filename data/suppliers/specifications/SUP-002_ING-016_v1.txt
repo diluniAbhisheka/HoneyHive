@@ -1,0 +1,8 @@
+SIMULATED SUPPLIER SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Supplier: SweetSource Ingredients (SUP-002)
+Ingredient: Baking Powder (ING-016)
+Specification version: 1.0 | Issue date: 2026-05-12
+Ingredients: Raising agents (INS 500(ii), INS 341), maize starch.
+Allergen statement: No allergens intentionally added, based on this simulated specification.
+Precautionary statement: No cross-contact statement supplied.
+Synthetic test data only.

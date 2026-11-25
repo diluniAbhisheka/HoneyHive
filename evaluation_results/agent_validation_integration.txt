@@ -1,0 +1,195 @@
+Registered sources: 32
+
+--- AGENT_1 VALIDATION ---
+{
+    "status": "CHECKS_PASSED",
+    "reference_validation": {
+        "validation_status": "REFERENCES_VALID",
+        "total_references": 8,
+        "valid_references": 8,
+        "flagged_references": 0,
+        "details": [
+            {
+                "source_id": "SUP-005_ING-007_v1.txt",
+                "excerpt": "Allergen statement: Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v1.txt",
+                "excerpt": "Allergen statement: Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "coverage_validation": {
+        "coverage_status": "COVERAGE_CHECKS_PASSED",
+        "total_checks": 5,
+        "passed_checks": 5,
+        "failed_checks": 0,
+        "issues": [],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+}
+
+--- AGENT_2 VALIDATION ---
+{
+    "status": "ISSUES_FOUND",
+    "reference_validation": {
+        "validation_status": "REFERENCES_VALID",
+        "total_references": 5,
+        "valid_references": 5,
+        "flagged_references": 0,
+        "details": [
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+            },
+            {
+                "source_id": "CLN-001",
+                "excerpt": "Signed simulated verification record",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+            },
+            {
+                "source_id": "CLN-002",
+                "excerpt": "Signed simulated verification record",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "coverage_validation": {
+        "coverage_status": "COVERAGE_GAPS_FOUND",
+        "total_checks": 5,
+        "passed_checks": 2,
+        "failed_checks": 3,
+        "issues": [
+            {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+            },
+            {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+            },
+            {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+}
+
+FIXTURE VALIDATION EXECUTION PASSED

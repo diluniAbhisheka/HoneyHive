@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-008
+Ingredient: Cream Filling (ING-014)
+Version: 2.0
+Ingredients: sugar, vegetable fat, milk powder, whey, soy lecithin, almond paste.

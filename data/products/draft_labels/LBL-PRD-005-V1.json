@@ -1,0 +1,12 @@
+{
+  "label_id": "LBL-PRD-005-V1",
+  "product_id": "PRD-005",
+  "version": "1.0",
+  "declared_allergen_ids": [
+    "ALG-007",
+    "ALG-008"
+  ],
+  "display_text": "Sesame, Sulphites",
+  "status": "SIMULATED_BASELINE",
+  "warning": "Illustrative label only; not approved for sale."
+}

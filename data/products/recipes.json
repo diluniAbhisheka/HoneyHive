@@ -1,0 +1,73 @@
+[
+  {
+    "recipe_id": "RCP-001",
+    "product_id": "PRD-001",
+    "ingredient_ids": [
+      "ING-001",
+      "ING-002",
+      "ING-003",
+      "ING-004",
+      "ING-005",
+      "ING-011",
+      "ING-015",
+      "ING-016"
+    ]
+  },
+  {
+    "recipe_id": "RCP-002",
+    "product_id": "PRD-002",
+    "ingredient_ids": [
+      "ING-001",
+      "ING-002",
+      "ING-004",
+      "ING-005",
+      "ING-006",
+      "ING-007",
+      "ING-003",
+      "ING-016",
+      "ING-015"
+    ]
+  },
+  {
+    "recipe_id": "RCP-003",
+    "product_id": "PRD-003",
+    "ingredient_ids": [
+      "ING-001",
+      "ING-002",
+      "ING-003",
+      "ING-005",
+      "ING-012",
+      "ING-014",
+      "ING-015",
+      "ING-016"
+    ]
+  },
+  {
+    "recipe_id": "RCP-004",
+    "product_id": "PRD-004",
+    "ingredient_ids": [
+      "ING-001",
+      "ING-002",
+      "ING-003",
+      "ING-004",
+      "ING-005",
+      "ING-008",
+      "ING-011",
+      "ING-016"
+    ]
+  },
+  {
+    "recipe_id": "RCP-005",
+    "product_id": "PRD-005",
+    "ingredient_ids": [
+      "ING-010",
+      "ING-002",
+      "ING-017",
+      "ING-020",
+      "ING-018",
+      "ING-019",
+      "ING-011",
+      "ING-003"
+    ]
+  }
+]

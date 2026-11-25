@@ -1,0 +1,127 @@
+[
+  {
+    "path": "validate_dataset.py",
+    "bytes": 2115,
+    "sha256": "63760639fbfe3d7d9c8a28b53a4894acf5f42c704bf3c569b9290ba0a5fd4a9c"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3258,
+    "sha256": "64c73b47704079b99edecdfa2f73567a06b11663d91a4c245681d1e583959535"
+  },
+  {
+    "path": "products/recipes.json",
+    "bytes": 1174,
+    "sha256": "6f2be7e12aa77f9edc7fc4a6794e122cbe9bcb2e1ef8e472a4cfc2fa91c4a179"
+  },
+  {
+    "path": "products/products.json",
+    "bytes": 915,
+    "sha256": "d266d45293695a1c63b58840ca524bc7005af421973eba8a7c3e2a751ea47159"
+  },
+  {
+    "path": "reference/allergens.json",
+    "bytes": 1545,
+    "sha256": "e9eebdca75b9efdfc784924352bbe1e0c6f2cc1e8c0ec10be950dd150bf7121c"
+  },
+  {
+    "path": "substitutions/substitution_rules.csv",
+    "bytes": 793,
+    "sha256": "31c95fed0ea4a24c1a74fd2467723039b8a57bfd1db1f0605427ce2afe0ae621"
+  },
+  {
+    "path": "scenarios/all_scenarios.json",
+    "bytes": 20978,
+    "sha256": "a05fb766604c39cafc4b2b585a056d095d809736dcb0a436585e8114c5664256"
+  },
+  {
+    "path": "scenarios/development.json",
+    "bytes": 15752,
+    "sha256": "a238b7de39c6224cecee994bb2cb4ce873c3949e7075bb2ea6d950cd2c94a926"
+  },
+  {
+    "path": "scenarios/held_out.json",
+    "bytes": 5228,
+    "sha256": "dc24e5ca97c3ed24f0d2cb2c05de118c7adbac577a6a0bc19b71f4e724f7e938"
+  },
+  {
+    "path": "production/production_lines.json",
+    "bytes": 606,
+    "sha256": "f042060bd275ce2bbcee205209929bc72ad5facd45e05bb11b48c446a5cf2907"
+  },
+  {
+    "path": "production/cleaning_records.json",
+    "bytes": 1086,
+    "sha256": "7e591ec3d91172990af3e6566f3b992346654b799dd19196da0c705dd95506a5"
+  },
+  {
+    "path": "suppliers/suppliers.csv",
+    "bytes": 620,
+    "sha256": "5d24ee62d5b6f6d2c3dd84599a533b6cfd819a1e0456de95f0fe102688ed7f7c"
+  },
+  {
+    "path": "gold/gold_answers.json",
+    "bytes": 15974,
+    "sha256": "1a164e24233f3d9fcfc263f361f008140933a27f0896483486eeda431a723ef9"
+  },
+  {
+    "path": "ingredients/ingredients.csv",
+    "bytes": 2735,
+    "sha256": "7fd6f8d2a5506f664d026f5322e1f8ecd083c14bd65430d7794860f907b6f1b5"
+  },
+  {
+    "path": "sources/source_registry.csv",
+    "bytes": 423,
+    "sha256": "1be7fb84e726462dace29841efe451bfd44a2e3b00fee16998796a46018d04fb"
+  },
+  {
+    "path": "suppliers/specifications/SUP-008_ING-014_v1.txt",
+    "bytes": 338,
+    "sha256": "30c48bafca4b75f2176265170efe931dd9dec1ca73d21840a865471bc9375368"
+  },
+  {
+    "path": "suppliers/specifications/SUP-001_ING-001_v2.txt",
+    "bytes": 374,
+    "sha256": "04314cd51c0ce46169aa4bb745932f44d09b65a7aad28fee27afd439781ce268"
+  },
+  {
+    "path": "suppliers/specifications/SUP-002_ING-016_v1.txt",
+    "bytes": 446,
+    "sha256": "57f2e57073d5acc21e3e11e95cb9d8147eea3a42e45e71b5d935cc174744b28e"
+  },
+  {
+    "path": "suppliers/specifications/SUP-008_ING-020_v1.txt",
+    "bytes": 460,
+    "sha256": "b70e401c391e0fab9d56e7510e62a3cb41f86a7d847852317cd08fd77a230b94"
+  },
+  {
+    "path": "suppliers/specifications/SUP-005_ING-007_v1.txt",
+    "bytes": 353,
+    "sha256": "39e532b2be85a4996d21c084be157a11bf02797c7ad6ee589c80092161a85e27"
+  },
+  {
+    "path": "products/draft_labels/LBL-PRD-003-V1.json",
+    "bytes": 315,
+    "sha256": "39da9be35be71029fc41ce3840ac2528678bb8aa989d7d962bc2b1843692e2af"
+  },
+  {
+    "path": "products/draft_labels/LBL-PRD-001-V1.json",
+    "bytes": 295,
+    "sha256": "7da3533ee8d4a874e0fb11532f7996b3ee4ab038f02ff0d6394c41994df83420"
+  },
+  {
+    "path": "products/draft_labels/LBL-PRD-004-V1.json",
+    "bytes": 318,
+    "sha256": "04bcd7b75f3a00874d1d0cb335d386e2696c1dfb468507ca777c30f2aa5d80b8"
+  },
+  {
+    "path": "products/draft_labels/LBL-PRD-002-V1.json",
+    "bytes": 315,
+    "sha256": "9bec9e6ab8f9e439d45770071c8d069d650f0a92cb1a4390680c170d300768aa"
+  },
+  {
+    "path": "products/draft_labels/LBL-PRD-005-V1.json",
+    "bytes": 281,
+    "sha256": "b7fc6782ba2a0630501f4d71fc2e3004aa7c0dcccbfb71594aa60254c1c11500"
+  }
+]

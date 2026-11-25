@@ -1,0 +1,38 @@
+[
+  {
+    "cleaning_record_id": "CLN-001",
+    "line_id": "LINE-001",
+    "previous_product": "Choco Crunch",
+    "next_product": "Classic Butter",
+    "method": "Wet clean",
+    "verification_status": "PASS",
+    "evidence": "Signed simulated verification record"
+  },
+  {
+    "cleaning_record_id": "CLN-002",
+    "line_id": "LINE-001",
+    "previous_product": "Classic Butter",
+    "next_product": "Cream Sandwich",
+    "method": "Dry clean",
+    "verification_status": "PASS",
+    "evidence": "Signed simulated verification record"
+  },
+  {
+    "cleaning_record_id": "CLN-003",
+    "line_id": "LINE-002",
+    "previous_product": "Peanut Bites",
+    "next_product": "Harvest Oat",
+    "method": "Full clean",
+    "verification_status": "PASS",
+    "evidence": "Signed simulated verification record"
+  },
+  {
+    "cleaning_record_id": "CLN-004",
+    "line_id": "LINE-002",
+    "previous_product": "Sesame-containing batch",
+    "next_product": "Peanut Bites",
+    "method": "Full clean",
+    "verification_status": "MISSING",
+    "evidence": "No verification attachment supplied"
+  }
+]

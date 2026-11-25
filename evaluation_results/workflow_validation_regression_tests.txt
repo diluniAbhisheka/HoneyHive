@@ -1,0 +1,238 @@
+Registered sources: 32
+
+--- AGENT_1 VALIDATION ---    
+{
+    "status": "CHECKS_PASSED",
+    "reference_validation": { 
+        "validation_status": "REFERENCES_VALID",
+        "total_references": 8,
+        "valid_references": 8,
+        "flagged_references": 0,
+        "details": [
+            {
+                "source_id": "SUP-005_ING-007_v1.txt",      
+                "excerpt": "Allergen statement: Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v1.txt",      
+                "excerpt": "Allergen statement: Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"       
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"       
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "coverage_validation": {  
+        "coverage_status": "COVERAGE_CHECKS_PASSED",        
+        "total_checks": 5,    
+        "passed_checks": 5,   
+        "failed_checks": 0,   
+        "issues": [],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "review_status": "HUMAN_REVIEW_REQUIRED"
+}
+
+--- AGENT_2 VALIDATION ---    
+{
+    "status": "ISSUES_FOUND", 
+    "reference_validation": { 
+        "validation_status": "REFERENCES_VALID",
+        "total_references": 5,
+        "valid_references": 5,
+        "flagged_references": 0,
+        "details": [
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]" 
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"     
+            },
+            {
+                "source_id": "SUP-005_ING-007_v2.txt",      
+                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",       
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"     
+            },
+            {
+                "source_id": "CLN-001",
+                "excerpt": "Signed simulated verification record",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"    
+            },
+            {
+                "source_id": "CLN-002",
+                "excerpt": "Signed simulated verification record",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"    
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "coverage_validation": {  
+        "coverage_status": "COVERAGE_GAPS_FOUND",
+        "total_checks": 5,    
+        "passed_checks": 2,   
+        "failed_checks": 3,   
+        "issues": [
+            {
+                "path": "production_line_impacts[0]",       
+                "status": "REQUIRED_SOURCE_MISSING",        
+                "required_source_id": "LINE-001"
+            },
+            {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",        
+                "required_source_id": "LINE-001"
+            },
+            {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",        
+                "required_source_id": "LINE-001"
+            }
+        ],
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+}
+
+FIXTURE VALIDATION EXECUTIpython -m unittest tools.test_case_evidence tools.test_evidence_validator tools.test_source_index tools.test_structured_evidence test_workflow_logic -v
+test_new (tools.test_case_evidence.EvidenceTests.test_new) ... ok
+test_substitution (tools.test_case_evidence.EvidenceTests.test_substitution) ... ok
+test_supplier (tools.test_case_evidence.EvidenceTests.test_supplier) ... ok
+test_empty_evidence (tools.test_evidence_validator.TestEvidenceValidator.test_empty_evidence) ... ok
+test_empty_excerpt (tools.test_evidence_validator.TestEvidenceValidator.test_empty_excerpt) ... ok
+test_failed_agent (tools.test_evidence_validator.TestEvidenceValidator.test_failed_agent) ... ok
+test_incorrect_excerpt (tools.test_evidence_validator.TestEvidenceValidator.test_incorrect_excerpt) ... ok
+test_missing_source_id (tools.test_evidence_validator.TestEvidenceValidator.test_missing_source_id) ... ok
+test_mixed_references (tools.test_evidence_validator.TestEvidenceValidator.test_mixed_references) ... ok
+test_no_references (tools.test_evidence_validator.TestEvidenceValidator.test_no_references) ... ok
+test_text_normalization (tools.test_evidence_validator.TestEvidenceValidator.test_text_normalization) ... ok
+test_unknown_source (tools.test_evidence_validator.TestEvidenceValidator.test_unknown_source) ... ok
+test_valid_reference (tools.test_evidence_validator.TestEvidenceValidator.test_valid_reference) ... ok
+test_conflicting_sources (tools.test_source_index.TestSourceIndex.test_conflicting_sources) ... ok
+test_duplicate_identical_sources (tools.test_source_index.TestSourceIndex.test_duplicate_identical_sources) ... ok
+test_empty_evidence (tools.test_source_index.TestSourceIndex.test_empty_evidence) ... ok
+test_nested_labels (tools.test_source_index.TestSourceIndex.test_nested_labels) ... ok
+test_new_product_recipe (tools.test_source_index.TestSourceIndex.test_new_product_recipe) ... ok
+test_original_evidence_unchanged (tools.test_source_index.TestSourceIndex.test_original_evidence_unchanged) ... ok
+test_proposed_recipe (tools.test_source_index.TestSourceIndex.test_proposed_recipe) ... ok
+test_structured_records (tools.test_source_index.TestSourceIndex.test_structured_records) ... ok
+test_supplier_specification (tools.test_source_index.TestSourceIndex.test_supplier_specification) ... ok
+test_ambiguous_reference (tools.test_structured_evidence.TestStructuredEvidence.test_ambiguous_reference) ... ok
+test_coverage_invalid_reference (tools.test_structured_evidence.TestStructuredEvidence.test_coverage_invalid_reference) ... ok
+test_coverage_missing_source (tools.test_structured_evidence.TestStructuredEvidence.test_coverage_missing_source) ... ok
+test_coverage_pass (tools.test_structured_evidence.TestStructuredEvidence.test_coverage_pass) ... ok
+test_invalid_contains (tools.test_structured_evidence.TestStructuredEvidence.test_invalid_contains) ... ok
+test_invalid_equals (tools.test_structured_evidence.TestStructuredEvidence.test_invalid_equals) ... ok
+test_invalid_operator (tools.test_structured_evidence.TestStructuredEvidence.test_invalid_operator) ... ok
+test_legacy_text_reference (tools.test_structured_evidence.TestStructuredEvidence.test_legacy_text_reference) ... ok
+test_missing_value (tools.test_structured_evidence.TestStructuredEvidence.test_missing_value) ... ok
+test_unknown_field (tools.test_structured_evidence.TestStructuredEvidence.test_unknown_field) ... ok
+test_valid_contains (tools.test_structured_evidence.TestStructuredEvidence.test_valid_contains) ... ok
+test_valid_equals (tools.test_structured_evidence.TestStructuredEvidence.test_valid_equals) ... ok
+test_wrong_operator_type (tools.test_structured_evidence.TestStructuredEvidence.test_wrong_operator_type) ... ok
+) ... ok
+test_initial_verifier_failure (test_workflow_logic.TestWorkflowLogic.test_initial_verifier_failure) ... ok
+test_maximum_recheck_limit (test_workflow_logic.TestWorkflowLogic.test_maximum_recheck_limit) ... ok
+test_normal_execution (test_workflow_logic.TestWorkflowLogic.test_normal_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.161s
+
+OK

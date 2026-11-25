@@ -1,0 +1,14 @@
+test_conflicting_sources (tools.test_source_index.TestSourceIndex.test_conflicting_sources) ... ok
+test_duplicate_identical_sources (tools.test_source_index.TestSourceIndex.test_duplicate_identical_sources) ... ok
+test_empty_evidence (tools.test_source_index.TestSourceIndex.test_empty_evidence) ... ok
+test_nested_labels (tools.test_source_index.TestSourceIndex.test_nested_labels) ... ok
+test_new_product_recipe (tools.test_source_index.TestSourceIndex.test_new_product_recipe) ... ok
+test_original_evidence_unchanged (tools.test_source_index.TestSourceIndex.test_original_evidence_unchanged) ... ok
+test_proposed_recipe (tools.test_source_index.TestSourceIndex.test_proposed_recipe) ... ok
+test_structured_records (tools.test_source_index.TestSourceIndex.test_structured_records) ... ok
+test_supplier_specification (tools.test_source_index.TestSourceIndex.test_supplier_specification) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

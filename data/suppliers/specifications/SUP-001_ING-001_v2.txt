@@ -1,0 +1,8 @@
+SIMULATED SUPPLIER SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Supplier: GrainWay Milling (SUP-001)
+Ingredient: Wheat Flour (ING-001)
+Specification version: 2.0 | Issue date: 2026-08-01
+Ingredients: 100% wheat flour.
+Allergen statement: Contains wheat (gluten).
+Handling note: Store sealed in a dry area.
+This document is synthetic and exists only for software testing.

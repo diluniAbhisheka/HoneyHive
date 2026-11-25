@@ -1,0 +1,33 @@
+[
+  {
+    "production_line_id": "LINE-001",
+    "name": "Standard Biscuit Line",
+    "products": [
+      "PRD-001",
+      "PRD-002",
+      "PRD-003"
+    ],
+    "handled_allergen_ids": [
+      "ALG-001",
+      "ALG-002",
+      "ALG-003",
+      "ALG-004"
+    ],
+    "cleaning_evidence_quality": "documented"
+  },
+  {
+    "production_line_id": "LINE-002",
+    "name": "Specialty Biscuit Line",
+    "products": [
+      "PRD-004",
+      "PRD-005"
+    ],
+    "handled_allergen_ids": [
+      "ALG-001",
+      "ALG-005",
+      "ALG-006",
+      "ALG-007"
+    ],
+    "cleaning_evidence_quality": "inconsistent"
+  }
+]

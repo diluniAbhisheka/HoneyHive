@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-008
+Ingredient: Vanilla Flavouring (ING-015)
+Version: 2.0
+Ingredients: vanilla extract, carrier (maize maltodextrin, soy protein).

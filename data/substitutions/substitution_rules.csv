@@ -1,0 +1,7 @@
+﻿substitution_id,from_ingredient_id,to_ingredient_id,description,expected_allergen_change,requires_recipe_validation
+SUB-001,ING-012,ING-011,Palm oil replaced with sunflower oil,No change in this illustrative dataset,True
+SUB-002,ING-013,ING-011,Soy lecithin replaced with sunflower oil,May remove soy from this ingredient; check other sources,True
+SUB-003,ING-006,ING-007,Cocoa powder replaced with chocolate chips,Introduces milk and soy,True
+SUB-004,ING-004,ING-011,Butter replaced with sunflower oil,May remove milk from this ingredient; check other sources,True
+SUB-005,ING-009,ING-001,Almond flour replaced with wheat flour,Introduces wheat/gluten and may remove almond,True
+SUB-006,ING-017,ING-002,Honey replaced with sugar,No allergen change in this illustrative dataset,True

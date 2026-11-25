@@ -1,0 +1,4 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-002
+Ingredient: Granulated Sugar (ING-002)
+Ingredients: sugar. No intentionally added project allergens.

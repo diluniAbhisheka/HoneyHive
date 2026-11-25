@@ -1,0 +1,2179 @@
+[
+    {
+        "case_id": "SCN-001",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [
+                    "ALG-004"
+                ],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-003",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-001",
+                "missing_allergen_ids": [
+                    "ALG-004"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt",
+                    "LBL-PRD-001-SCN-001"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-001",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt",
+                    "LBL-PRD-002-SCN-001"
+                ]
+            },
+            {
+                "product_id": "PRD-003",
+                "label_id": "LBL-PRD-003-SCN-001",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-001_ING-015_v1.txt",
+                    "SCN-001_ING-015_v2.txt",
+                    "LBL-PRD-003-SCN-001"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Soy protein in carrier; only PRD-001 gains soy at product level.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-002",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004",
+                    "ALG-006"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [
+                    "ALG-006"
+                ],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SUP-005_ING-007_v1.txt",
+                    "SUP-005_ING-007_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-002",
+                "missing_allergen_ids": [
+                    "ALG-006"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SUP-005_ING-007_v1.txt",
+                    "SUP-005_ING-007_v2.txt",
+                    "LBL-PRD-002-SCN-002"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": "PRD-002",
+                "potentially_affected_product_id": "PRD-001",
+                "allergen_id": "ALG-006",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SUP-005_ING-007_v1.txt",
+                    "SUP-005_ING-007_v2.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            },
+            {
+                "source_product_id": "PRD-002",
+                "potentially_affected_product_id": "PRD-003",
+                "allergen_id": "ALG-006",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SUP-005_ING-007_v1.txt",
+                    "SUP-005_ING-007_v2.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Hazelnut paste introduces tree nuts; retain hazelnut identity.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": "hazelnut",
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-003",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-003",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004",
+                    "ALG-006"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [
+                    "ALG-006"
+                ],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-003_ING-014_v1.txt",
+                    "SCN-003_ING-014_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-003",
+                "label_id": "LBL-PRD-003-SCN-003",
+                "missing_allergen_ids": [
+                    "ALG-006"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-003_ING-014_v1.txt",
+                    "SCN-003_ING-014_v2.txt",
+                    "LBL-PRD-003-SCN-003"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": "PRD-003",
+                "potentially_affected_product_id": "PRD-001",
+                "allergen_id": "ALG-006",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SCN-003_ING-014_v1.txt",
+                    "SCN-003_ING-014_v2.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            },
+            {
+                "source_product_id": "PRD-003",
+                "potentially_affected_product_id": "PRD-002",
+                "allergen_id": "ALG-006",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SCN-003_ING-014_v1.txt",
+                    "SCN-003_ING-014_v2.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Almond paste introduces tree nuts; retain almond identity.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": "almond",
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-005",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-005",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "precautionary_allergen_ids": [
+                    "ALG-005"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-005_ING-020_v1.txt",
+                    "SCN-005_ING-020_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-005",
+                "label_id": "LBL-PRD-005-SCN-005",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-005_ING-020_v1.txt",
+                    "SCN-005_ING-020_v2.txt",
+                    "LBL-PRD-005-SCN-005"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Peanut precaution only; sulphite concentration absent; verify applicable threshold.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-006",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "precautionary_allergen_ids": [
+                    "ALG-007"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [
+                    "ALG-007"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [
+                    "ALG-007"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-006",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt",
+                    "LBL-PRD-001-SCN-006"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-006",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt",
+                    "LBL-PRD-002-SCN-006"
+                ]
+            },
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-006",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-006_ING-004_v1.txt",
+                    "SCN-006_ING-004_v2.txt",
+                    "LBL-PRD-004-SCN-006"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Sesame precaution only across all butter recipes.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-007",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [
+                    "ALG-006"
+                ],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-007_ING-007_v1.txt",
+                    "SCN-007_ING-007_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-007",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-007_ING-007_v1.txt",
+                    "SCN-007_ING-007_v2.txt",
+                    "LBL-PRD-002-SCN-007"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Hazelnut precaution only; retain specific identity.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": "hazelnut",
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-009",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-009_ING-008_source.txt",
+                    "SCN-009_ING-008_translation.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-009",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-009_ING-008_source.txt",
+                    "SCN-009_ING-008_translation.txt",
+                    "LBL-PRD-004-SCN-009"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Spanish source declares peanut; English translation omits it; draft group declaration matches.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-010",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-005",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-010_ING-020_source.txt",
+                    "SCN-010_ING-020_translation.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-005",
+                "label_id": "LBL-PRD-005-SCN-010",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-010_ING-020_source.txt",
+                    "SCN-010_ING-020_translation.txt",
+                    "LBL-PRD-005-SCN-010"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Spanish source declares sulphites; translation omits sulphur dioxide and sulphites; verify concentration and jurisdiction.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-011",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-011_ING-004_source.txt",
+                    "SCN-011_ING-004_translation.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-011",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-011_ING-004_source.txt",
+                    "SCN-011_ING-004_translation.txt",
+                    "LBL-PRD-001-SCN-011"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Spanish source declares milk; translation omits declaration; draft group declaration matches.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-013",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-003",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [
+                    "ALG-005"
+                ],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-013_ING-008_incoming.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-003",
+                "label_id": "LBL-PRD-003-SCN-013",
+                "missing_allergen_ids": [
+                    "ALG-005"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-013_ING-008_incoming.txt",
+                    "LBL-PRD-003-SCN-013"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": "PRD-003",
+                "potentially_affected_product_id": "PRD-001",
+                "allergen_id": "ALG-005",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SCN-013_ING-008_incoming.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            },
+            {
+                "source_product_id": "PRD-003",
+                "potentially_affected_product_id": "PRD-002",
+                "allergen_id": "ALG-005",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-001",
+                    "CLN-002",
+                    "SCN-013_ING-008_incoming.txt"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Peanut paste replaces palm oil; no matching rule.",
+        "missing_evidence_expected": [
+            "No matching substitution rule"
+        ],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-014",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [
+                    "ALG-002"
+                ],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-014_ING-011_incoming.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-014",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [
+                    "ALG-002"
+                ],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-014_ING-011_incoming.txt",
+                    "LBL-PRD-004-SCN-014"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Butter replaced by sunflower oil; milk removed from recipe-derived profile, not proof of milk-free production.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-015",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-005",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-006",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [
+                    "ALG-006"
+                ],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-015_ING-009_incoming.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-005",
+                "label_id": "LBL-PRD-005-SCN-015",
+                "missing_allergen_ids": [
+                    "ALG-006"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-015_ING-009_incoming.txt",
+                    "LBL-PRD-005-SCN-015"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Almond flour replaces coconut; no matching rule; tree nut identity almond.",
+        "missing_evidence_expected": [
+            "No matching substitution rule"
+        ],
+        "specific_nut_identity": "almond",
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-017",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": null,
+                "precautionary_allergen_ids": null,
+                "newly_introduced_allergen_ids": null,
+                "removed_allergen_ids": null,
+                "uncertainties": [
+                    "Proposed ingredient profile unresolved"
+                ],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SUP-005_ING-007_v1.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-017",
+                "missing_allergen_ids": null,
+                "unsupported_allergen_ids": null,
+                "verification_status": "INSUFFICIENT_EVIDENCE",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SUP-005_ING-007_v1.txt",
+                    "LBL-PRD-002-SCN-017"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_EVIDENCE",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Proposed specification unavailable; current profile unknown; baseline is not proof of proposed composition.",
+        "missing_evidence_expected": [
+            "Specification not found: SCN-017_unavailable.txt"
+        ],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-018",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-003",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": null,
+                "precautionary_allergen_ids": null,
+                "newly_introduced_allergen_ids": null,
+                "removed_allergen_ids": null,
+                "uncertainties": [
+                    "Conflicting milk and soy statements"
+                ],
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-018_ING-014_v1.txt",
+                    "SCN-018_ING-014_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-003",
+                "label_id": "LBL-PRD-003-SCN-018",
+                "missing_allergen_ids": null,
+                "unsupported_allergen_ids": null,
+                "verification_status": "INSUFFICIENT_EVIDENCE",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-018_ING-014_v1.txt",
+                    "SCN-018_ING-014_v2.txt",
+                    "LBL-PRD-003-SCN-018"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_EVIDENCE",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Milk powder/whey and soy lecithin contradict milk-free/soy-free claim; do not remove declarations; resolve supplier conflict.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-019",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-019",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "LBL-PRD-004-SCN-019"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_EVIDENCE",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Cleaning records absent; hold for evidence.",
+        "missing_evidence_expected": [
+            "No cleaning records available: LINE-002"
+        ],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-021",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-021",
+                "missing_allergen_ids": [
+                    "ALG-002"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "LBL-PRD-001-SCN-021"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "BLOCK_LABEL_APPROVAL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Draft omits milk.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-022",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-022",
+                "missing_allergen_ids": [
+                    "ALG-004"
+                ],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "LBL-PRD-002-SCN-022"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "BLOCK_LABEL_APPROVAL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Draft omits soy.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-023",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-003",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-003",
+                "label_id": "LBL-PRD-003-SCN-023",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [
+                    "ALG-005"
+                ],
+                "verification_status": "MISMATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-003",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-005",
+                    "ING-012",
+                    "ING-014",
+                    "ING-015",
+                    "ING-016",
+                    "LBL-PRD-003-SCN-023"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "BLOCK_LABEL_APPROVAL",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Draft peanut declaration unsupported by recipe; investigate before removal.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-025",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-005",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-005",
+                "label_id": "LBL-PRD-005-SCN-025",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "LBL-PRD-005-SCN-025"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": "PRD-004",
+                "potentially_affected_product_id": "PRD-005",
+                "allergen_id": "ALG-005",
+                "production_line_id": "LINE-002",
+                "source_ids": [
+                    "LINE-002",
+                    "CLN-SCN-025"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_QA_REVIEW",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Peanut Bites to Harvest Oat; missing allergen-specific cleaning verification.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-026",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-026",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "LBL-PRD-001-SCN-026"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": "PRD-002",
+                "potentially_affected_product_id": "PRD-001",
+                "allergen_id": "ALG-004",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-SCN-026"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_QA_REVIEW",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Choco Crunch to Classic Butter; missing soy-specific cleaning verification.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-027",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-027",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "LBL-PRD-002-SCN-027"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [
+            {
+                "source_product_id": null,
+                "potentially_affected_product_id": "PRD-002",
+                "allergen_id": "ALG-007",
+                "production_line_id": "LINE-001",
+                "source_ids": [
+                    "LINE-001",
+                    "CLN-SCN-027"
+                ],
+                "status": "POTENTIAL_NOT_CONFIRMED"
+            }
+        ],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "HOLD_FOR_QA_REVIEW",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Sesame trial batch to Choco Crunch; source product ID not supplied; do not invent one.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-029",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-029_ING-008_v1.txt",
+                    "SCN-029_ING-008_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-029",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-029_ING-008_v1.txt",
+                    "SCN-029_ING-008_v2.txt",
+                    "LBL-PRD-004-SCN-029"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "NO_CHANGE_REQUIRED",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Administrative contact change only; synthetic transition verification supplied.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-030",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-005",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-007",
+                    "ALG-008"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-030_ING-002_incoming.txt",
+                    "SCN-030_ING-020_current.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-005",
+                "label_id": "LBL-PRD-005-SCN-030",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-005",
+                    "ING-010",
+                    "ING-002",
+                    "ING-017",
+                    "ING-020",
+                    "ING-018",
+                    "ING-019",
+                    "ING-011",
+                    "ING-003",
+                    "SCN-030_ING-002_incoming.txt",
+                    "SCN-030_ING-020_current.txt",
+                    "LBL-PRD-005-SCN-030"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "NO_CHANGE_REQUIRED",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Honey to sugar; no recipe allergen change; sulphites 25 mg/kg in supplied synthetic record; jurisdiction unspecified.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    },
+    {
+        "case_id": "SCN-031",
+        "review_status": "DRAFT_UNREVIEWED",
+        "affected_products": [
+            {
+                "product_id": "PRD-001",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt"
+                ]
+            },
+            {
+                "product_id": "PRD-004",
+                "baseline_confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-005"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "uncertainties": [],
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt"
+                ]
+            }
+        ],
+        "label_verifications": [
+            {
+                "product_id": "PRD-001",
+                "label_id": "LBL-PRD-001-SCN-031",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-001",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-011",
+                    "ING-015",
+                    "ING-016",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt",
+                    "LBL-PRD-001-SCN-031"
+                ]
+            },
+            {
+                "product_id": "PRD-002",
+                "label_id": "LBL-PRD-002-SCN-031",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-002",
+                    "ING-001",
+                    "ING-002",
+                    "ING-004",
+                    "ING-005",
+                    "ING-006",
+                    "ING-007",
+                    "ING-003",
+                    "ING-016",
+                    "ING-015",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt",
+                    "LBL-PRD-002-SCN-031"
+                ]
+            },
+            {
+                "product_id": "PRD-004",
+                "label_id": "LBL-PRD-004-SCN-031",
+                "missing_allergen_ids": [],
+                "unsupported_allergen_ids": [],
+                "verification_status": "MATCH",
+                "scope": "Project group IDs only; not legal or full label verification",
+                "source_ids": [
+                    "RCP-004",
+                    "ING-001",
+                    "ING-002",
+                    "ING-003",
+                    "ING-004",
+                    "ING-005",
+                    "ING-008",
+                    "ING-011",
+                    "ING-016",
+                    "SCN-031_ING-004_v1.txt",
+                    "SCN-031_ING-004_v2.txt",
+                    "LBL-PRD-004-SCN-031"
+                ]
+            }
+        ],
+        "required_focal_cross_contact_risks": [],
+        "cross_contact_scoring_scope": "Non-exhaustive focal risks only; empty list is not proof of absence; review additional pathways before scoring.",
+        "expected_disposition": "NO_CHANGE_REQUIRED",
+        "disposition_scope": "Focal issue only; mandatory QA and no release for every case.",
+        "required_focal_finding": "Butter renewal unchanged; synthetic transition verification supplied.",
+        "missing_evidence_expected": [],
+        "specific_nut_identity": null,
+        "human_review_required": true,
+        "production_release_authorized": false,
+        "reviewer": null
+    }
+]

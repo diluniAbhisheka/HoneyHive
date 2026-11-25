@@ -1,0 +1,114 @@
+Collecting original evidence...
+Building source index...
+
+--- REGISTERED SOURCE IDS ---
+ALG-001
+ALG-002
+ALG-003
+ALG-004
+ALG-005
+ALG-006
+ALG-007
+ALG-008
+CLN-001
+CLN-002
+ING-001
+ING-002
+ING-003
+ING-004
+ING-005
+ING-006
+ING-007
+ING-015
+ING-016
+LBL-PRD-002-V1
+LBL-PRD-002-V2
+LINE-001
+PRD-002
+RCP-002
+SUP-001
+SUP-002
+SUP-003
+SUP-004
+SUP-005
+SUP-005_ING-007_v1.txt
+SUP-005_ING-007_v2.txt
+SUP-008
+
+Total sources: 32
+
+--- SOURCE AVAILABILITY CHECKS ---
+PASS: SUP-005_ING-007_v1.txt
+PASS: SUP-005_ING-007_v2.txt
+PASS: ING-007
+PASS: RCP-002
+PASS: PRD-002
+PASS: LINE-001
+PASS: CLN-001
+PASS: CLN-002
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+
+--- REAL REFERENCE VALIDATION ---
+{
+    "source_id": "SUP-005_ING-007_v2.txt",
+    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+    "status": "VALID"
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+
+--- REAL REFERENCE VALIDATION ---
+{
+    "source_id": "SUP-005_ING-007_v2.txt",
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+
+--- REAL REFERENCE VALIDATION ---
+{
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+PASS: LBL-PRD-002-V1
+PASS: LBL-PRD-002-V2
+PASS: ALG-006
+
+Source checks: 11/11
+
+PASS: ALG-006
+
+Source checks: 11/11
+
+Source checks: 11/11
+
+--- REAL REFERENCE VALIDATION ---
+
+--- REAL REFERENCE VALIDATION ---
+{
+--- REAL REFERENCE VALIDATION ---
+{
+{
+    "source_id": "SUP-005_ING-007_v2.txt",
+    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+    "status": "VALID"
+}
+
+SOURCE INDEX INTEGRATION PASSED

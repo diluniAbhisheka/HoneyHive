@@ -1,0 +1,37 @@
+[
+  {
+    "product_id": "PRD-001",
+    "product_name": "Classic Butter",
+    "production_line_id": "LINE-001",
+    "recipe_id": "RCP-001",
+    "baseline_label_id": "LBL-PRD-001-V1"
+  },
+  {
+    "product_id": "PRD-002",
+    "product_name": "Choco Crunch",
+    "production_line_id": "LINE-001",
+    "recipe_id": "RCP-002",
+    "baseline_label_id": "LBL-PRD-002-V1"
+  },
+  {
+    "product_id": "PRD-003",
+    "product_name": "Cream Sandwich",
+    "production_line_id": "LINE-001",
+    "recipe_id": "RCP-003",
+    "baseline_label_id": "LBL-PRD-003-V1"
+  },
+  {
+    "product_id": "PRD-004",
+    "product_name": "Peanut Bites",
+    "production_line_id": "LINE-002",
+    "recipe_id": "RCP-004",
+    "baseline_label_id": "LBL-PRD-004-V1"
+  },
+  {
+    "product_id": "PRD-005",
+    "product_name": "Harvest Oat",
+    "production_line_id": "LINE-002",
+    "recipe_id": "RCP-005",
+    "baseline_label_id": "LBL-PRD-005-V1"
+  }
+]

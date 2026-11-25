@@ -1,0 +1,109 @@
+{
+    "execution_status": "SUCCESS",
+    "result": {
+        "production_line_impacts": [
+            {
+                "production_line_id": "LINE-001",
+                "production_line_name": "Standard Biscuit Line",
+                "existing_handled_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "newly_introduced_allergen_ids": [
+                    "ALG-006"
+                ],
+                "affected_product_ids": [
+                    "PRD-002"
+                ],
+                "potentially_exposed_product_ids": [
+                    "PRD-001",
+                    "PRD-003"
+                ],
+                "explanation": "Production line LINE-001 produces PRD-002 (Choco Crunch), which now contains newly introduced Tree Nuts (ALG-006) via the updated ingredient ING-007. Other products PRD-001 and PRD-003 share the same production line and face potential cross-contact exposure.",
+                "evidence": [
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                    }
+                ]
+            }
+        ],
+        "cross_contact_risks": [
+            {
+                "production_line_id": "LINE-001",
+                "source_product_id": "PRD-002",
+                "potentially_affected_product_id": "PRD-001",
+                "allergen_id": "ALG-006",
+                "allergen_name": "Tree Nuts",
+                "risk_level": "HIGH",
+                "explanation": "PRD-002 introduces a new confirmed allergen (Tree Nuts, ALG-006) to LINE-001, creating a shared-line exposure concern for PRD-001 without verified cleaning controls specific to this new allergen.",
+                "evidence": [
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                    }
+                ]
+            },
+            {
+                "production_line_id": "LINE-001",
+                "source_product_id": "PRD-002",
+                "potentially_affected_product_id": "PRD-003",
+                "allergen_id": "ALG-006",
+                "allergen_name": "Tree Nuts",
+                "risk_level": "HIGH",
+                "explanation": "PRD-002 introduces a new confirmed allergen (Tree Nuts, ALG-006) to LINE-001, creating a shared-line exposure concern for PRD-003 without verified cleaning controls specific to this new allergen.",
+                "evidence": [
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                    }
+                ]
+            }
+        ],
+        "cleaning_assessments": [
+            {
+                "cleaning_record_id": "CLN-001",
+                "production_line_id": "LINE-001",
+                "recorded_status": "PASS",
+                "evidence_adequacy": "INADEQUATE",
+                "explanation": "While CLN-001 shows a PASS status for wet cleaning, a PASS status does not automatically establish effectiveness against a newly introduced allergen (Tree Nuts / hazelnuts).",
+                "evidence": [
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": "Signed simulated verification record"
+                    }
+                ]
+            },
+            {
+                "cleaning_record_id": "CLN-002",
+                "production_line_id": "LINE-001",
+                "recorded_status": "PASS",
+                "evidence_adequacy": "INADEQUATE",
+                "explanation": "While CLN-002 shows a PASS status for dry cleaning, a PASS status does not automatically establish effectiveness against a newly introduced allergen (Tree Nuts / hazelnuts).",
+                "evidence": [
+                    {
+                        "source_id": "CLN-002",
+                        "excerpt": "Signed simulated verification record"
+                    }
+                ]
+            }
+        ],
+        "recommended_actions": [
+            "Conduct human QA review to evaluate the shared-line cross-contact risk for PRD-001 and PRD-003 resulting from the introduction of Tree Nuts (ALG-006).",
+            "Verify cleaning protocol adequacy specifically for Tree Nuts (hazelnuts) on production line LINE-001.",
+            "Review and update product labeling for affected products as required."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [
+            "Recipe information and baseline allergen profiles for shared-line products PRD-001 and PRD-003 are unavailable.",
+            "Effectiveness of existing wet and dry cleaning protocols against newly introduced Tree Nuts (ALG-006) has not been verified."
+        ],
+        "summary": "The introduction of hazelnut paste in ingredient ING-007 adds a new confirmed allergen, Tree Nuts (ALG-006), to product PRD-002 manufactured on LINE-001. Because LINE-001 also produces PRD-001 and PRD-003, a cross-contact risk is established. Existing cleaning records show PASS status but lack specific validation against the newly introduced allergen, necessitating mandatory human QA review.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "DEV-001",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    }
+}
