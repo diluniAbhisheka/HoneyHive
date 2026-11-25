@@ -4,8 +4,6 @@
 
 An AI-powered decision-support prototype for reviewing allergen information across supplier specifications, biscuit recipes, production records and draft product labels. It helps quality assurance (QA) teams identify discrepancies and potential cross-contact risks when manufacturing information changes.
 
-> **Development status — 25 November 2026:** Backend workflow and single-agent baseline implemented. Frontend integration, held-out validation and comparative live evaluation are pending. This prototype does not certify food safety, establish legal compliance or authorize production release.
-
 ## Problem and solution
 
 Supplier specification changes, compound ingredients, substitutions and translation omissions can introduce inconsistencies between ingredient records and product labels. Shared production equipment and incomplete cleaning records can introduce additional uncertainty. Reviewing these records separately may obscure downstream impacts.
