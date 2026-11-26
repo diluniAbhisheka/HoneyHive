@@ -24,8 +24,8 @@ _MINI_SHIELD = (
     '<svg width="24" height="24" viewBox="0 0 36 36" fill="none" '
     'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
     '<path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" '
-    'fill="#131E30" stroke="#2DD4BF" stroke-width="2.2"/>'
-    '<path d="M12.5 18.2L16.2 21.9L23.8 14.3" stroke="#2DD4BF" stroke-width="2.4" '
+    'fill="var(--ag-bg-card)" stroke="var(--ag-accent)" stroke-width="2.2"/>'
+    '<path d="M12.5 18.2L16.2 21.9L23.8 14.3" stroke="var(--ag-accent)" stroke-width="2.4" '
     'stroke-linecap="round" stroke-linejoin="round"/>'
     "</svg>"
 )
@@ -39,8 +39,8 @@ def render_sidebar() -> str:
             <div class="ag-sidebar-brand">
                 {_MINI_SHIELD}
                 <div>
-                    <div style="font-size:0.98rem; font-weight:700; color:#F1F5F9; line-height:1.15;">{html.escape(APP_NAME)}</div>
-                    <div style="font-size:0.72rem; color:#94A3B8; line-height:1.2;">{html.escape(TEAM_NAME)} &bull; Allergen QA</div>
+                    <div style="font-size:0.98rem; font-weight:700; color:var(--ag-text); line-height:1.15;">{html.escape(APP_NAME)}</div>
+                    <div style="font-size:0.72rem; color:var(--ag-text-muted); line-height:1.2;">{html.escape(TEAM_NAME)} &bull; Allergen QA</div>
                 </div>
             </div>
             """
@@ -75,6 +75,8 @@ def render_sidebar() -> str:
                 st.rerun()
 
         st.markdown("---")
+        st.caption("Appearance: use the top-right menu → Settings → Theme. If needed, refresh styling below.")
+        st.button("Refresh appearance", key="refresh_appearance", use_container_width=True)
         assessment = st.session_state.get("active_assessment")
         if assessment:
             st.caption(f"Active Case: `{assessment.get('case_id', 'UNASSIGNED')}`")

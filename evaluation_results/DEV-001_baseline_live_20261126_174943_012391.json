@@ -1,0 +1,2509 @@
+{
+    "case_id": "DEV-001",
+    "trigger_type": "supplier_change",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-2.5-flash",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "specification_analyses": [
+        {
+            "document_id": "SUP-005_ING-007_v1.txt",
+            "role": "previous",
+            "composition": [
+                "Sugar",
+                "cocoa mass",
+                "cocoa butter",
+                "milk powder",
+                "emulsifier (soy lecithin)"
+            ],
+            "allergens": [
+                {
+                    "allergen_id": "ALG-002",
+                    "allergen_name": "Milk",
+                    "status": "confirmed",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                },
+                {
+                    "allergen_id": "ALG-004",
+                    "allergen_name": "Soy",
+                    "status": "confirmed",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                }
+            ],
+            "missing_information": []
+        },
+        {
+            "document_id": "SUP-005_ING-007_v2.txt",
+            "role": "proposed",
+            "composition": [
+                "Sugar",
+                "cocoa mass",
+                "cocoa butter",
+                "milk powder",
+                "emulsifier (soy lecithin)",
+                "hazelnut paste"
+            ],
+            "allergens": [
+                {
+                    "allergen_id": "ALG-002",
+                    "allergen_name": "Milk",
+                    "status": "confirmed",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                },
+                {
+                    "allergen_id": "ALG-004",
+                    "allergen_name": "Soy",
+                    "status": "confirmed",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                },
+                {
+                    "allergen_id": "ALG-006",
+                    "allergen_name": "Tree Nuts",
+                    "status": "confirmed",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                }
+            ],
+            "missing_information": []
+        }
+    ],
+    "affected_products": [
+        {
+            "product_id": "PRD-002",
+            "product_name": "Choco Crunch",
+            "confirmed_allergen_ids": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004",
+                "ALG-006"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+                "ALG-006"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+                {
+                    "source_id": "RCP-002",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "ING-001",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "ING-004",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-002",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "ING-005",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-003",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "SUP-005_ING-007_v1.txt",
+                    "excerpt": "Allergen statement: Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                }
+            ],
+            "uncertainties": []
+        }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+        {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [
+                "ALG-006"
+            ],
+            "affected_product_ids": [
+                "PRD-002"
+            ],
+            "potentially_exposed_product_ids": [
+                "PRD-001",
+                "PRD-003"
+            ],
+            "explanation": "The ingredient change in ING-007 introduces Hazelnut (Tree Nuts, ALG-006) into PRD-002. This allergen was not previously listed as handled on production line LINE-001, making it a newly introduced allergen to this line. Products PRD-001 and PRD-003 share LINE-001 and do not contain Tree Nuts, thus are potentially exposed.",
+            "evidence": [
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "PRD-002",
+                    "excerpt": null,
+                    "field": "production_line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "LINE-001",
+                    "excerpt": null,
+                    "field": "handled_allergen_ids",
+                    "value": "ALG-006",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LINE-001",
+                    "excerpt": null,
+                    "field": "products",
+                    "value": "PRD-001",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LINE-001",
+                    "excerpt": null,
+                    "field": "products",
+                    "value": "PRD-003",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "RCP-001",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "RCP-003",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                }
+            ]
+        }
+    ],
+    "cross_contact_risks": [
+        {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-001",
+            "allergen_id": "ALG-006",
+            "allergen_name": "Tree Nuts",
+            "risk_level": "HIGH",
+            "explanation": "PRD-002 now contains Hazelnut (ALG-006), which is a newly introduced allergen to LINE-001. PRD-001 is manufactured on the same line and does not contain Tree Nuts. Without verified cleaning controls specific to hazelnut, there is a high risk of cross-contact.",
+            "evidence": [
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "PRD-002",
+                    "excerpt": null,
+                    "field": "production_line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "LINE-001",
+                    "excerpt": null,
+                    "field": "handled_allergen_ids",
+                    "value": "ALG-006",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "PRD-001",
+                    "excerpt": null,
+                    "field": "production_line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "RCP-001",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                }
+            ]
+        },
+        {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-003",
+            "allergen_id": "ALG-006",
+            "allergen_name": "Tree Nuts",
+            "risk_level": "HIGH",
+            "explanation": "PRD-002 now contains Hazelnut (ALG-006), which is a newly introduced allergen to LINE-001. PRD-003 is manufactured on the same line and does not contain Tree Nuts. Without verified cleaning controls specific to hazelnut, there is a high risk of cross-contact.",
+            "evidence": [
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "PRD-002",
+                    "excerpt": null,
+                    "field": "production_line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "LINE-001",
+                    "excerpt": null,
+                    "field": "handled_allergen_ids",
+                    "value": "ALG-006",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "PRD-003",
+                    "excerpt": null,
+                    "field": "production_line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "RCP-003",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                }
+            ]
+        }
+    ],
+    "cleaning_assessments": [
+        {
+            "cleaning_record_id": "CLN-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-001 indicates a 'Wet clean' with a 'PASS' status after 'Choco Crunch' (PRD-002) production. However, this record does not provide specific evidence (e.g., allergen testing) to confirm the effectiveness of the cleaning method against hazelnut residue, which is a newly introduced allergen to this production line. The general 'PASS' status is insufficient to establish effectiveness for the new allergen.",
+            "evidence": [
+                {
+                    "source_id": "CLN-001",
+                    "excerpt": null,
+                    "field": "line_id",
+                    "value": "LINE-001",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "CLN-001",
+                    "excerpt": null,
+                    "field": "previous_product",
+                    "value": "Choco Crunch",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "CLN-001",
+                    "excerpt": null,
+                    "field": "next_product",
+                    "value": "Classic Butter",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "CLN-001",
+                    "excerpt": null,
+                    "field": "method",
+                    "value": "Wet clean",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "CLN-001",
+                    "excerpt": null,
+                    "field": "verification_status",
+                    "value": "PASS",
+                    "operator": "equals"
+                },
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                }
+            ]
+        }
+    ],
+    "label_verifications": [
+        {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-V2",
+            "expected_confirmed_allergen_ids": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004",
+                "ALG-006"
+            ],
+            "declared_allergen_ids": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+            ],
+            "missing_allergen_ids": [
+                "ALG-006"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "The proposed label (LBL-PRD-002-V2) for Choco Crunch (PRD-002) fails to declare 'Tree Nuts' (specifically Hazelnut, ALG-006), which is a newly introduced confirmed allergen from the updated Chocolate Chips (ING-007) specification.",
+            "evidence": [
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-001",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-002",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-003",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-004",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-006",
+                    "operator": "contains"
+                },
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "RCP-002",
+                    "excerpt": null,
+                    "field": "ingredient_ids",
+                    "value": "ING-007",
+                    "operator": "contains"
+                }
+            ]
+        }
+    ],
+    "label_discrepancies": [
+        {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-V2",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+                "ALG-006"
+            ],
+            "explanation": "The proposed label for PRD-002 does not declare Tree Nuts (Hazelnut), which is a newly introduced confirmed allergen in the updated ingredient specification for ING-007.",
+            "priority": "HIGH",
+            "evidence": [
+                {
+                    "source_id": "SUP-005_ING-007_v2.txt",
+                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                },
+                {
+                    "source_id": "LBL-PRD-002-V2",
+                    "excerpt": null,
+                    "field": "declared_allergen_ids",
+                    "value": "ALG-006",
+                    "operator": "contains"
+                }
+            ]
+        }
+    ],
+    "additional_findings": [
+        "The 'handled_allergen_ids' for LINE-001 in the production lines record does not include ALG-006 (Tree Nuts), confirming that Tree Nuts are new to the line and require a review of line-specific allergen controls."
+    ],
+    "recommended_actions": [
+        "Update the proposed label for PRD-002 (Choco Crunch) to include 'Tree Nuts (Hazelnut)' in the allergen declaration.",
+        "Conduct a thorough review and validation of cleaning procedures on LINE-001 to ensure effectiveness against Tree Nuts (Hazelnut) residue, especially before manufacturing products that do not contain this allergen. This should include specific allergen testing.",
+        "Update the 'handled_allergen_ids' for LINE-001 to include ALG-006 (Tree Nuts).",
+        "Human QA review is mandatory for all findings before production release or label approval."
+    ],
+    "missing_evidence": [
+        "Evidence of cleaning effectiveness (e.g., allergen testing results) specifically for hazelnut on LINE-001 after PRD-002 production."
+    ],
+    "uncertainties": [
+        "The effectiveness of the 'Wet clean' method (CLN-001) against hazelnut residue without specific allergen verification data."
+    ],
+    "summary": "A supplier change to Chocolate Chips (ING-007) introduces Hazelnut (ALG-006) as a new confirmed allergen to the Choco Crunch product (PRD-002). This allergen is new to Production Line LINE-001 and creates a high cross-contact risk for other products (PRD-001, PRD-003) produced on the same line, as current cleaning records lack specific verification for hazelnut removal. Furthermore, the proposed label for PRD-002 fails to declare the newly introduced Tree Nuts (Hazelnut) allergen, constituting a critical safety discrepancy. Human QA review is mandatory to address label correction and validate production line cleaning protocols.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+        "SINGLE_AGENT": {
+            "status": "ISSUES_FOUND",
+            "reference_validation": {
+                "validation_status": "ISSUES_FOUND",
+                "total_references": 44,
+                "valid_references": 35,
+                "flagged_references": 9,
+                "details": [
+                    {
+                        "source_id": "SUP-005_ING-007_v1.txt",
+                        "excerpt": "Contains milk and soy.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[0].allergens[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v1.txt",
+                        "excerpt": "Contains milk and soy.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[0].allergens[1]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[1].allergens[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[1].allergens[1]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[1].allergens[2]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.specification_analyses[1].allergens[2]"
+                    },
+                    {
+                        "source_id": "RCP-002",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "ING-001",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "ING-004",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-002",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "ING-005",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-003",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v1.txt",
+                        "excerpt": "Allergen statement: Contains milk and soy.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.affected_products[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "PRD-002",
+                        "excerpt": null,
+                        "field": "production_line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "LINE-001",
+                        "excerpt": null,
+                        "field": "handled_allergen_ids",
+                        "value": "ALG-006",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "LINE-001",
+                        "excerpt": null,
+                        "field": "products",
+                        "value": "PRD-001",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "LINE-001",
+                        "excerpt": null,
+                        "field": "products",
+                        "value": "PRD-003",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "RCP-001",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "RCP-003",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.production_line_impacts[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[0]"
+                    },
+                    {
+                        "source_id": "PRD-002",
+                        "excerpt": null,
+                        "field": "production_line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[0]"
+                    },
+                    {
+                        "source_id": "LINE-001",
+                        "excerpt": null,
+                        "field": "handled_allergen_ids",
+                        "value": "ALG-006",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.cross_contact_risks[0]"
+                    },
+                    {
+                        "source_id": "PRD-001",
+                        "excerpt": null,
+                        "field": "production_line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[0]"
+                    },
+                    {
+                        "source_id": "RCP-001",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.cross_contact_risks[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[1]"
+                    },
+                    {
+                        "source_id": "PRD-002",
+                        "excerpt": null,
+                        "field": "production_line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[1]"
+                    },
+                    {
+                        "source_id": "LINE-001",
+                        "excerpt": null,
+                        "field": "handled_allergen_ids",
+                        "value": "ALG-006",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.cross_contact_risks[1]"
+                    },
+                    {
+                        "source_id": "PRD-003",
+                        "excerpt": null,
+                        "field": "production_line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cross_contact_risks[1]"
+                    },
+                    {
+                        "source_id": "RCP-003",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.cross_contact_risks[1]"
+                    },
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": null,
+                        "field": "line_id",
+                        "value": "LINE-001",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": null,
+                        "field": "previous_product",
+                        "value": "Choco Crunch",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": null,
+                        "field": "next_product",
+                        "value": "Classic Butter",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": null,
+                        "field": "method",
+                        "value": "Wet clean",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "CLN-001",
+                        "excerpt": null,
+                        "field": "verification_status",
+                        "value": "PASS",
+                        "operator": "equals",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.cleaning_assessments[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-001",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-002",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-003",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-004",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-006",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "RCP-002",
+                        "excerpt": null,
+                        "field": "ingredient_ids",
+                        "value": "ING-007",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALID",
+                        "path": "result.label_verifications[0]"
+                    },
+                    {
+                        "source_id": "SUP-005_ING-007_v2.txt",
+                        "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                        "field": null,
+                        "value": null,
+                        "operator": null,
+                        "reference_type": "TEXT",
+                        "status": "VALID",
+                        "path": "result.label_discrepancies[0]"
+                    },
+                    {
+                        "source_id": "LBL-PRD-002-V2",
+                        "excerpt": null,
+                        "field": "declared_allergen_ids",
+                        "value": "ALG-006",
+                        "operator": "contains",
+                        "reference_type": "STRUCTURED",
+                        "status": "VALUE_MISMATCH",
+                        "path": "result.label_discrepancies[0]"
+                    }
+                ],
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            },
+            "coverage_validation": {
+                "coverage_status": "COVERAGE_GAPS_FOUND",
+                "total_checks": 10,
+                "passed_checks": 8,
+                "failed_checks": 2,
+                "issues": [
+                    {
+                        "path": "cross_contact_risks[0]",
+                        "status": "REQUIRED_SOURCE_MISSING",
+                        "required_source_id": "LINE-001"
+                    },
+                    {
+                        "path": "cross_contact_risks[1]",
+                        "status": "REQUIRED_SOURCE_MISSING",
+                        "required_source_id": "LINE-001"
+                    }
+                ],
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            },
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+    },
+    "unresolved_validation_issues": [
+        {
+            "agent": "SINGLE_AGENT",
+            "status": "ISSUES_FOUND",
+            "details": {
+                "status": "ISSUES_FOUND",
+                "reference_validation": {
+                    "validation_status": "ISSUES_FOUND",
+                    "total_references": 44,
+                    "valid_references": 35,
+                    "flagged_references": 9,
+                    "details": [
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[0].allergens[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[0].allergens[1]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[1]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[2]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[2]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-001",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-004",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-005",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Allergen statement: Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "PRD-001",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "PRD-003",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "previous_product",
+                            "value": "Choco Crunch",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "next_product",
+                            "value": "Classic Butter",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "method",
+                            "value": "Wet clean",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-004",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_discrepancies[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.label_discrepancies[0]"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "coverage_validation": {
+                    "coverage_status": "COVERAGE_GAPS_FOUND",
+                    "total_checks": 10,
+                    "passed_checks": 8,
+                    "failed_checks": 2,
+                    "issues": [
+                        {
+                            "path": "cross_contact_risks[0]",
+                            "status": "REQUIRED_SOURCE_MISSING",
+                            "required_source_id": "LINE-001"
+                        },
+                        {
+                            "path": "cross_contact_risks[1]",
+                            "status": "REQUIRED_SOURCE_MISSING",
+                            "required_source_id": "LINE-001"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        }
+    ],
+    "validation_history": [
+        {
+            "agent": "SINGLE_AGENT",
+            "recheck_count": 0,
+            "validation": {
+                "status": "ISSUES_FOUND",
+                "reference_validation": {
+                    "validation_status": "ISSUES_FOUND",
+                    "total_references": 44,
+                    "valid_references": 35,
+                    "flagged_references": 9,
+                    "details": [
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[0].allergens[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[0].allergens[1]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[1]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[2]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.specification_analyses[1].allergens[2]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-001",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-004",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "ING-005",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Allergen statement: Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.affected_products[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.production_line_impacts[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "PRD-001",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "PRD-003",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.cross_contact_risks[1]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "previous_product",
+                            "value": "Choco Crunch",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "next_product",
+                            "value": "Classic Butter",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "method",
+                            "value": "Wet clean",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-004",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_discrepancies[0]"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALUE_MISMATCH",
+                            "path": "result.label_discrepancies[0]"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "coverage_validation": {
+                    "coverage_status": "COVERAGE_GAPS_FOUND",
+                    "total_checks": 10,
+                    "passed_checks": 8,
+                    "failed_checks": 2,
+                    "issues": [
+                        {
+                            "path": "cross_contact_risks[0]",
+                            "status": "REQUIRED_SOURCE_MISSING",
+                            "required_source_id": "LINE-001"
+                        },
+                        {
+                            "path": "cross_contact_risks[1]",
+                            "status": "REQUIRED_SOURCE_MISSING",
+                            "required_source_id": "LINE-001"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        }
+    ],
+    "registered_source_count": 40,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+        "execution_status": "SUCCESS",
+        "architecture": "SINGLE_AGENT",
+        "model": "gemini-2.5-flash",
+        "duration_seconds": 33.328,
+        "result": {
+            "specification_analyses": [
+                {
+                    "document_id": "SUP-005_ING-007_v1.txt",
+                    "role": "previous",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)"
+                    ],
+                    "allergens": [
+                        {
+                            "allergen_id": "ALG-002",
+                            "allergen_name": "Milk",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v1.txt",
+                                    "excerpt": "Contains milk and soy.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-004",
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v1.txt",
+                                    "excerpt": "Contains milk and soy.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                }
+                            ]
+                        }
+                    ],
+                    "missing_information": []
+                },
+                {
+                    "document_id": "SUP-005_ING-007_v2.txt",
+                    "role": "proposed",
+                    "composition": [
+                        "Sugar",
+                        "cocoa mass",
+                        "cocoa butter",
+                        "milk powder",
+                        "emulsifier (soy lecithin)",
+                        "hazelnut paste"
+                    ],
+                    "allergens": [
+                        {
+                            "allergen_id": "ALG-002",
+                            "allergen_name": "Milk",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",
+                                    "excerpt": "Contains milk, soy and hazelnuts.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-004",
+                            "allergen_name": "Soy",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",
+                                    "excerpt": "Contains milk, soy and hazelnuts.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                }
+                            ]
+                        },
+                        {
+                            "allergen_id": "ALG-006",
+                            "allergen_name": "Tree Nuts",
+                            "status": "confirmed",
+                            "evidence": [
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",
+                                    "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                },
+                                {
+                                    "source_id": "SUP-005_ING-007_v2.txt",
+                                    "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                                    "field": null,
+                                    "value": null,
+                                    "operator": null
+                                }
+                            ]
+                        }
+                    ],
+                    "missing_information": []
+                }
+            ],
+            "affected_products": [
+                {
+                    "product_id": "PRD-002",
+                    "product_name": "Choco Crunch",
+                    "confirmed_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004",
+                        "ALG-006"
+                    ],
+                    "precautionary_allergen_ids": [],
+                    "newly_introduced_allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "removed_allergen_ids": [],
+                    "evidence": [
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "ING-001",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "ING-004",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "ING-005",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v1.txt",
+                            "excerpt": "Allergen statement: Contains milk and soy.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ],
+                    "uncertainties": []
+                }
+            ],
+            "substitution_concerns": [],
+            "production_line_impacts": [
+                {
+                    "production_line_id": "LINE-001",
+                    "production_line_name": "Standard Biscuit Line",
+                    "existing_handled_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004"
+                    ],
+                    "newly_introduced_allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "affected_product_ids": [
+                        "PRD-002"
+                    ],
+                    "potentially_exposed_product_ids": [
+                        "PRD-001",
+                        "PRD-003"
+                    ],
+                    "explanation": "The ingredient change in ING-007 introduces Hazelnut (Tree Nuts, ALG-006) into PRD-002. This allergen was not previously listed as handled on production line LINE-001, making it a newly introduced allergen to this line. Products PRD-001 and PRD-003 share LINE-001 and do not contain Tree Nuts, thus are potentially exposed.",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        }
+                    ]
+                }
+            ],
+            "cross_contact_risks": [
+                {
+                    "production_line_id": "LINE-001",
+                    "source_product_id": "PRD-002",
+                    "potentially_affected_product_id": "PRD-001",
+                    "allergen_id": "ALG-006",
+                    "allergen_name": "Tree Nuts",
+                    "risk_level": "HIGH",
+                    "explanation": "PRD-002 now contains Hazelnut (ALG-006), which is a newly introduced allergen to LINE-001. PRD-001 is manufactured on the same line and does not contain Tree Nuts. Without verified cleaning controls specific to hazelnut, there is a high risk of cross-contact.",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "PRD-001",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        }
+                    ]
+                },
+                {
+                    "production_line_id": "LINE-001",
+                    "source_product_id": "PRD-002",
+                    "potentially_affected_product_id": "PRD-003",
+                    "allergen_id": "ALG-006",
+                    "allergen_name": "Tree Nuts",
+                    "risk_level": "HIGH",
+                    "explanation": "PRD-002 now contains Hazelnut (ALG-006), which is a newly introduced allergen to LINE-001. PRD-003 is manufactured on the same line and does not contain Tree Nuts. Without verified cleaning controls specific to hazelnut, there is a high risk of cross-contact.",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "PRD-003",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        }
+                    ]
+                }
+            ],
+            "cleaning_assessments": [
+                {
+                    "cleaning_record_id": "CLN-001",
+                    "production_line_id": "LINE-001",
+                    "recorded_status": "PASS",
+                    "evidence_adequacy": "INADEQUATE",
+                    "explanation": "Cleaning record CLN-001 indicates a 'Wet clean' with a 'PASS' status after 'Choco Crunch' (PRD-002) production. However, this record does not provide specific evidence (e.g., allergen testing) to confirm the effectiveness of the cleaning method against hazelnut residue, which is a newly introduced allergen to this production line. The general 'PASS' status is insufficient to establish effectiveness for the new allergen.",
+                    "evidence": [
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "line_id",
+                            "value": "LINE-001",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "previous_product",
+                            "value": "Choco Crunch",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "next_product",
+                            "value": "Classic Butter",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "method",
+                            "value": "Wet clean",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        }
+                    ]
+                }
+            ],
+            "label_verifications": [
+                {
+                    "product_id": "PRD-002",
+                    "label_id": "LBL-PRD-002-V2",
+                    "expected_confirmed_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004",
+                        "ALG-006"
+                    ],
+                    "declared_allergen_ids": [
+                        "ALG-001",
+                        "ALG-002",
+                        "ALG-003",
+                        "ALG-004"
+                    ],
+                    "missing_allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "unsupported_allergen_ids": [],
+                    "verification_status": "MISMATCH",
+                    "explanation": "The proposed label (LBL-PRD-002-V2) for Choco Crunch (PRD-002) fails to declare 'Tree Nuts' (specifically Hazelnut, ALG-006), which is a newly introduced confirmed allergen from the updated Chocolate Chips (ING-007) specification.",
+                    "evidence": [
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-004",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains"
+                        }
+                    ]
+                }
+            ],
+            "label_discrepancies": [
+                {
+                    "product_id": "PRD-002",
+                    "label_id": "LBL-PRD-002-V2",
+                    "discrepancy_type": "MISSING_ALLERGEN",
+                    "allergen_ids": [
+                        "ALG-006"
+                    ],
+                    "explanation": "The proposed label for PRD-002 does not declare Tree Nuts (Hazelnut), which is a newly introduced confirmed allergen in the updated ingredient specification for ING-007.",
+                    "priority": "HIGH",
+                    "evidence": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-006",
+                            "operator": "contains"
+                        }
+                    ]
+                }
+            ],
+            "additional_findings": [
+                "The 'handled_allergen_ids' for LINE-001 in the production lines record does not include ALG-006 (Tree Nuts), confirming that Tree Nuts are new to the line and require a review of line-specific allergen controls."
+            ],
+            "recommended_actions": [
+                "Update the proposed label for PRD-002 (Choco Crunch) to include 'Tree Nuts (Hazelnut)' in the allergen declaration.",
+                "Conduct a thorough review and validation of cleaning procedures on LINE-001 to ensure effectiveness against Tree Nuts (Hazelnut) residue, especially before manufacturing products that do not contain this allergen. This should include specific allergen testing.",
+                "Update the 'handled_allergen_ids' for LINE-001 to include ALG-006 (Tree Nuts).",
+                "Human QA review is mandatory for all findings before production release or label approval."
+            ],
+            "missing_evidence": [
+                "Evidence of cleaning effectiveness (e.g., allergen testing results) specifically for hazelnut on LINE-001 after PRD-002 production."
+            ],
+            "uncertainties": [
+                "The effectiveness of the 'Wet clean' method (CLN-001) against hazelnut residue without specific allergen verification data."
+            ],
+            "overall_assessment": "DISCREPANCIES_FOUND",
+            "summary": "A supplier change to Chocolate Chips (ING-007) introduces Hazelnut (ALG-006) as a new confirmed allergen to the Choco Crunch product (PRD-002). This allergen is new to Production Line LINE-001 and creates a high cross-contact risk for other products (PRD-001, PRD-003) produced on the same line, as current cleaning records lack specific verification for hazelnut removal. Furthermore, the proposed label for PRD-002 fails to declare the newly introduced Tree Nuts (Hazelnut) allergen, constituting a critical safety discrepancy. Human QA review is mandatory to address label correction and validate production line cleaning protocols.",
+            "agent_name": "Single-Agent Baseline",
+            "case_id": "DEV-001",
+            "trigger_type": "supplier_change",
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+        {
+            "node": "evidence_processor",
+            "status": "SUCCESS",
+            "duration_seconds": 0.02
+        },
+        {
+            "node": "single_agent",
+            "status": "SUCCESS",
+            "duration_seconds": 33.332
+        },
+        {
+            "node": "evidence_validation",
+            "status": "ISSUES_FOUND",
+            "duration_seconds": 0.001
+        }
+    ],
+    "total_duration_seconds": 33.353,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+}

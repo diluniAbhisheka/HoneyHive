@@ -106,7 +106,7 @@ def render_side_by_side_label_comparison(
         render_html(
             f"""
             <div style="display:flex; justify-content:space-between; align-items:center; margin:0.6rem 0 0.4rem 0; flex-wrap:wrap; gap:0.5rem;">
-                <div style="font-size:1rem; font-weight:700; color:#F1F5F9;">
+                <div style="font-size:1rem; font-weight:700; color:var(--ag-text);">
                     {html.escape(pname)} ({html.escape(pid)}) &mdash; Label <code>{html.escape(label_id)}</code>
                 </div>
                 {status_badge_html(status)}
@@ -121,9 +121,9 @@ def render_side_by_side_label_comparison(
                 <div class="ag-label-panel">
                     <div class="ag-kpi-label">Existing / Draft Product Label</div>
                     <div class="ag-card-sub">Label ID: <strong>{html.escape(label_id)}</strong></div>
-                    <div style="margin-top:0.6rem; font-size:0.82rem; color:#CBD5E1;">Declared Allergens:</div>
+                    <div style="margin-top:0.6rem; font-size:0.82rem; color:var(--ag-text-sec);">Declared Allergens:</div>
                     {_chips_html(declared, allergen_map, "ag-chip-confirmed", set(unsupported), "ag-chip-unsupported")}
-                    <div style="margin-top:0.75rem; font-size:0.80rem; color:#FBBF24;">
+                    <div style="margin-top:0.75rem; font-size:0.80rem; color:var(--ag-warning);">
                         Unsupported Declarations: {html.escape(', '.join(_format_allergen_name(a, allergen_map) for a in unsupported) or 'None')}
                     </div>
                 </div>
@@ -136,9 +136,9 @@ def render_side_by_side_label_comparison(
                 <div class="ag-label-panel">
                     <div class="ag-kpi-label">Expected Allergen Declarations (From Recipe Evidence)</div>
                     <div class="ag-card-sub">Confirmed ingredient allergens only (precautionary kept separate)</div>
-                    <div style="margin-top:0.6rem; font-size:0.82rem; color:#CBD5E1;">Expected Confirmed Allergens:</div>
+                    <div style="margin-top:0.6rem; font-size:0.82rem; color:var(--ag-text-sec);">Expected Confirmed Allergens:</div>
                     {_chips_html(expected, allergen_map, "ag-chip-confirmed", set(missing), "ag-chip-missing")}
-                    <div style="margin-top:0.75rem; font-size:0.80rem; color:#F87171;">
+                    <div style="margin-top:0.75rem; font-size:0.80rem; color:var(--ag-critical);">
                         Missing Declarations: {html.escape(', '.join(_format_allergen_name(a, allergen_map) for a in missing) or 'None')}
                     </div>
                 </div>

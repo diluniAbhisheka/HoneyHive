@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from frontend.theme import theme_dot
 
 
 def build_exposure_network_dot(
@@ -86,7 +87,7 @@ def build_exposure_network_dot(
         lines_dot.append(f'  "{cid}" -> "{lid}" [label="cleaning control", style="dotted", color="{c_color}"];')
 
     lines_dot.append("}")
-    return "\n".join(lines_dot)
+    return theme_dot("\n".join(lines_dot))
 
 
 def render_cross_contact_network(

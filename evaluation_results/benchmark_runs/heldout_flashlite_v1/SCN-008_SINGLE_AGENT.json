@@ -1,0 +1,1009 @@
+{
+  "case_id": "SCN-008",
+  "architecture": "SINGLE_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 6.045,
+  "report": {
+    "case_id": "SCN-008",
+    "trigger_type": "supplier_change",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-3.5-flash-lite",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+    "specification_analyses": [
+      {
+        "document_id": "SCN-008_ING-014_v1.txt",
+        "role": "previous",
+        "composition": [
+          "sugar",
+          "palm oil",
+          "milk powder",
+          "soy lecithin"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-002",
+            "allergen_name": "Milk",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "missing_information": []
+      },
+      {
+        "document_id": "SCN-008_ING-014_v2.txt",
+        "role": "proposed",
+        "composition": [
+          "sugar",
+          "palm oil",
+          "milk powder",
+          "soy lecithin"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-002",
+            "allergen_name": "Milk",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "allergen_id": "ALG-003",
+            "allergen_name": "Egg",
+            "status": "precautionary",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "missing_information": []
+      }
+    ],
+    "affected_products": [
+      {
+        "product_id": "PRD-003",
+        "product_name": "Cream Sandwich",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-003",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-014",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-008_ING-014_v2.txt",
+            "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+            "field": null,
+            "value": null,
+            "operator": null
+          },
+          {
+            "source_id": "RCP-003",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-005",
+            "operator": "contains"
+          }
+        ],
+        "uncertainties": []
+      }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+      {
+        "production_line_id": "LINE-001",
+        "production_line_name": "Standard Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "newly_introduced_allergen_ids": [],
+        "affected_product_ids": [
+          "PRD-003"
+        ],
+        "potentially_exposed_product_ids": [
+          "PRD-001",
+          "PRD-002"
+        ],
+        "explanation": "The supplier specification update for Cream Filling (ING-014) introduces a precautionary allergen statement ('May contain egg'). Because egg (ALG-003) is already a confirmed ingredient in RCP-003 and handled on LINE-001, no new allergen IDs are introduced to the line profile.",
+        "evidence": [
+          {
+            "source_id": "SCN-008_ING-014_v2.txt",
+            "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+            "field": null,
+            "value": null,
+            "operator": null
+          },
+          {
+            "source_id": "production_lines",
+            "excerpt": null,
+            "field": "production_line_id",
+            "value": "LINE-001",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "cross_contact_risks": [],
+    "cleaning_assessments": [
+      {
+        "cleaning_record_id": "CLN-002",
+        "production_line_id": "LINE-001",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "ADEQUATE",
+        "explanation": "Cleaning record CLN-002 indicates a dry clean between Classic Butter and Cream Sandwich with a PASS verification status. Given that egg is already a confirmed ingredient in the product recipe and line profile, no new cross-contact risk is created.",
+        "evidence": [
+          {
+            "source_id": "CLN-002",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_verifications": [
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-008",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The draft label for PRD-003 correctly declares all confirmed allergens present in the recipe ingredients, including wheat, milk, egg, and soy.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-003-SCN-008",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "additional_findings": [
+      "The updated supplier specification for Cream Filling (ING-014) adds a precautionary 'May contain egg' statement, but egg is already a confirmed component of recipe RCP-003 via Egg Powder (ING-005)."
+    ],
+    "recommended_actions": [
+      "Human QA review is mandatory to verify supplier specification change implementation.",
+      "Ensure manufacturing records reflect the updated supplier specification for ING-014."
+    ],
+    "missing_evidence": [],
+    "uncertainties": [],
+    "summary": "An assessment of the supplier specification update for Cream Filling (ING-014) from version 1 to version 2 indicates the addition of a precautionary 'May contain egg' statement. Since egg is already a confirmed ingredient in the affected product recipe (RCP-003) and handled across production line LINE-001, no new allergens are introduced to the product or production line. The draft label correctly declares all confirmed allergens, and no discrepancies were detected.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 12,
+          "valid_references": 11,
+          "flagged_references": 1,
+          "details": [
+            {
+              "source_id": "SCN-008_ING-014_v1.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v1.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-014",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-005",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "production_lines",
+              "excerpt": null,
+              "field": "production_line_id",
+              "value": "LINE-001",
+              "operator": "equals",
+              "status": "UNKNOWN_SOURCE",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "LBL-PRD-003-SCN-008",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 8,
+          "passed_checks": 7,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 12,
+            "valid_references": 11,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-014",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 8,
+            "passed_checks": 7,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 12,
+            "valid_references": 11,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-014",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 8,
+            "passed_checks": 7,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 40,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "SUCCESS",
+      "architecture": "SINGLE_AGENT",
+      "model": "gemini-3.5-flash-lite",
+      "duration_seconds": 6.009,
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-008_ING-014_v1.txt",
+            "role": "previous",
+            "composition": [
+              "sugar",
+              "palm oil",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v1.txt",
+                    "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v1.txt",
+                    "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-008_ING-014_v2.txt",
+            "role": "proposed",
+            "composition": [
+              "sugar",
+              "palm oil",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-003",
+                "allergen_name": "Egg",
+                "status": "precautionary",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-003",
+            "product_name": "Cream Sandwich",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-014",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains"
+              }
+            ],
+            "uncertainties": []
+          }
+        ],
+        "substitution_concerns": [],
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-003"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-002"
+            ],
+            "explanation": "The supplier specification update for Cream Filling (ING-014) introduces a precautionary allergen statement ('May contain egg'). Because egg (ALG-003) is already a confirmed ingredient in RCP-003 and handled on LINE-001, no new allergen IDs are introduced to the line profile.",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record CLN-002 indicates a dry clean between Classic Butter and Cream Sandwich with a PASS verification status. Given that egg is already a confirmed ingredient in the product recipe and line profile, no new cross-contact risk is created.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_verifications": [
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-008",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The draft label for PRD-003 correctly declares all confirmed allergens present in the recipe ingredients, including wheat, milk, egg, and soy.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-003-SCN-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "additional_findings": [
+          "The updated supplier specification for Cream Filling (ING-014) adds a precautionary 'May contain egg' statement, but egg is already a confirmed component of recipe RCP-003 via Egg Powder (ING-005)."
+        ],
+        "recommended_actions": [
+          "Human QA review is mandatory to verify supplier specification change implementation.",
+          "Ensure manufacturing records reflect the updated supplier specification for ING-014."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [],
+        "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+        "summary": "An assessment of the supplier specification update for Cream Filling (ING-014) from version 1 to version 2 indicates the addition of a precautionary 'May contain egg' statement. Since egg is already a confirmed ingredient in the affected product recipe (RCP-003) and handled across production line LINE-001, no new allergens are introduced to the product or production line. The draft label correctly declares all confirmed allergens, and no discrepancies were detected.",
+        "agent_name": "Single-Agent Baseline",
+        "case_id": "SCN-008",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.031
+      },
+      {
+        "node": "single_agent",
+        "status": "SUCCESS",
+        "duration_seconds": 6.012
+      },
+      {
+        "node": "evidence_validation",
+        "status": "ISSUES_FOUND",
+        "duration_seconds": 0.002
+      }
+    ],
+    "total_duration_seconds": 6.045,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:17:31.348515+00:00"
+}

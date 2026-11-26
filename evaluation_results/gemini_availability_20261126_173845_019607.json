@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "20261126_173845_019607",
+  "models_tested": 6,
+  "models_passed": 2,
+  "results": [
+    {
+      "model": "gemini-2.5-flash-lite",
+      "status": "SUCCESS",
+      "duration_seconds": 3.866,
+      "structured_output_valid": true,
+      "content_check_passed": false,
+      "output": {
+        "ingredient": "Chocolate Chips",
+        "confirmed_allergens": [
+          "milk",
+          "soy"
+        ],
+        "missing_allergens": [
+          "hazelnut"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "status": "SUCCESS",
+      "duration_seconds": 3.99,
+      "structured_output_valid": true,
+      "content_check_passed": true,
+      "output": {
+        "ingredient": "Chocolate Chips",
+        "confirmed_allergens": [
+          "Milk",
+          "Soy",
+          "Tree Nuts (Hazelnut)"
+        ],
+        "missing_allergens": [
+          "Tree Nuts (Hazelnut)"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "status": "SUCCESS",
+      "duration_seconds": 3.195,
+      "structured_output_valid": true,
+      "content_check_passed": false,
+      "output": {
+        "ingredient": "Chocolate Chips",
+        "confirmed_allergens": [
+          "milk",
+          "soy"
+        ],
+        "missing_allergens": [
+          "hazelnut"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": "SUCCESS",
+      "duration_seconds": 5.641,
+      "structured_output_valid": true,
+      "content_check_passed": true,
+      "output": {
+        "ingredient": "Chocolate Chips",
+        "confirmed_allergens": [
+          "Milk",
+          "Soy",
+          "Hazelnut"
+        ],
+        "missing_allergens": [
+          "Hazelnut"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "status": "FAILED",
+      "duration_seconds": 5.443,
+      "structured_output_valid": false,
+      "content_check_passed": false,
+      "error_type": "GoogleAPIError",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "status": "FAILED",
+      "duration_seconds": 2.781,
+      "structured_output_valid": false,
+      "content_check_passed": false,
+      "error_type": "GoogleAPIError",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ]
+}

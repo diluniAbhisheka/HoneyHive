@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import streamlit as st
+from frontend.theme import theme_dot
 
 from frontend.components.status_indicators import status_badge_html
 from frontend.theme import render_html
@@ -86,7 +87,7 @@ def build_langgraph_dot(execution_log: list[dict], report: dict | None) -> str:
 def render_workflow_diagram(execution_log: list[dict], report: dict | None) -> None:
     """Render the interactive LangGraph workflow diagram."""
     dot = build_langgraph_dot(execution_log, report)
-    st.graphviz_chart(dot, use_container_width=True)
+    st.graphviz_chart(theme_dot(dot), use_container_width=True)
 
 
 def render_agent_card(
@@ -124,8 +125,8 @@ def render_agent_card(
         <div class="{card_cls}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.4rem;">
                 <div>
-                    <div style="font-weight:700; font-size:0.96rem; color:#F1F5F9;">{html.escape(title)}</div>
-                    <div style="font-size:0.78rem; color:#94A3B8;">{html.escape(responsibility)}</div>
+                    <div style="font-weight:700; font-size:0.96rem; color:var(--ag-text);">{html.escape(title)}</div>
+                    <div style="font-size:0.78rem; color:var(--ag-text-muted);">{html.escape(responsibility)}</div>
                 </div>
                 <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
                     {status_badge_html(display_status)}
@@ -133,7 +134,7 @@ def render_agent_card(
                     {dur_html}
                 </div>
             </div>
-            <div style="margin-top:0.65rem; font-size:0.84rem; color:#CBD5E1; line-height:1.45;">
+            <div style="margin-top:0.65rem; font-size:0.84rem; color:var(--ag-text-sec); line-height:1.45;">
                 {html.escape(summary)}
             </div>
         </div>

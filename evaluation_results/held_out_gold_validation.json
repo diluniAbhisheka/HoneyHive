@@ -1,0 +1,84 @@
+{
+  "total_cases": 8,
+  "counts": {
+    "STRUCTURAL_PASS": 8
+  },
+  "dataset_errors": [],
+  "api_calls": 0,
+  "semantic_review_completed": false,
+  "results": [
+    {
+      "case_id": "SCN-004",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-008",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-012",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-016",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-020",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-024",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-028",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-032",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    }
+  ],
+  "dataset": "held_out"
+}

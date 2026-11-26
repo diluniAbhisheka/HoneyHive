@@ -10,8 +10,8 @@ _SHIELD_SVG = (
     '<svg width="32" height="32" viewBox="0 0 36 36" fill="none" '
     'xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">'
     '<path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" '
-    'fill="#0F172A" stroke="#2DD4BF" stroke-width="2"/>'
-    '<path d="M12.5 18.2L16.2 21.9L23.8 14.3" stroke="#2DD4BF" stroke-width="2.4" '
+    'fill="var(--ag-bg-secondary)" stroke="var(--ag-accent)" stroke-width="2"/>'
+    '<path d="M12.5 18.2L16.2 21.9L23.8 14.3" stroke="var(--ag-accent)" stroke-width="2.4" '
     'stroke-linecap="round" stroke-linejoin="round"/>'
     "</svg>"
 )

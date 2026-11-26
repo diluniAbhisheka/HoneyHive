@@ -1,4 +1,5 @@
 """Offline structural gold validation; never send gold to agents."""
+import argparse
 import json
 from pathlib import Path
 from collections import Counter
@@ -10,13 +11,30 @@ ROOT = Path(__file__).resolve().parent.parent
 def load(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8-sig'))
 
-def main():
-    cases = load('data/cases/development_cases.json')
-    gold = load('data/gold/detailed_gold_answers_draft.json')
-    ids = [g['case_id'] for g in gold]
+def main(split="development"):
+    expected_count = (
+        24 if split == "development" else 8
+    )
+    cases = load(
+        f"data/cases/{split}_cases.json"
+    )
+    gold_path = (
+        "data/gold/detailed_gold_answers_draft.json"
+        if split == "development"
+        else "data/gold/held_out_gold_answers_draft.json"
+    )
+    gold = load(gold_path)
+    ids = [g["case_id"] for g in gold]
     errors = []
-    if len(ids) != 24 or len(set(ids)) != 24 or set(ids) != {c['case_id'] for c in cases}:
-        errors.append('Gold case count, uniqueness or coverage mismatch')
+    if (
+        len(cases) != expected_count
+        or len(ids) != expected_count
+        or len(set(ids)) != expected_count
+        or set(ids) != {c["case_id"] for c in cases}
+    ):
+        errors.append(
+            "Gold case count, uniqueness or coverage mismatch"
+        )
     results = []
     for case in cases:
         cid = case['case_id']
@@ -96,12 +114,25 @@ def main():
         results.append({'case_id': cid, 'status': 'FAILED' if issues else 'STRUCTURAL_PASS', 'errors': issues, 'warnings': warnings})
         print(cid, results[-1]['status'], *issues, sep=' | ')
     summary = {'total_cases': len(cases), 'counts': dict(Counter(r['status'] for r in results)), 'dataset_errors': errors, 'api_calls': 0, 'semantic_review_completed': False, 'results': results}
-    out = ROOT / 'evaluation_results/gold_validation.json'
+    summary["dataset"] = split
+    output_name = (
+        "gold_validation.json"
+        if split == "development"
+        else "held_out_gold_validation.json"
+    )
+    out = ROOT / "evaluation_results" / output_name
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(summary['counts'], 'Dataset errors:', errors, '\nSaved:', out)
     if errors or any(r['errors'] for r in results):
         raise SystemExit(1)
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--split",
+        choices=["development", "held_out"],
+        default="development",
+    )
+    args = parser.parse_args()
+    main(args.split)

@@ -137,7 +137,7 @@ def render_evidence_cards(rows: list[dict]) -> None:
                     </div>
                     {badge}
                 </div>
-                <div style="font-weight:600; font-size:0.88rem; color:#F1F5F9; margin-top:0.5rem;">
+                <div style="font-weight:600; font-size:0.88rem; color:var(--ag-text); margin-top:0.5rem;">
                     {html.escape(row['finding'])}
                 </div>
                 <div class="ag-excerpt">{html.escape(row['excerpt'])}</div>

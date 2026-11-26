@@ -1,24 +1,28 @@
-# Supplier-to-Label Allergen Change Verification System
+# AllerGuard AI
 
-**Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing**
+**Supplier-to-Label Allergen Change Verification System**  
+Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing
 
-An AI-powered decision-support prototype for reviewing allergen information across supplier specifications, biscuit recipes, production records and draft product labels. It helps quality assurance (QA) teams identify discrepancies and potential cross-contact risks when manufacturing information changes.
+AllerGuard AI is a multi-agent decision-support prototype for biscuit manufacturing quality assurance (QA). It connects supplier specifications, ingredient and recipe records, production-line information, cleaning evidence and draft allergen labels to identify inconsistencies and potential cross-contact risks before human review.
 
-## Problem and solution
+> Research prototype using synthetic data. It does not certify regulatory compliance, establish product safety or authorize production release.
 
-Supplier specification changes, compound ingredients, substitutions and translation omissions can introduce inconsistencies between ingredient records and product labels. Shared production equipment and incomplete cleaning records can introduce additional uncertainty. Reviewing these records separately may obscure downstream impacts.
+## Problem and approach
 
-Our approach separates ingredient and recipe analysis, production risk analysis and independent verification into three specialized agents. The verifier examines source evidence as well as upstream findings and can request a bounded recheck. A human QA reviewer remains responsible for decisions. The expected benefit over a single-agent approach is a hypothesis to be evaluated, not a demonstrated performance improvement.
+Supplier changes, ingredient substitutions and incomplete declarations can affect several products at once. Reviewing documents separately can obscure downstream recipe and label impacts. Shared equipment introduces further uncertainty about potential cross-contact.
 
-## Supported review triggers
+AllerGuard AI separates ingredient analysis, production risk analysis and independent evidence verification. The verifier examines original evidence as well as upstream findings and may request one targeted recheck. Independence here means a separate verification stage, not a different model or independent human expert.
 
-| Trigger | Purpose |
-| --- | --- |
-| `supplier_change` | Review changed supplier specifications and affected recipes. |
-| `substitution` | Assess a proposed ingredient replacement. |
-| `new_product` | Review a new product or variant. |
-| `label_review` | Check draft label declarations against evidence. |
-| `production_review` | Assess production-line and potential cross-contact concerns. |
+## Features
+
+- Supplier-change, substitution, new-product, label-review and production-review triggers.
+- Three specialized AI agents with structured Pydantic outputs.
+- Source indexing, evidence-reference validation and targeted evidence-coverage checks.
+- Bounded rechecking and explicit failure reporting.
+- Streamlit dashboard with eight pages, live and clearly identified simulated modes, and light/dark appearance.
+- TXT and text-based PDF uploads (5 MB per file); no scanned-document OCR.
+- Human QA review and JSON/CSV export; automated production release remains disabled.
+- Single-agent comparison pipeline and saved benchmark dashboard.
 
 ## Architecture
 
@@ -37,132 +41,148 @@ flowchart TD
     C -. Failure .-> H
     D -. Failure .-> H
     E -. Failure .-> H
-    H --> I[Mandatory human QA review outside graph]
+    H --> I[Mandatory human QA review]
 ```
 
 | Agent | Responsibility |
 | --- | --- |
-| Ingredient & Recipe Intelligence | Interpret supplier information, identify allergen findings and affected products. |
-| Production Risk Intelligence | Review shared lines, potential cross-contact and cleaning evidence. |
+| Ingredient & Recipe Intelligence | Interpret specifications, identify allergens and affected recipes and products. |
+| Production Risk Intelligence | Assess shared lines, potential cross-contact and cleaning evidence. |
 | Independent Compliance Verifier | Examine original evidence and upstream findings, identify label discrepancies and request targeted rechecking. |
 
-LangGraph executes the agents sequentially. Structured Pydantic outputs, source indexing, evidence-reference checks and evidence-coverage checks support traceability. At most one targeted recheck cycle is permitted. Failures route to a final report; previous verifier findings, when retained after failure, are preliminary and require reverification. Evidence checks do not establish factual correctness.
-
-The report sets `review_status` to `HUMAN_REVIEW_REQUIRED` and `production_release_authorized` to `False`. Interactive QA review is planned for the frontend.
+LangGraph coordinates execution. Evidence checks support traceability but do not establish semantic correctness. Failed or incomplete verification is reported explicitly; retained previous findings may require reverification. The report requires human review and sets `production_release_authorized` to `False`.
 
 ## Technology stack
 
-Python; LangGraph; LangChain; Google Gemini via `langchain-google-genai`; Pydantic; PyMuPDF; pandas; python-dotenv; JSON and CSV; unittest; Git and GitHub. Streamlit is a declared dependency for the planned dashboard.
+Python 3.12.10, Streamlit, LangGraph, LangChain, Google Gemini, Pydantic, PyMuPDF, pandas, python-dotenv, JSON, CSV, unittest and pytest.
 
-## Current repository layout
+## Installation and launch
 
-```text
-agents/              Specialized agents and output schemas
-baseline/            Single-agent pipeline and schema
-workflow/            LangGraph graph, nodes and state
-tools/              Evidence collection, indexing and validation
-data/               Synthetic manufacturing records and evaluation cases
-evaluation/         Offline development-case and gold validation
-evaluation_results/ Saved test and execution records
-test_fixtures/      Test fixtures
-docs/               Proposal, workflow and technical documentation
-main.py             Empty application entry point in audited snapshot
-requirements.txt    Python dependencies
-test_*.py           Regression and execution scripts
-```
-
-The required final layout places the application entry point and dependency file under `project/`. Migration and final launch instructions will be verified after integration. Supporting folders must remain accessible to imports and dataset loaders.
-
-## Setup (current backend snapshot)
-
-Run commands from the repository root. Use a Python environment compatible with the dependencies; the exact tested Python version and dependency versions must be recorded before final submission.
+Run from the repository root using Python 3.12.10 (the tested version).
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r project/requirements.txt
+python -m pip check
+python project/main.py
 ```
 
-On macOS/Linux, activate using `source .venv/bin/activate` instead.
+On macOS/Linux, activate with `source .venv/bin/activate`. Platform-specific installation has been tested on Windows; other platforms have not been verified. The alternative launcher is `python main.py`. Open the local URL printed by Streamlit (normally http://localhost:8501).
 
-Create a local `.env` file at the repository root for live Gemini execution:
+The application defaults to simulated mode. For live mode, create a local `.env` file at the repository root:
 
 ```dotenv
 GOOGLE_API_KEY=your_own_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-The model name shown is the default configured in the source, not a guarantee of provider availability. Set it to a supported model accessible to your account if necessary, and record the actual model used for evaluation. Never commit `.env` or credentials. The repository ignores `.env` files. Live execution requires internet access and a valid Gemini credential; charges or rate limits may apply.
+Never commit credentials. Live mode requires internet access, a valid API key and an accessible Gemini model; provider quotas, charges and failures may apply. Do not send confidential documents to external AI services without authorization.
 
-## Usage
+## Using the dashboard
 
-The current snapshot exposes backend execution scripts, not a working Streamlit application.
-
-```bash
-python test_workflow.py
-python test_baseline_live.py
-```
-
-Both scripts use a simulated `DEV-001` supplier-change case. The first invokes the multi-agent graph and prints its execution log and final QA report. The second invokes the single-agent baseline and saves a timestamped JSON report in `evaluation_results/`. These are live API executions, not offline regression tests. Inspect workflow status, evidence issues and errors before interpreting results. HTTP 503 errors have occurred in prior testing.
-
-**Frontend launch and screenshots:** pending integration; do not treat the empty `main.py` as a runnable dashboard.
-
-## Offline testing and structural validation
-
-Run the development validators from the repository root:
-
-```bash
-python -m evaluation.validate_development_cases
-python -m evaluation.validate_gold_answers
-```
-
-For an offline regression subset:
-
-```bash
-python -m unittest test_workflow_logic test_workflow_validation test_schema_compatibility test_baseline_pipeline
-```
-
-Avoid indiscriminate test discovery: some `test_*.py` scripts perform live API calls. The saved full regression report (`evaluation_results/full_regression_102_tests.txt`) records 102 passing tests. This is software-behavior evidence, not AI accuracy. The documentation audit did not rerun the full suite.
+1. Open **Overview** and select the desired execution mode.
+2. Open **New Assessment** and configure the review case and evidence.
+3. In simulated mode, inspect the clearly marked fixture output; custom inputs are not analyzed by AI in this mode. In live mode, submit the case for actual workflow execution.
+4. Review **AI Agent Analysis**, **Risk Assessment** and **Evidence Centre**, including missing evidence and validation issues.
+5. Record a human decision in **Human QA Review** and export the review record if needed. This does not authorize production release.
+6. Open **Benchmarking** for saved comparative results and **About the System** for context.
 
 ## Dataset and evaluation
 
-The controlled dataset contains synthetic manufacturing records and AI-assisted draft test documents: 20 ingredients, eight suppliers, five biscuit products, two production lines and 43 supplier specification documents. There are 32 executable cases: 24 development and eight held-out. Detailed draft reference answers are kept separately from agent inputs.
+The synthetic dataset contains 20 ingredients, eight suppliers, five biscuit products, two production lines and 43 supplier specification documents. There are 24 development cases and eight reserved held-out cases covering compound ingredients, precautionary declarations, translation omissions, substitutions, missing/conflicting data, label mismatch, cross-contact and correct negatives. Draft reference answers are separated from agent inputs.
 
-Evaluation categories: compound ingredient, may contain, translation omission, substitution risk, missing or conflicting data, label mismatch, cross-contact and correct negative.
+The completed benchmark `heldout_flashlite_v1` compares both architectures using Gemini 3.5 Flash Lite on eight paired cases (16 completed executions). References are provisional and have not been independently validated. The reserved cases are not a genuinely blinded external test set.
 
-| Evidence | Current status |
-| --- | --- |
-| Development case validation | 20 passed, four passed with warnings, zero failed (saved report). |
-| Development draft gold validation | 24 structural passes; independent semantic review pending. |
-| Held-out cases and draft gold | Prepared; offline validation and independent review pending. |
-| Single-agent baseline | Implemented; final comparative evaluation pending. |
-| Human baseline | Planned. |
-| Automated benchmark runner and metrics | Pending. |
+### Original benchmark
 
-### Planned comparative methodology
+| Metric | Single agent | Multi-agent |
+| --- | ---: | ---: |
+| Completed cases | 8/8 | 8/8 |
+| Initial allergen recall | 100% (43/43) | 67.44% (29/43) |
+| Initial exact allergen profiles | 10/10 | 7/10 |
+| Initial allergen precision | 100% | 100% |
+| Initial critical miss rate | 0% | 32.56% |
+| Label discrepancy detection | 6/6 | 6/6 |
+| Exact label verification | 10/10 | 10/10 |
+| Focal cross-contact detection | 1/1 | 1/1 |
+| Evidence-reference validity | 84.38% (81/96) | 93.68% (178/190) |
+| Targeted evidence coverage | 72.88% (43/59) | 69.57% (48/69) |
+| Mean recorded execution duration | 8.013 s | 18.887 s |
+| Rechecks | 0 | 0 |
 
-Freeze independently reviewed reference answers before held-out evaluation. Run both architectures on identical cases and underlying evidence using the same available model and documented settings. Keep reference answers out of agent prompts. Compare allergen detection, label discrepancies, cross-contact findings, false alerts, execution failures, latency and cost where measurable. Use human reviewers on a defined subset and record their review time and decisions. Define scoring units and treatment of missing evidence, non-exhaustive references and failed runs before benchmarking. Report denominators and limitations alongside results.
+The original multi-agent allergen score uses Agent 1 output, not the final verifier profile. The single-agent baseline was faster and had higher initial recall. Cost, API-call counts, general false-alert rates and verifier error-detection rates were not measured in this benchmark.
 
-**Final benchmark results:** pending genuine execution and independent review. No comparative accuracy or performance advantage is claimed.
+### Supplementary final-verifier analysis
 
-## Limitations and safeguards
+A post-hoc analysis of the saved outputs evaluates final label expected-confirmed-allergen profiles on reference-known products. Both architectures achieved 43/43 reference allergen instances and 10/10 exact profiles, with no scored false positives. In SCN-004, the multi-agent verifier recovered all 14 observed upstream omissions across three additional affected products. The upstream output was not reconciled and no recheck occurred in this benchmark.
 
-- Synthetic records do not establish industrial or regulatory validity.
-- TXT and text-based PDF extraction are supported; scanned-document OCR is not implemented in the audited snapshot.
-- Missing, conflicting or incomplete evidence requires review; evidence validation is not proof of truth.
-- Gemini availability, model behavior and API failures can affect execution.
-- One recheck cycle limits repeated processing but may leave unresolved issues.
-- The prototype cannot replace qualified QA personnel, validated cleaning procedures, laboratory testing or legal review.
-- Do not submit confidential supplier or organizer-provided records to external AI services without authorization.
+This demonstrates an observed verification recovery mechanism, not general superiority or a validated safety guarantee. The original scores remain preserved. The multi-agent architecture took approximately 2.36 times as long on average and had lower targeted evidence coverage, despite higher reference validity.
 
-## Documentation
+### Reproducing the evaluation
+
+Saved results are under `evaluation_results/benchmark_runs/heldout_flashlite_v1/`, including raw results, manifest, original summary and supplementary verifier summary.
+
+```powershell
+python -m evaluation.score_benchmark --run-name heldout_flashlite_v1
+python -m evaluation.score_verifier --run-name heldout_flashlite_v1
+```
+
+These commands rescore saved outputs without new model calls. A new live run requires credentials and may produce different outputs:
+
+```powershell
+python -m evaluation.run_benchmark --split held_out --model gemini-3.5-flash-lite --run-name heldout_reproduction
+```
+
+Use a new run name to preserve original results. Earlier Gemini 2.5 Flash attempts encountered provider errors and are not included in the completed comparison.
+
+## Testing
+
+```powershell
+python -m pip install -r project/requirements-dev.txt
+python -m pytest frontend/tests -v
+python -m unittest evaluation.test_score_benchmark evaluation.test_score_verifier -v
+python -m unittest tools.test_case_evidence tools.test_evidence_validator tools.test_source_index tools.test_structured_evidence tools.test_evidence_upgrade tools.test_review_triggers test_workflow_logic test_workflow_validation test_baseline_pipeline test_agent_inputs test_schema_compatibility test_live_adapter tools.test_uploaded_evidence -v
+```
+
+Recorded results across separate suites: 120 backend tests, 32 frontend tests, three original scoring tests and nine supplementary scoring tests (164 distinct tests). The frontend suite also passed in a fresh Windows Python 3.12.10 environment after resolving incompatible binary installations. These are software-behavior tests, not measures of allergen safety or model accuracy. Avoid unrestricted test discovery because some root scripts make live API calls.
+
+## Repository structure
+
+```text
+project/             Application launcher and pinned dependencies
+frontend/            Streamlit dashboard, services and tests
+agents/              Specialized agents and structured schemas
+baseline/            Single-agent comparison pipeline
+workflow/            LangGraph state, nodes and routing
+tools/               Evidence collection, indexing and validation
+data/                Synthetic records, cases and provisional references
+evaluation/          Benchmark runner, scoring and validation
+evaluation_results/  Saved execution and test evidence
+test_fixtures/       Offline test fixtures
+docs/                Proposal and technical documentation
+main.py              Alternative application launcher
+requirements.txt     Convenience copy of application dependencies
+```
+
+Keep the supporting directories alongside `project/`; the launcher depends on the repository layout.
+
+## Limitations and responsible use
+
+- Independent semantic review of reference answers and the planned human baseline are incomplete. No human-versus-AI performance claim is made.
+- Eight synthetic held-out cases are insufficient to establish industrial effectiveness, regulatory validity or generalization.
+- Evidence-reference validity is not factual correctness; targeted coverage is not exhaustive.
+- Shared equipment indicates potential cross-contact, not confirmed contamination. A recorded cleaning PASS does not establish allergen removal effectiveness.
+- Missing or conflicting evidence, model errors and unresolved findings require human review.
+- One recheck cycle may leave issues unresolved. Live provider failures can prevent completion.
+- Qualified QA personnel, validated cleaning procedures, laboratory testing and applicable legal review remain necessary.
+
+## Documentation and acknowledgments
 
 - [Original proposal](docs/Proposal.docx)
-- [Workflow documentation](docs/Workflow.md) — expansion pending.
-- [Technical details and AI disclosure](docs/PROJECT_DETAILS.md) — expansion pending.
+- [Workflow documentation](docs/Workflow.md)
+- [Technical details and AI-use disclosure](docs/PROJECT_DETAILS.md)
 - [Dataset documentation](data/README.md)
 - [Held-out review notes](data/cases/HELD_OUT_REVIEW.md)
 
-## Team and acknowledgments
-
-Pocket Rockets – SLIIT. Third-party frameworks and AI services are listed above; full AI-use disclosure and license acknowledgments will be maintained in `docs/PROJECT_DETAILS.md` before submission. Research references and original objectives are recorded in the proposal.
+Developed by Pocket Rockets – SLIIT for Innodata AI Catalyst ’26. Google Gemini is used for runtime AI analysis. ChatGPT assisted development, synthetic test material, evaluation tooling and documentation. The team must verify the complete AI-tool disclosure in `docs/PROJECT_DETAILS.md` before submission, including any additional coding assistants used by members.

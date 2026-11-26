@@ -1,0 +1,120 @@
+{
+  "case_id": "SCN-008",
+  "architecture": "SINGLE_AGENT",
+  "status": "FAILED",
+  "duration_seconds": 64.426,
+  "report": {
+    "case_id": "SCN-008",
+    "trigger_type": "supplier_change",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-2.5-flash",
+    "workflow_status": "FAILED",
+    "verification_status": "FINAL_VERIFICATION_INCOMPLETE",
+    "findings_status": "UNAVAILABLE",
+    "overall_assessment": "INSUFFICIENT_EVIDENCE",
+    "specification_analyses": [],
+    "affected_products": [],
+    "substitution_concerns": [],
+    "production_line_impacts": [],
+    "cross_contact_risks": [],
+    "cleaning_assessments": [],
+    "label_verifications": [],
+    "label_discrepancies": [],
+    "additional_findings": [],
+    "recommended_actions": [],
+    "missing_evidence": [],
+    "uncertainties": [],
+    "summary": "",
+    "evidence_validation_status": "VALIDATION_INCOMPLETE",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "NOT_VALIDATED",
+        "reference_validation": {
+          "validation_status": "NOT_VALIDATED",
+          "reason": "Agent execution incomplete."
+        },
+        "coverage_validation": {
+          "coverage_status": "NOT_VALIDATED",
+          "issues": []
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "NOT_VALIDATED",
+        "details": {
+          "status": "NOT_VALIDATED",
+          "reference_validation": {
+            "validation_status": "NOT_VALIDATED",
+            "reason": "Agent execution incomplete."
+          },
+          "coverage_validation": {
+            "coverage_status": "NOT_VALIDATED",
+            "issues": []
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "NOT_VALIDATED",
+          "reference_validation": {
+            "validation_status": "NOT_VALIDATED",
+            "reason": "Agent execution incomplete."
+          },
+          "coverage_validation": {
+            "coverage_status": "NOT_VALIDATED",
+            "issues": []
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 40,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "FAILED",
+      "architecture": "SINGLE_AGENT",
+      "agent_name": "Single-Agent Baseline",
+      "model": "gemini-2.5-flash",
+      "duration_seconds": 64.361,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [
+      "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.063
+      },
+      {
+        "node": "single_agent",
+        "status": "FAILED",
+        "duration_seconds": 64.362
+      },
+      {
+        "node": "evidence_validation",
+        "status": "NOT_VALIDATED",
+        "duration_seconds": 0.0
+      }
+    ],
+    "total_duration_seconds": 64.426,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:06:21.640627+00:00"
+}

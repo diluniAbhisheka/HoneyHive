@@ -1,0 +1,986 @@
+{
+  "case_id": "SCN-012",
+  "architecture": "SINGLE_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 6.715,
+  "report": {
+    "case_id": "SCN-012",
+    "trigger_type": "label_review",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-3.5-flash-lite",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+    "specification_analyses": [
+      {
+        "document_id": "SCN-012_ING-007_source.txt",
+        "role": "source_language",
+        "composition": [
+          "azúcar",
+          "cacao",
+          "leche en polvo",
+          "lecitina de soja"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-002",
+            "allergen_name": "Milk",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "missing_information": []
+      },
+      {
+        "document_id": "SCN-012_ING-007_translation.txt",
+        "role": "translated",
+        "composition": [
+          "sugar",
+          "cocoa",
+          "milk powder",
+          "lecithin"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-002",
+            "allergen_name": "Milk",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "status": "unknown",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": null,
+                "field": "text",
+                "value": "SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT\nIngredient: Chocolate Chips (ING-007)\nSupplier: SUP-005\nVersion: 1\nIngredients: sugar, cocoa, milk powder, lecithin.\nContains milk.\n",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "missing_information": [
+          "Translation document omits soy in the ingredients list and contains statement compared to source document."
+        ]
+      }
+    ],
+    "affected_products": [
+      {
+        "product_id": "PRD-002",
+        "product_name": "Choco Crunch",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-002",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": [
+              "ING-001",
+              "ING-002",
+              "ING-004",
+              "ING-005",
+              "ING-006",
+              "ING-007",
+              "ING-003",
+              "ING-016",
+              "ING-015"
+            ],
+            "operator": "contains"
+          }
+        ],
+        "uncertainties": []
+      }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+      {
+        "production_line_id": "LINE-001",
+        "production_line_name": "Standard Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "newly_introduced_allergen_ids": [],
+        "affected_product_ids": [
+          "PRD-002"
+        ],
+        "potentially_exposed_product_ids": [
+          "PRD-001",
+          "PRD-003"
+        ],
+        "explanation": "Standard Biscuit Line handles PRD-001, PRD-002, and PRD-003. No new line allergens are introduced as all handled allergens are already part of the line profile.",
+        "evidence": [
+          {
+            "source_id": "LINE-001",
+            "excerpt": null,
+            "field": "handled_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "contains"
+          }
+        ]
+      }
+    ],
+    "cross_contact_risks": [],
+    "cleaning_assessments": [
+      {
+        "cleaning_record_id": "CLN-001",
+        "production_line_id": "LINE-001",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "UNKNOWN",
+        "explanation": "Cleaning record shows PASS status for wet clean between Choco Crunch and Classic Butter, but specific allergen verification assays are not documented.",
+        "evidence": [
+          {
+            "source_id": "CLN-001",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-002",
+        "production_line_id": "LINE-001",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "UNKNOWN",
+        "explanation": "Cleaning record shows PASS status for dry clean between Classic Butter and Cream Sandwich, but specific allergen verification data is absent.",
+        "evidence": [
+          {
+            "source_id": "CLN-002",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_verifications": [
+      {
+        "product_id": "PRD-002",
+        "label_id": "LBL-PRD-002-SCN-012",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The proposed draft label correctly declares all expected confirmed allergens based on the product recipe and ingredient composition.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-002-SCN-012",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "additional_findings": [
+      "Translation omission identified in SCN-012_ING-007_translation.txt where soy and lecithin references from the source document are omitted."
+    ],
+    "recommended_actions": [
+      "Perform human QA review of the translation discrepancy for ING-007 to ensure supplier specifications are accurately aligned across languages.",
+      "Verify specific allergen cleaning effectiveness on LINE-001."
+    ],
+    "missing_evidence": [
+      "Verified analytical testing records for cleaning validation on production line LINE-001."
+    ],
+    "uncertainties": [
+      "Translation inconsistency between source and translated supplier specification documents for ING-007."
+    ],
+    "summary": "The label review for PRD-002 (Choco Crunch) shows a complete match between the expected confirmed allergens (ALG-001, ALG-002, ALG-003, ALG-004) and the proposed draft label declarations. However, a translation discrepancy was identified between the source-language specification and the translated specification for ING-007 (Chocolate Chips), where soy is omitted in the translation. Human QA review is required.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 9,
+          "valid_references": 6,
+          "flagged_references": 3,
+          "details": [
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_translation.txt",
+              "excerpt": "Contains milk.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_translation.txt",
+              "excerpt": null,
+              "field": "text",
+              "value": "SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT\nIngredient: Chocolate Chips (ING-007)\nSupplier: SUP-005\nVersion: 1\nIngredients: sugar, cocoa, milk powder, lecithin.\nContains milk.\n",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "SOURCE_TYPE_MISMATCH",
+              "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": [
+                "ING-001",
+                "ING-002",
+                "ING-004",
+                "ING-005",
+                "ING-006",
+                "ING-007",
+                "ING-003",
+                "ING-016",
+                "ING-015"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "LINE-001",
+              "excerpt": null,
+              "field": "handled_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            },
+            {
+              "source_id": "LBL-PRD-002-SCN-012",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 8,
+          "passed_checks": 6,
+          "failed_checks": 2,
+          "issues": [
+            {
+              "path": "specification_analyses[1].allergens[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "SCN-012_ING-007_translation.txt"
+            },
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 9,
+            "valid_references": 6,
+            "flagged_references": 3,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": null,
+                "field": "text",
+                "value": "SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT\nIngredient: Chocolate Chips (ING-007)\nSupplier: SUP-005\nVersion: 1\nIngredients: sugar, cocoa, milk powder, lecithin.\nContains milk.\n",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "SOURCE_TYPE_MISMATCH",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "LBL-PRD-002-SCN-012",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 8,
+            "passed_checks": 6,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "specification_analyses[1].allergens[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "SCN-012_ING-007_translation.txt"
+              },
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 9,
+            "valid_references": 6,
+            "flagged_references": 3,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": null,
+                "field": "text",
+                "value": "SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT\nIngredient: Chocolate Chips (ING-007)\nSupplier: SUP-005\nVersion: 1\nIngredients: sugar, cocoa, milk powder, lecithin.\nContains milk.\n",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "SOURCE_TYPE_MISMATCH",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "LBL-PRD-002-SCN-012",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 8,
+            "passed_checks": 6,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "specification_analyses[1].allergens[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "SCN-012_ING-007_translation.txt"
+              },
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 40,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "SUCCESS",
+      "architecture": "SINGLE_AGENT",
+      "model": "gemini-3.5-flash-lite",
+      "duration_seconds": 6.685,
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-012_ING-007_source.txt",
+            "role": "source_language",
+            "composition": [
+              "azúcar",
+              "cacao",
+              "leche en polvo",
+              "lecitina de soja"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_source.txt",
+                    "excerpt": "Contiene leche y soja.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_source.txt",
+                    "excerpt": "Contiene leche y soja.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-012_ING-007_translation.txt",
+            "role": "translated",
+            "composition": [
+              "sugar",
+              "cocoa",
+              "milk powder",
+              "lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_translation.txt",
+                    "excerpt": "Contains milk.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "unknown",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_translation.txt",
+                    "excerpt": null,
+                    "field": "text",
+                    "value": "SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT\nIngredient: Chocolate Chips (ING-007)\nSupplier: SUP-005\nVersion: 1\nIngredients: sugar, cocoa, milk powder, lecithin.\nContains milk.\n",
+                    "operator": "equals"
+                  }
+                ]
+              }
+            ],
+            "missing_information": [
+              "Translation document omits soy in the ingredients list and contains statement compared to source document."
+            ]
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-002",
+            "product_name": "Choco Crunch",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains"
+              }
+            ],
+            "uncertainties": []
+          }
+        ],
+        "substitution_concerns": [],
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-002"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-003"
+            ],
+            "explanation": "Standard Biscuit Line handles PRD-001, PRD-002, and PRD-003. No new line allergens are introduced as all handled allergens are already part of the line profile.",
+            "evidence": [
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "UNKNOWN",
+            "explanation": "Cleaning record shows PASS status for wet clean between Choco Crunch and Classic Butter, but specific allergen verification assays are not documented.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "UNKNOWN",
+            "explanation": "Cleaning record shows PASS status for dry clean between Classic Butter and Cream Sandwich, but specific allergen verification data is absent.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_verifications": [
+          {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-SCN-012",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The proposed draft label correctly declares all expected confirmed allergens based on the product recipe and ingredient composition.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-002-SCN-012",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "additional_findings": [
+          "Translation omission identified in SCN-012_ING-007_translation.txt where soy and lecithin references from the source document are omitted."
+        ],
+        "recommended_actions": [
+          "Perform human QA review of the translation discrepancy for ING-007 to ensure supplier specifications are accurately aligned across languages.",
+          "Verify specific allergen cleaning effectiveness on LINE-001."
+        ],
+        "missing_evidence": [
+          "Verified analytical testing records for cleaning validation on production line LINE-001."
+        ],
+        "uncertainties": [
+          "Translation inconsistency between source and translated supplier specification documents for ING-007."
+        ],
+        "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+        "summary": "The label review for PRD-002 (Choco Crunch) shows a complete match between the expected confirmed allergens (ALG-001, ALG-002, ALG-003, ALG-004) and the proposed draft label declarations. However, a translation discrepancy was identified between the source-language specification and the translated specification for ING-007 (Chocolate Chips), where soy is omitted in the translation. Human QA review is required.",
+        "agent_name": "Single-Agent Baseline",
+        "case_id": "SCN-012",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.028
+      },
+      {
+        "node": "single_agent",
+        "status": "SUCCESS",
+        "duration_seconds": 6.687
+      },
+      {
+        "node": "evidence_validation",
+        "status": "ISSUES_FOUND",
+        "duration_seconds": 0.001
+      }
+    ],
+    "total_duration_seconds": 6.715,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:17:54.252789+00:00"
+}

@@ -196,7 +196,7 @@ def render_agent_analysis() -> None:
                                 <strong>{html.escape(fv.get('source_agent', ''))}: {html.escape(fv.get('finding', ''))}</strong>
                                 {badge}
                             </div>
-                            <div style="font-size:0.82rem; color:#CBD5E1; margin-top:0.3rem;">
+                            <div style="font-size:0.82rem; color:var(--ag-text-sec); margin-top:0.3rem;">
                                 {html.escape(fv.get('explanation', ''))}
                             </div>
                         </div>

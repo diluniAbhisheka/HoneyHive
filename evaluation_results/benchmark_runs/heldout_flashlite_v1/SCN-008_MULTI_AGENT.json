@@ -1,0 +1,1369 @@
+{
+  "case_id": "SCN-008",
+  "architecture": "MULTI_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 16.154,
+  "report": {
+    "case_id": "SCN-008",
+    "trigger_type": "supplier_change",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "label_verifications": [
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-008",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The proposed draft label LBL-PRD-003-SCN-008 correctly declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), matching the confirmed ingredients in recipe RCP-003 and ingredient specifications.",
+        "evidence": [
+          {
+            "source_id": "RCP-003",
+            "excerpt": null,
+            "field": "recipe_id",
+            "value": "RCP-003",
+            "operator": "equals"
+          },
+          {
+            "source_id": "SCN-008_ING-014_v2.txt",
+            "excerpt": "Contains milk and soy. May contain egg.",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-008",
+        "discrepancy_type": "PRECAUTIONARY_REVIEW",
+        "allergen_ids": [
+          "ALG-003"
+        ],
+        "explanation": "Ingredient ING-014 version 2 introduces a precautionary 'May contain egg' statement (ALG-003). While egg is already declared on the label based on other ingredients (such as ING-005), the newly introduced precautionary source from SUP-008 requires verification of cross-contact management.",
+        "priority": "MEDIUM",
+        "evidence": [
+          {
+            "source_id": "SCN-008_ING-014_v2.txt",
+            "excerpt": "Contains milk and soy. May contain egg.",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "recommended_actions": [
+      "Human QA must review the updated supplier specification for ING-014 (v2) and confirm whether the precautionary 'May contain egg' statement requires any additional cross-contact controls on production line LINE-001.",
+      "Verify that cleaning validation protocols on LINE-001 adequately account for the updated supplier risk profile."
+    ],
+    "missing_evidence": [],
+    "uncertainties": [
+      "It remains uncertain whether current cleaning procedures on LINE-001 are fully validated against the specific cross-contact risks associated with the updated precautionary statement on ING-014."
+    ],
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-008_ING-014_v1.txt",
+            "role": "previous",
+            "composition": [
+              "sugar",
+              "palm oil",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v1.txt",
+                    "excerpt": "Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v1.txt",
+                    "excerpt": "Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-008_ING-014_v2.txt",
+            "role": "proposed",
+            "composition": [
+              "sugar",
+              "palm oil",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-003",
+                "allergen_name": "Egg",
+                "status": "precautionary",
+                "evidence": [
+                  {
+                    "source_id": "SCN-008_ING-014_v2.txt",
+                    "excerpt": "Contains milk and soy. May contain egg.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-003",
+            "product_name": "Cream Sandwich",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "precautionary_allergen_ids": [
+              "ALG-003"
+            ],
+            "newly_introduced_allergen_ids": [
+              "ALG-003"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": []
+          }
+        ],
+        "substitution_concerns": [],
+        "missing_evidence": [],
+        "uncertainties": [],
+        "summary": "Analysis of the supplier specification update for ingredient ING-014 (Cream Filling) under case SCN-008 shows the addition of a precautionary allergen statement for egg (may contain egg) in version 2 compared to version 1. Recipe RCP-003 for product PRD-003 uses this ingredient, resulting in a newly introduced precautionary allergen for egg alongside existing confirmed allergens.",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "case_id": "SCN-008",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent2_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-003"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-002"
+            ],
+            "explanation": "Production line LINE-001 already handles egg (ALG-003) via ingredient ING-005 in product PRD-002. However, ingredient ING-014 used in product PRD-003 now carries a precautionary allergen statement for egg (May contain egg). This means egg is introduced as a precautionary cross-contact risk from ING-014 into product PRD-003 and potentially shared-line products PRD-001 and PRD-002.",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-003",
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-003",
+            "potentially_affected_product_id": "PRD-001",
+            "allergen_id": "ALG-003",
+            "allergen_name": "Egg",
+            "risk_level": "MEDIUM",
+            "explanation": "Product PRD-003 uses ingredient ING-014 which now has a precautionary 'May contain egg' statement. Since PRD-001 shares production line LINE-001, a potential cross-contact pathway exists. However, egg is already handled on this line via other formulations, and documented cleaning records exist, though cleaning effectiveness specifically for this new precautionary source has not been verified.",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-003",
+            "potentially_affected_product_id": "PRD-002",
+            "allergen_id": "ALG-003",
+            "allergen_name": "Egg",
+            "risk_level": "MEDIUM",
+            "explanation": "Product PRD-003 uses ingredient ING-014 with a new precautionary 'May contain egg' statement. Shared-line product PRD-002 runs on LINE-001, creating a cross-contact exposure pathway. Although egg is already present in PRD-002 via ING-005, the introduction of an unverified precautionary source in PRD-003 requires review.",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-001 indicates a wet clean with a PASS status between Choco Crunch and Classic Butter. However, it does not evaluate or provide evidence regarding cross-contact risks introduced by the updated supplier specification for ING-014 used in PRD-003.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-002 indicates a dry clean with a PASS status between Classic Butter and Cream Sandwich. While recorded as PASS, it provides no verification data addressing the newly added precautionary egg allergen in ING-014.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Conduct human QA review of the updated supplier specification for ING-014 and its impact on product PRD-003 label and cross-contact risks.",
+          "Evaluate whether product PRD-003 and neighbouring shared-line products require precautionary allergen labeling updates for egg.",
+          "Verify the adequacy of cleaning protocols on LINE-001 regarding the newly introduced precautionary egg allergen source."
+        ],
+        "missing_evidence": [
+          "Specific analytical verification data or cleaning validation reports addressing the new precautionary egg presence from supplier SUP-008 (ING-014 version 2)."
+        ],
+        "uncertainties": [
+          "It is uncertain whether the 'May contain egg' statement on ingredient ING-014 represents a cross-contact risk that can be adequately managed by current dry/wet cleaning procedures on LINE-001 without updating product labeling."
+        ],
+        "summary": "Supplier specification update SCN-008 for ingredient ING-014 introduces a precautionary 'May contain egg' statement. Product PRD-003 utilizes this ingredient on LINE-001 alongside shared-line products PRD-001 and PRD-002. Although egg is already handled on LINE-001, the new precautionary source requires QA review of cross-contact risks and label adequacy. Existing cleaning records show a PASS status but lack allergen-specific verification for this change.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "SCN-008",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent3_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "label_verifications": [
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-008",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The proposed draft label LBL-PRD-003-SCN-008 correctly declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), matching the confirmed ingredients in recipe RCP-003 and ingredient specifications.",
+            "evidence": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-008",
+            "discrepancy_type": "PRECAUTIONARY_REVIEW",
+            "allergen_ids": [
+              "ALG-003"
+            ],
+            "explanation": "Ingredient ING-014 version 2 introduces a precautionary 'May contain egg' statement (ALG-003). While egg is already declared on the label based on other ingredients (such as ING-005), the newly introduced precautionary source from SUP-008 requires verification of cross-contact management.",
+            "priority": "MEDIUM",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "agent_finding_verifications": [
+          {
+            "source_agent": "AGENT_1",
+            "finding": "Analysis of supplier specification update SCN-008 for ING-014 v2 shows the addition of a precautionary statement 'May contain egg' alongside confirmed milk and soy, impacting product PRD-003.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 1's findings are fully supported by the text in SCN-008_ING-014_v2.txt and recipe RCP-003.",
+            "evidence": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "source_agent": "AGENT_2",
+            "finding": "Production line LINE-001 handles egg, and updated ING-014 introduces a precautionary egg risk for PRD-003 and potentially shared-line products PRD-001 and PRD-002, while cleaning records lack allergen-specific validation for the change.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 2 correctly identifies shared-line production on LINE-001 and notes that cleaning records CLN-001 and CLN-002 do not specifically address the newly introduced precautionary egg allergen source.",
+            "evidence": [
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "additional_findings": [
+          "Cleaning records CLN-001 and CLN-002 show PASS verification status for general cleaning but do not include allergen-specific validation addressing the updated precautionary egg profile of ingredient ING-014."
+        ],
+        "recheck_requests": [],
+        "recommended_actions": [
+          "Human QA must review the updated supplier specification for ING-014 (v2) and confirm whether the precautionary 'May contain egg' statement requires any additional cross-contact controls on production line LINE-001.",
+          "Verify that cleaning validation protocols on LINE-001 adequately account for the updated supplier risk profile."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [
+          "It remains uncertain whether current cleaning procedures on LINE-001 are fully validated against the specific cross-contact risks associated with the updated precautionary statement on ING-014."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "Independent verification confirms that ingredient ING-014 version 2 introduces a precautionary 'May contain egg' statement for product PRD-003. Agent 1 and Agent 2 findings are supported by the evidence, though Agent 2 coverage checks noted missing line references in specific risk entries. The proposed draft label correctly declares existing allergens, but human QA must review potential cross-contact risks and cleaning verification adequacy for shared line LINE-001.",
+        "agent_name": "Independent Compliance Verifier",
+        "case_id": "SCN-008",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "recheck_allowed": true
+      }
+    },
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "AGENT_1": {
+        "status": "CHECKS_PASSED",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 7,
+          "valid_references": 7,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "SCN-008_ING-014_v1.txt",
+              "excerpt": "Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v1.txt",
+              "excerpt": "Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[2]"
+            },
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-003",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_CHECKS_PASSED",
+          "total_checks": 5,
+          "passed_checks": 5,
+          "failed_checks": 0,
+          "issues": [],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_2": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 8,
+          "valid_references": 8,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "LINE-001",
+              "excerpt": null,
+              "field": "handled_allergen_ids",
+              "value": "ALG-003",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-005",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 5,
+          "passed_checks": 3,
+          "failed_checks": 2,
+          "issues": [
+            {
+              "path": "cross_contact_risks[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "cross_contact_risks[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_3": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 7,
+          "valid_references": 7,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-003",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_discrepancies[0]"
+            },
+            {
+              "source_id": "SCN-008_ING-014_v2.txt",
+              "excerpt": "Contains milk and soy. May contain egg.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-003",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "LINE-001",
+              "excerpt": null,
+              "field": "production_line_id",
+              "value": "LINE-001",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 1,
+          "passed_checks": 0,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "label_verifications[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LBL-PRD-003-SCN-008"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "AGENT_2",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 8,
+            "valid_references": 8,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-003",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 3,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 7,
+            "valid_references": 7,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-003-SCN-008"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "AGENT_1",
+        "recheck_count": 0,
+        "validation": {
+          "status": "CHECKS_PASSED",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 7,
+            "valid_references": 7,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v1.txt",
+                "excerpt": "Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[2]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_CHECKS_PASSED",
+            "total_checks": 5,
+            "passed_checks": 5,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 8,
+            "valid_references": 8,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-003",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 3,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 7,
+            "valid_references": 7,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "SCN-008_ING-014_v2.txt",
+                "excerpt": "Contains milk and soy. May contain egg.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-003-SCN-008"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 40,
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.009
+      },
+      {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 4.256
+      },
+      {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 5.532
+      },
+      {
+        "node": "agent3",
+        "status": "SUCCESS",
+        "duration_seconds": 6.345
+      }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:17:47.526365+00:00"
+}

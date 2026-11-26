@@ -1,0 +1,1048 @@
+{
+  "case_id": "SCN-020",
+  "architecture": "SINGLE_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 8.549,
+  "report": {
+    "case_id": "SCN-020",
+    "trigger_type": "supplier_change",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-3.5-flash-lite",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "specification_analyses": [
+      {
+        "document_id": "SCN-020_ING-020_v1.txt",
+        "role": "previous",
+        "composition": [
+          "dried fruit",
+          "sulphur dioxide"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-008",
+            "allergen_name": "Sulphites",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "missing_information": [
+          "New specification file SCN-020_unavailable.txt is missing from the evidence package."
+        ]
+      }
+    ],
+    "affected_products": [
+      {
+        "product_id": "PRD-005",
+        "product_name": "Harvest Oat",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [
+          "ALG-001"
+        ],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-005",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-010",
+            "operator": "contains"
+          },
+          {
+            "source_id": "RCP-005",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-018",
+            "operator": "contains"
+          },
+          {
+            "source_id": "RCP-005",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-020",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-020_ING-020_v1.txt",
+            "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ],
+        "uncertainties": [
+          "Supplier specification for ING-020 version 2 (SCN-020_unavailable.txt) is missing, preventing verification of the proposed change."
+        ]
+      }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+      {
+        "production_line_id": "LINE-002",
+        "production_line_name": "Specialty Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-005",
+          "ALG-006",
+          "ALG-007"
+        ],
+        "newly_introduced_allergen_ids": [],
+        "affected_product_ids": [
+          "PRD-005"
+        ],
+        "potentially_exposed_product_ids": [
+          "PRD-004"
+        ],
+        "explanation": "Production line LINE-002 handles multiple products including PRD-004 (Peanut Bites) and PRD-005 (Harvest Oat). The wheat/gluten allergen is already handled on this line via other ingredients, but cross-product interactions require cleaning review.",
+        "evidence": [
+          {
+            "source_id": "LINE-002",
+            "excerpt": null,
+            "field": "handled_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-005",
+              "ALG-006",
+              "ALG-007"
+            ],
+            "operator": "contains"
+          }
+        ]
+      }
+    ],
+    "cross_contact_risks": [
+      {
+        "production_line_id": "LINE-002",
+        "source_product_id": "PRD-004",
+        "potentially_affected_product_id": "PRD-005",
+        "allergen_id": "ALG-005",
+        "allergen_name": "Peanut",
+        "risk_level": "MEDIUM",
+        "explanation": "Peanut Bites (PRD-004) uses Peanut Paste (ING-008, ALG-005) on the shared Specialty Biscuit Line (LINE-002) with Harvest Oat (PRD-005). Cleaning record CLN-003 shows a PASS status, but overall line cleaning evidence quality is inconsistent.",
+        "evidence": [
+          {
+            "source_id": "CLN-003",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          },
+          {
+            "source_id": "LINE-002",
+            "excerpt": null,
+            "field": "cleaning_evidence_quality",
+            "value": "inconsistent",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "cleaning_assessments": [
+      {
+        "cleaning_record_id": "CLN-003",
+        "production_line_id": "LINE-002",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "While cleaning record CLN-003 indicates a PASS status for transition from Peanut Bites to Harvest Oat, line evidence quality is recorded as inconsistent and CLN-004 is missing verification attachments, leaving the overall evidence adequacy limited.",
+        "evidence": [
+          {
+            "source_id": "CLN-003",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          },
+          {
+            "source_id": "LINE-002",
+            "excerpt": null,
+            "field": "cleaning_evidence_quality",
+            "value": "inconsistent",
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-004",
+        "production_line_id": "LINE-002",
+        "recorded_status": "MISSING",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "Cleaning record CLN-004 for transition from sesame-containing batch to Peanut Bites has a missing verification attachment.",
+        "evidence": [
+          {
+            "source_id": "CLN-004",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "MISSING",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_verifications": [
+      {
+        "product_id": "PRD-005",
+        "label_id": "LBL-PRD-005-SCN-020",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The proposed draft label LBL-PRD-005-SCN-020 declares Wheat/Gluten (ALG-001), Sesame (ALG-007), and Sulphites (ALG-008), which matches the expected confirmed allergen profile based on recipe RCP-005 containing Oat Flour (ING-010, ALG-001), Sesame Seeds (ING-018, ALG-007), and Dried Fruit Mix (ING-020, ALG-008).",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-005-SCN-020",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-007",
+              "ALG-008"
+            ],
+            "operator": "equals"
+          },
+          {
+            "source_id": "RCP-005",
+            "excerpt": null,
+            "field": "recipe_id",
+            "value": "RCP-005",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "additional_findings": [
+      "The new supplier specification file SCN-020_unavailable.txt is missing from the evidence package, representing an incomplete supplier change record."
+    ],
+    "recommended_actions": [
+      "Obtain and review the missing supplier specification SCN-020_unavailable.txt for ingredient ING-020.",
+      "Verify cleaning effectiveness and resolve inconsistent cleaning records on production line LINE-002.",
+      "Perform mandatory human QA review before any production release."
+    ],
+    "missing_evidence": [
+      "Specification not found: SCN-020_unavailable.txt",
+      "Missing verification attachment for cleaning record CLN-004."
+    ],
+    "uncertainties": [
+      "Complete chemical and compositional verification of ING-020 from the new supplier cannot be performed due to the missing specification document."
+    ],
+    "summary": "An allergen assessment for product PRD-005 under supplier change SCN-020 reveals that while the proposed draft label correctly matches the expected confirmed allergens from recipe RCP-005 (Wheat/Gluten, Sesame, and Sulphites), the new supplier specification (SCN-020_unavailable.txt) is missing. Additionally, cleaning evidence quality on production line LINE-002 is inconsistent with missing verification records.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 13,
+          "valid_references": 12,
+          "flagged_references": 1,
+          "details": [
+            {
+              "source_id": "SCN-020_ING-020_v1.txt",
+              "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "RCP-005",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-010",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-005",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-018",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-005",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-020",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-020_ING-020_v1.txt",
+              "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "LINE-002",
+              "excerpt": null,
+              "field": "handled_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-005",
+                "ALG-006",
+                "ALG-007"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "LINE-002",
+              "excerpt": null,
+              "field": "cleaning_evidence_quality",
+              "value": "inconsistent",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "LINE-002",
+              "excerpt": null,
+              "field": "cleaning_evidence_quality",
+              "value": "inconsistent",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            },
+            {
+              "source_id": "LBL-PRD-005-SCN-020",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-007",
+                "ALG-008"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "RCP-005",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-005",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 6,
+          "passed_checks": 5,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-002"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 13,
+            "valid_references": 12,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-010",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-018",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-020",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-005",
+                  "ALG-006",
+                  "ALG-007"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "LBL-PRD-005-SCN-020",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-007",
+                  "ALG-008"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 6,
+            "passed_checks": 5,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 13,
+            "valid_references": 12,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-010",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-018",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-020",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-005",
+                  "ALG-006",
+                  "ALG-007"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "LBL-PRD-005-SCN-020",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-007",
+                  "ALG-008"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 6,
+            "passed_checks": 5,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 38,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "SUCCESS",
+      "architecture": "SINGLE_AGENT",
+      "model": "gemini-3.5-flash-lite",
+      "duration_seconds": 8.528,
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-020_ING-020_v1.txt",
+            "role": "previous",
+            "composition": [
+              "dried fruit",
+              "sulphur dioxide"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-008",
+                "allergen_name": "Sulphites",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-020_ING-020_v1.txt",
+                    "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": [
+              "New specification file SCN-020_unavailable.txt is missing from the evidence package."
+            ]
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-005",
+            "product_name": "Harvest Oat",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-007",
+              "ALG-008"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+              "ALG-001"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-010",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-018",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-020",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-020_ING-020_v1.txt",
+                "excerpt": "Ingredients: dried fruit, sulphur dioxide. Contains sulphites.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": [
+              "Supplier specification for ING-020 version 2 (SCN-020_unavailable.txt) is missing, preventing verification of the proposed change."
+            ]
+          }
+        ],
+        "substitution_concerns": [],
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-002",
+            "production_line_name": "Specialty Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-005",
+              "ALG-006",
+              "ALG-007"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-005"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-004"
+            ],
+            "explanation": "Production line LINE-002 handles multiple products including PRD-004 (Peanut Bites) and PRD-005 (Harvest Oat). The wheat/gluten allergen is already handled on this line via other ingredients, but cross-product interactions require cleaning review.",
+            "evidence": [
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-005",
+                  "ALG-006",
+                  "ALG-007"
+                ],
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-002",
+            "source_product_id": "PRD-004",
+            "potentially_affected_product_id": "PRD-005",
+            "allergen_id": "ALG-005",
+            "allergen_name": "Peanut",
+            "risk_level": "MEDIUM",
+            "explanation": "Peanut Bites (PRD-004) uses Peanut Paste (ING-008, ALG-005) on the shared Specialty Biscuit Line (LINE-002) with Harvest Oat (PRD-005). Cleaning record CLN-003 shows a PASS status, but overall line cleaning evidence quality is inconsistent.",
+            "evidence": [
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-003",
+            "production_line_id": "LINE-002",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "While cleaning record CLN-003 indicates a PASS status for transition from Peanut Bites to Harvest Oat, line evidence quality is recorded as inconsistent and CLN-004 is missing verification attachments, leaving the overall evidence adequacy limited.",
+            "evidence": [
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-004",
+            "production_line_id": "LINE-002",
+            "recorded_status": "MISSING",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-004 for transition from sesame-containing batch to Peanut Bites has a missing verification attachment.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_verifications": [
+          {
+            "product_id": "PRD-005",
+            "label_id": "LBL-PRD-005-SCN-020",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-007",
+              "ALG-008"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-007",
+              "ALG-008"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The proposed draft label LBL-PRD-005-SCN-020 declares Wheat/Gluten (ALG-001), Sesame (ALG-007), and Sulphites (ALG-008), which matches the expected confirmed allergen profile based on recipe RCP-005 containing Oat Flour (ING-010, ALG-001), Sesame Seeds (ING-018, ALG-007), and Dried Fruit Mix (ING-020, ALG-008).",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-005-SCN-020",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-007",
+                  "ALG-008"
+                ],
+                "operator": "equals"
+              },
+              {
+                "source_id": "RCP-005",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-005",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "additional_findings": [
+          "The new supplier specification file SCN-020_unavailable.txt is missing from the evidence package, representing an incomplete supplier change record."
+        ],
+        "recommended_actions": [
+          "Obtain and review the missing supplier specification SCN-020_unavailable.txt for ingredient ING-020.",
+          "Verify cleaning effectiveness and resolve inconsistent cleaning records on production line LINE-002.",
+          "Perform mandatory human QA review before any production release."
+        ],
+        "missing_evidence": [
+          "Specification not found: SCN-020_unavailable.txt",
+          "Missing verification attachment for cleaning record CLN-004."
+        ],
+        "uncertainties": [
+          "Complete chemical and compositional verification of ING-020 from the new supplier cannot be performed due to the missing specification document."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "An allergen assessment for product PRD-005 under supplier change SCN-020 reveals that while the proposed draft label correctly matches the expected confirmed allergens from recipe RCP-005 (Wheat/Gluten, Sesame, and Sulphites), the new supplier specification (SCN-020_unavailable.txt) is missing. Additionally, cleaning evidence quality on production line LINE-002 is inconsistent with missing verification records.",
+        "agent_name": "Single-Agent Baseline",
+        "case_id": "SCN-020",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.014
+      },
+      {
+        "node": "single_agent",
+        "status": "SUCCESS",
+        "duration_seconds": 8.533
+      },
+      {
+        "node": "evidence_validation",
+        "status": "ISSUES_FOUND",
+        "duration_seconds": 0.001
+      }
+    ],
+    "total_duration_seconds": 8.548,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:18:41.963445+00:00"
+}

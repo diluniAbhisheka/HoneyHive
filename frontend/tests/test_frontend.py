@@ -164,7 +164,7 @@ def test_simulated_scenarios_and_live_gate():
     assert live_res["final_report"] is None
 
 
-def test_evidence_extraction_qa_export_and_benchmark_pending():
+def test_evidence_extraction_qa_export_and_benchmark_pending(monkeypatch, tmp_path):
     res = run_simulated_assessment(get_default_dev001_case(), "DEV-001")
     rows = collect_evidence_rows(res)
     assert len(rows) > 0
@@ -180,6 +180,14 @@ def test_evidence_extraction_qa_export_and_benchmark_pending():
     assert export_obj["production_release_authorized"] is False
     csv_text = _record_to_csv(export_obj)
     assert "Shalitha QA" in csv_text
+
+    from frontend.services import benchmark_loader
+
+    monkeypatch.setattr(
+        benchmark_loader,
+        "EXPECTED_BENCHMARK_FILES",
+        [tmp_path / "benchmark_summary.json"],
+    )
 
     bench = load_benchmark_results()
     assert bench["status"] == "PENDING"

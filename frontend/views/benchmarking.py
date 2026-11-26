@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from frontend.theme import theme_color
 
-from frontend.components.metric_cards import render_metric_row
+from frontend.components.metric_cards import render_metric_row  
 from frontend.components.status_indicators import render_empty_state
 from frontend.services.benchmark_loader import (
     get_simulated_benchmark_preview,
@@ -13,15 +14,15 @@ from frontend.services.benchmark_loader import (
 )
 
 METRIC_COLUMNS = [
-    ("allergen_accuracy", "Allergen Accuracy"),
-    ("precision", "Precision"),
-    ("recall", "Recall"),
-    ("f1_score", "F1-Score"),
-    ("critical_miss_rate", "Critical Allergen Miss Rate"),
+    ("allergen_accuracy", "Initial profile accuracy"),
+    ("precision", "Initial precision"),
+    ("recall", "Initial recall"),
+    ("f1_score", "Initial F1"),
+    ("critical_miss_rate", "Initial confirmed-allergen miss rate"),      
     ("label_discrepancy_detection", "Label Discrepancy Detection"),
-    ("cross_contact_detection", "Cross-Contact Detection"),
+    ("cross_contact_detection", "Cross-Contact Detection"),     
     ("false_alerts", "False Alerts"),
-    ("verifier_error_detection", "Verifier Error Detection"),
+    ("verifier_error_detection", "Verifier Error Detection"),   
     ("avg_execution_seconds", "Execution Time (s)"),
     ("api_calls", "API Usage (Calls)"),
     ("estimated_cost_usd", "Estimated API Cost (USD)"),
@@ -31,7 +32,7 @@ METRIC_COLUMNS = [
 def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_preview: bool) -> None:
     if is_preview:
         st.warning(
-            "SIMULATED LAYOUT PREVIEW ONLY — Placeholder values are shown solely to verify "
+            "SIMULATED LAYOUT PREVIEW ONLY â€” Placeholder values are shown solely to verify "
             "dashboard layout and chart rendering. Actual evaluation metrics are pending."
         )
 
@@ -45,21 +46,26 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
             },
             {
                 "label": "Dataset Size",
-                "value": metadata.get("dataset_size", 0),
+                "value": metadata.get("dataset_size", 0),       
                 "footnote": "Evaluated cases",
                 "tone": "default",
             },
             {
                 "label": "Systems Compared",
                 "value": len(metrics_rows),
-                "footnote": "Human vs Single vs Multi-Agent",
+                "footnote": "Illustrative systems" if is_preview else "Measured AI architectures",   
                 "tone": "teal",
             },
         ]
     )
 
     df = pd.DataFrame(metrics_rows)
-    st.markdown("### Grouped Performance Comparison")
+    for field, _ in METRIC_COLUMNS:
+        if field not in df:
+            df[field] = None
+    st.markdown("### Initial allergen and focal detection comparison")
+    if not is_preview:
+        st.caption("Multi-agent initial allergen metrics measure Agent 1, not the final verifier. Label and cross-contact detection use the original scorer scope.")
     chart_fields = [
         "allergen_accuracy",
         "precision",
@@ -79,18 +85,18 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
         {
             "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
             "encoding": {
-                "x": {"field": "Metric", "type": "nominal", "axis": {"labelAngle": -20, "labelColor": "#CBD5E1"}},
+                "x": {"field": "Metric", "type": "nominal", "axis": {"labelAngle": -20, "labelColor": theme_color("#CBD5E1")}},
                 "xOffset": {"field": "system"},
-                "y": {"field": "Score", "type": "quantitative", "scale": {"domain": [0, 1]}, "axis": {"labelColor": "#CBD5E1"}},
+                "y": {"field": "Score", "type": "quantitative", "scale": {"domain": [0, 1]}, "axis": {"labelColor": theme_color("#CBD5E1")}},
                 "color": {
                     "field": "system",
                     "type": "nominal",
-                    "scale": {"range": ["#94A3B8", "#38BDF8", "#2DD4BF"]},
-                    "legend": {"labelColor": "#F1F5F9", "titleColor": "#94A3B8"},
+                    "scale": {"range": [theme_color("#94A3B8"), theme_color("#38BDF8"), theme_color("#2DD4BF")]},
+                    "legend": {"labelColor": theme_color("#F1F5F9"), "titleColor": theme_color("#94A3B8")},
                 },
-                "tooltip": ["system", "Metric", "Score"],
+                "tooltip": ["system", "Metric", "Score"],       
             },
-            "background": "#131E30",
+            "background": theme_color("#131E30"),
             "height": 280,
         },
         use_container_width=True,
@@ -98,17 +104,17 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("### Execution Time Comparison (s)")
+        st.markdown("### Execution Time Comparison (s)")        
         st.vega_lite_chart(
             df,
             {
                 "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
                 "encoding": {
-                    "x": {"field": "system", "type": "nominal", "axis": {"labelColor": "#CBD5E1"}},
-                    "y": {"field": "avg_execution_seconds", "type": "quantitative", "axis": {"labelColor": "#CBD5E1"}},
-                    "color": {"value": "#38BDF8"},
+                    "x": {"field": "system", "type": "nominal", "axis": {"labelColor": theme_color("#CBD5E1")}},
+                    "y": {"field": "avg_execution_seconds", "type": "quantitative", "axis": {"labelColor": theme_color("#CBD5E1")}},
+                    "color": {"value": theme_color("#38BDF8")},
                 },
-                "background": "#131E30",
+                "background": theme_color("#131E30"),
                 "height": 220,
             },
             use_container_width=True,
@@ -116,32 +122,63 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
     with c2:
         st.markdown("### Estimated API Cost & Usage")
         st.dataframe(
-            df[["system", "api_calls", "estimated_cost_usd"]],
+            df[["system", "api_calls", "estimated_cost_usd"]],  
             use_container_width=True,
             hide_index=True,
         )
 
     st.markdown("### Detailed Benchmark Metrics Table")
     rename_map = {"system": "System", **{k: v for k, v in METRIC_COLUMNS}}
-    st.dataframe(df.rename(columns=rename_map), use_container_width=True, hide_index=True)
+    rename_map.update({"evidence_reference_validity": "Evidence-reference validity", "evidence_coverage": "Evidence coverage"})
+    st.dataframe(df.drop(columns=["counts"], errors="ignore").rename(columns=rename_map), use_container_width=True, hide_index=True)
+    if not is_preview:
+        st.caption("Blank values mean unavailable or undefined, not zero. Evidence checks are not semantic proof.")
+
+
+def _render_verifier(bench: dict) -> None:
+    st.markdown("### Final label allergen profiles and verifier recovery")
+    v = bench.get("verifier")
+    if not v:
+        st.warning(bench.get("verifier_message", "Supplementary results unavailable."))
+        return
+    names = {"SINGLE_AGENT": "Single-Agent AI", "MULTI_AGENT": "Multi-Agent AI"}
+    initial = {r["system"]: r.get("recall") for r in bench["metrics"]}
+    rows = []
+    for r in v["metrics"]:
+        name = names[r["architecture"]]
+        c = r.get("counts", {})
+        rows.append({"System": name, "Initial recall": initial.get(name), "Final recall": r.get("final_recall"), "Final profile accuracy": r.get("final_profile_accuracy"), "Final precision": r.get("final_precision"), "Final F1": r.get("final_f1"), "Final miss rate": r.get("final_miss_rate"), "Initial omissions": c.get("upstream_misses"), "Recovered": c.get("recovered"), "Newly missed": c.get("newly_missed")})
+        if r["architecture"] == "MULTI_AGENT":
+            rate = r.get("observed_verifier_recovery_rate")
+            st.metric("Observed verifier recovery", "Not defined" if rate is None else f"{rate:.1%}", help="Recovery of observed initial omissions only")
+            st.write(f"Recovered {c.get('recovered', 'N/A')} of {c.get('upstream_misses', 'N/A')} initial omissions.")
+    frame = pd.DataFrame(rows)
+    st.bar_chart(frame.set_index("System")[["Initial recall", "Final recall"]], stack=False)
+    st.dataframe(frame, hide_index=True, use_container_width=True)
+    st.caption(v["metadata"].get("scope", "Supplementary post-hoc scoring"))
 
 
 def render_benchmarking() -> None:
     """Render the Benchmarking Comparison Dashboard."""
     st.title("Benchmark Comparison Dashboard")
     st.caption(
-        "Comparative evaluation layout for Human Manual Review, Single-Agent AI Baseline, "
-        "and Multi-Agent AI Workflow."
+        "Single-Agent AI Baseline versus Multi-Agent AI Workflow. Human baseline not measured."
     )
 
     bench = load_benchmark_results()
 
-    if bench["status"] == "AVAILABLE" and bench.get("metrics"):
+    if bench["status"] == "AVAILABLE" and bench.get("metrics"): 
         st.success(f"Loaded evaluation results from `{bench.get('source_file')}`.")
         metrics_rows = bench["metrics"] if isinstance(bench["metrics"], list) else []
         _render_benchmark_layout(metrics_rows, bench.get("metadata", {}), is_preview=False)
+        _render_verifier(bench)
+        metadata = bench.get("metadata", {})
+        st.markdown("### Evaluation scope and limitations")
+        st.write(f"Model: {metadata.get('model', 'Unknown')} | Reference status: {metadata.get('reference_status', 'Unknown')}")
+        st.caption(metadata.get("metric_scope", "Metric scope unavailable."))
+        st.warning("Synthetic reserved scenarios and provisional reference answers; independent semantic review and human baseline are incomplete. Supplementary scoring is post-hoc. Results do not establish production safety or superiority in final accuracy.")
         if bench.get("cases"):
-            st.markdown("### Case-Level Evaluation Results")
+            st.markdown("### Case-Level Evaluation Results")    
             st.dataframe(pd.DataFrame(bench["cases"]), use_container_width=True, hide_index=True)
         return
 
@@ -152,7 +189,7 @@ def render_benchmarking() -> None:
         "Benchmark Results Pending",
         bench.get(
             "message",
-            "Benchmark results are pending. Actual evaluation data will be integrated after backend benchmarking is complete.",
+            "Benchmark results are pending. Actual evaluation data will be integrated after backend benchmarking is complete.", 
         ),
     )
 

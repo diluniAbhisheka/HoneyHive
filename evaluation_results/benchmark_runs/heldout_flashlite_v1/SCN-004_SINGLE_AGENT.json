@@ -1,0 +1,2178 @@
+{
+  "case_id": "SCN-004",
+  "architecture": "SINGLE_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 13.521,
+  "report": {
+    "case_id": "SCN-004",
+    "trigger_type": "supplier_change",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-3.5-flash-lite",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "specification_analyses": [
+      {
+        "document_id": "SCN-004_ING-016_v1.txt",
+        "role": "previous",
+        "composition": [
+          "sodium bicarbonate",
+          "acid salts",
+          "rice starch"
+        ],
+        "allergens": [],
+        "missing_information": []
+      },
+      {
+        "document_id": "SCN-004_ING-016_v2.txt",
+        "role": "proposed",
+        "composition": [
+          "sodium bicarbonate",
+          "acid salts",
+          "carrier blend (rice starch, sesame flour)"
+        ],
+        "allergens": [
+          {
+            "allergen_id": "ALG-007",
+            "allergen_name": "Sesame",
+            "status": "confirmed",
+            "evidence": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "missing_information": [
+          "Explicit allergen statement is absent from the proposed specification text."
+        ]
+      }
+    ],
+    "affected_products": [
+      {
+        "product_id": "PRD-001",
+        "product_name": "Classic Butter",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-007"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [
+          "ALG-007"
+        ],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-001",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-016",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ],
+        "uncertainties": [
+          "Draft label for PRD-001 does not declare the newly introduced sesame allergen."
+        ]
+      },
+      {
+        "product_id": "PRD-002",
+        "product_name": "Choco Crunch",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-007"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [
+          "ALG-007"
+        ],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-002",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-016",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ],
+        "uncertainties": [
+          "Draft label for PRD-002 does not declare the newly introduced sesame allergen."
+        ]
+      },
+      {
+        "product_id": "PRD-003",
+        "product_name": "Cream Sandwich",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-007"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [
+          "ALG-007"
+        ],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-003",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-016",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ],
+        "uncertainties": [
+          "Draft label for PRD-003 does not declare the newly introduced sesame allergen."
+        ]
+      },
+      {
+        "product_id": "PRD-004",
+        "product_name": "Peanut Bites",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005",
+          "ALG-007"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [
+          "ALG-007"
+        ],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-004",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-016",
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ],
+        "uncertainties": [
+          "Draft label for PRD-004 does not declare the newly introduced sesame allergen."
+        ]
+      }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+      {
+        "production_line_id": "LINE-001",
+        "production_line_name": "Standard Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "newly_introduced_allergen_ids": [
+          "ALG-007"
+        ],
+        "affected_product_ids": [
+          "PRD-001",
+          "PRD-002",
+          "PRD-003"
+        ],
+        "potentially_exposed_product_ids": [],
+        "explanation": "Ingredient ING-016 (Baking Powder) is used across PRD-001, PRD-002, and PRD-003 on LINE-001. The updated specification introduces sesame flour (ALG-007), which is a newly introduced allergen for LINE-001.",
+        "evidence": [
+          {
+            "source_id": "production_lines",
+            "excerpt": null,
+            "field": "production_line_id",
+            "value": "LINE-001",
+            "operator": "equals"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      },
+      {
+        "production_line_id": "LINE-002",
+        "production_line_name": "Specialty Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-005",
+          "ALG-006",
+          "ALG-007"
+        ],
+        "newly_introduced_allergen_ids": [],
+        "affected_product_ids": [
+          "PRD-004"
+        ],
+        "potentially_exposed_product_ids": [
+          "PRD-005"
+        ],
+        "explanation": "Ingredient ING-016 is used in PRD-004 on LINE-002. While LINE-002 already handles sesame (ALG-007) from other ingredients such as ING-018, the introduction of sesame via a common baking powder impacts product formulation and cross-contact potential for shared-line product PRD-005.",
+        "evidence": [
+          {
+            "source_id": "production_lines",
+            "excerpt": null,
+            "field": "production_line_id",
+            "value": "LINE-002",
+            "operator": "equals"
+          },
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "cross_contact_risks": [
+      {
+        "production_line_id": "LINE-002",
+        "source_product_id": null,
+        "potentially_affected_product_id": "PRD-005",
+        "allergen_id": "ALG-007",
+        "allergen_name": "Sesame",
+        "risk_level": "HIGH",
+        "explanation": "Cleaning record CLN-004 for LINE-002 indicates a MISSING verification status after processing a sesame-containing batch before Peanut Bites (PRD-004), and Harvest Oat (PRD-005) shares LINE-002 without adequate cleaning verification.",
+        "evidence": [
+          {
+            "source_id": "CLN-004",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "MISSING",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "cleaning_assessments": [
+      {
+        "cleaning_record_id": "CLN-001",
+        "production_line_id": "LINE-001",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "Recorded status is PASS, but cleaning effectiveness against newly introduced sesame allergen (ALG-007) is not verified.",
+        "evidence": [
+          {
+            "source_id": "CLN-001",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-002",
+        "production_line_id": "LINE-001",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "Recorded status is PASS, but cleaning effectiveness against newly introduced sesame allergen (ALG-007) is not verified.",
+        "evidence": [
+          {
+            "source_id": "CLN-002",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-003",
+        "production_line_id": "LINE-002",
+        "recorded_status": "PASS",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "Recorded status is PASS, but verification adequacy is unproven for cross-contact control.",
+        "evidence": [
+          {
+            "source_id": "CLN-003",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "PASS",
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-004",
+        "production_line_id": "LINE-002",
+        "recorded_status": "MISSING",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "Verification record is missing, presenting an uncontrolled cross-contact risk on LINE-002.",
+        "evidence": [
+          {
+            "source_id": "CLN-004",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "MISSING",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_verifications": [
+      {
+        "product_id": "PRD-001",
+        "label_id": "LBL-PRD-001-SCN-004",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-007"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "missing_allergen_ids": [
+          "ALG-007"
+        ],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MISMATCH",
+        "explanation": "Draft label LBL-PRD-001-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-001-SCN-004",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003"
+            ],
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-002",
+        "label_id": "LBL-PRD-002-SCN-004",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-007"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [
+          "ALG-007"
+        ],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MISMATCH",
+        "explanation": "Draft label LBL-PRD-002-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-002-SCN-004",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-004",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-007"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [
+          "ALG-007"
+        ],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MISMATCH",
+        "explanation": "Draft label LBL-PRD-003-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-003-SCN-004",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "equals"
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-004",
+        "label_id": "LBL-PRD-004-SCN-004",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005",
+          "ALG-007"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "missing_allergen_ids": [
+          "ALG-007"
+        ],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MISMATCH",
+        "explanation": "Draft label LBL-PRD-004-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-004-SCN-004",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005"
+            ],
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [
+      {
+        "product_id": "PRD-001",
+        "label_id": "LBL-PRD-001-SCN-004",
+        "discrepancy_type": "MISSING_ALLERGEN",
+        "allergen_ids": [
+          "ALG-007"
+        ],
+        "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-002",
+        "label_id": "LBL-PRD-002-SCN-004",
+        "discrepancy_type": "MISSING_ALLERGEN",
+        "allergen_ids": [
+          "ALG-007"
+        ],
+        "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-004",
+        "discrepancy_type": "MISSING_ALLERGEN",
+        "allergen_ids": [
+          "ALG-007"
+        ],
+        "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      },
+      {
+        "product_id": "PRD-004",
+        "label_id": "LBL-PRD-004-SCN-004",
+        "discrepancy_type": "MISSING_ALLERGEN",
+        "allergen_ids": [
+          "ALG-007"
+        ],
+        "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "source_id": "SCN-004_ING-016_v2.txt",
+            "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "additional_findings": [
+      "Supplier specification SCN-004_ING-016_v2.txt introduces sesame flour into baking powder without an explicit allergen declaration statement."
+    ],
+    "recommended_actions": [
+      "Update draft labels for PRD-001, PRD-002, PRD-003, and PRD-004 to include Sesame (ALG-007).",
+      "Obtain missing cleaning verification record CLN-004 for LINE-002.",
+      "Conduct human QA review before any production release."
+    ],
+    "missing_evidence": [
+      "Cleaning verification record for CLN-004 is missing."
+    ],
+    "uncertainties": [
+      "Cleaning verification records for LINE-001 do not explicitly test for sesame residue effectiveness."
+    ],
+    "summary": "An assessment of supplier specification change SCN-004 for Baking Powder (ING-016) reveals the unannounced introduction of sesame flour. All products utilizing ING-016 (PRD-001, PRD-002, PRD-003, PRD-004) now contain confirmed sesame (ALG-007). The simulated draft labels fail to declare sesame, and cleaning record CLN-002/CLN-004 gaps present cross-contact and compliance discrepancies requiring human QA review.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 26,
+          "valid_references": 24,
+          "flagged_references": 2,
+          "details": [
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "RCP-001",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-016",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-016",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[1]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[1]"
+            },
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-016",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[2]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[2]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-016",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[3]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[3]"
+            },
+            {
+              "source_id": "production_lines",
+              "excerpt": null,
+              "field": "production_line_id",
+              "value": "LINE-001",
+              "operator": "equals",
+              "status": "UNKNOWN_SOURCE",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "production_lines",
+              "excerpt": null,
+              "field": "production_line_id",
+              "value": "LINE-002",
+              "operator": "equals",
+              "status": "UNKNOWN_SOURCE",
+              "path": "result.production_line_impacts[1]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[1]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            },
+            {
+              "source_id": "CLN-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[2]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[3]"
+            },
+            {
+              "source_id": "LBL-PRD-001-SCN-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "LBL-PRD-002-SCN-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[1]"
+            },
+            {
+              "source_id": "LBL-PRD-003-SCN-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[2]"
+            },
+            {
+              "source_id": "LBL-PRD-004-SCN-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-005"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[3]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_discrepancies[0]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_discrepancies[1]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_discrepancies[2]"
+            },
+            {
+              "source_id": "SCN-004_ING-016_v2.txt",
+              "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_discrepancies[3]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 12,
+          "passed_checks": 9,
+          "failed_checks": 3,
+          "issues": [
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "production_line_impacts[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-002"
+            },
+            {
+              "path": "cross_contact_risks[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-002"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 26,
+            "valid_references": 24,
+            "flagged_references": 2,
+            "details": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "RCP-001",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[1]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[2]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[2]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[3]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[3]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-002",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[1]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[2]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[3]"
+              },
+              {
+                "source_id": "LBL-PRD-001-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "LBL-PRD-002-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[1]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[2]"
+              },
+              {
+                "source_id": "LBL-PRD-004-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-005"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[3]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[2]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[3]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 12,
+            "passed_checks": 9,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "production_line_impacts[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 26,
+            "valid_references": 24,
+            "flagged_references": 2,
+            "details": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "RCP-001",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[1]"
+              },
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[2]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[2]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[3]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[3]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-002",
+                "operator": "equals",
+                "status": "UNKNOWN_SOURCE",
+                "path": "result.production_line_impacts[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[1]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[2]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[3]"
+              },
+              {
+                "source_id": "LBL-PRD-001-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "LBL-PRD-002-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[1]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[2]"
+              },
+              {
+                "source_id": "LBL-PRD-004-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-005"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[3]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[1]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[2]"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_discrepancies[3]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 12,
+            "passed_checks": 9,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "production_line_impacts[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 60,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "SUCCESS",
+      "architecture": "SINGLE_AGENT",
+      "model": "gemini-3.5-flash-lite",
+      "duration_seconds": 13.492,
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-004_ING-016_v1.txt",
+            "role": "previous",
+            "composition": [
+              "sodium bicarbonate",
+              "acid salts",
+              "rice starch"
+            ],
+            "allergens": [],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-004_ING-016_v2.txt",
+            "role": "proposed",
+            "composition": [
+              "sodium bicarbonate",
+              "acid salts",
+              "carrier blend (rice starch, sesame flour)"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-007",
+                "allergen_name": "Sesame",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-004_ING-016_v2.txt",
+                    "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": [
+              "Explicit allergen statement is absent from the proposed specification text."
+            ]
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-001",
+            "product_name": "Classic Butter",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-007"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+              "ALG-007"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-001",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": [
+              "Draft label for PRD-001 does not declare the newly introduced sesame allergen."
+            ]
+          },
+          {
+            "product_id": "PRD-002",
+            "product_name": "Choco Crunch",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004",
+              "ALG-007"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+              "ALG-007"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": [
+              "Draft label for PRD-002 does not declare the newly introduced sesame allergen."
+            ]
+          },
+          {
+            "product_id": "PRD-003",
+            "product_name": "Cream Sandwich",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004",
+              "ALG-007"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+              "ALG-007"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": [
+              "Draft label for PRD-003 does not declare the newly introduced sesame allergen."
+            ]
+          },
+          {
+            "product_id": "PRD-004",
+            "product_name": "Peanut Bites",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005",
+              "ALG-007"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [
+              "ALG-007"
+            ],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-016",
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": [
+              "Draft label for PRD-004 does not declare the newly introduced sesame allergen."
+            ]
+          }
+        ],
+        "substitution_concerns": [],
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [
+              "ALG-007"
+            ],
+            "affected_product_ids": [
+              "PRD-001",
+              "PRD-002",
+              "PRD-003"
+            ],
+            "potentially_exposed_product_ids": [],
+            "explanation": "Ingredient ING-016 (Baking Powder) is used across PRD-001, PRD-002, and PRD-003 on LINE-001. The updated specification introduces sesame flour (ALG-007), which is a newly introduced allergen for LINE-001.",
+            "evidence": [
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "production_line_id": "LINE-002",
+            "production_line_name": "Specialty Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-005",
+              "ALG-006",
+              "ALG-007"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-004"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-005"
+            ],
+            "explanation": "Ingredient ING-016 is used in PRD-004 on LINE-002. While LINE-002 already handles sesame (ALG-007) from other ingredients such as ING-018, the introduction of sesame via a common baking powder impacts product formulation and cross-contact potential for shared-line product PRD-005.",
+            "evidence": [
+              {
+                "source_id": "production_lines",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-002",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-002",
+            "source_product_id": null,
+            "potentially_affected_product_id": "PRD-005",
+            "allergen_id": "ALG-007",
+            "allergen_name": "Sesame",
+            "risk_level": "HIGH",
+            "explanation": "Cleaning record CLN-004 for LINE-002 indicates a MISSING verification status after processing a sesame-containing batch before Peanut Bites (PRD-004), and Harvest Oat (PRD-005) shares LINE-002 without adequate cleaning verification.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Recorded status is PASS, but cleaning effectiveness against newly introduced sesame allergen (ALG-007) is not verified.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Recorded status is PASS, but cleaning effectiveness against newly introduced sesame allergen (ALG-007) is not verified.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-003",
+            "production_line_id": "LINE-002",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Recorded status is PASS, but verification adequacy is unproven for cross-contact control.",
+            "evidence": [
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-004",
+            "production_line_id": "LINE-002",
+            "recorded_status": "MISSING",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Verification record is missing, presenting an uncontrolled cross-contact risk on LINE-002.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_verifications": [
+          {
+            "product_id": "PRD-001",
+            "label_id": "LBL-PRD-001-SCN-004",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-007"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003"
+            ],
+            "missing_allergen_ids": [
+              "ALG-007"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "Draft label LBL-PRD-001-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-001-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003"
+                ],
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-SCN-004",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004",
+              "ALG-007"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [
+              "ALG-007"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "Draft label LBL-PRD-002-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-002-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-004",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004",
+              "ALG-007"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [
+              "ALG-007"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "Draft label LBL-PRD-003-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-003-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-004",
+            "label_id": "LBL-PRD-004-SCN-004",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005",
+              "ALG-007"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005"
+            ],
+            "missing_allergen_ids": [
+              "ALG-007"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "Draft label LBL-PRD-004-SCN-004 fails to declare newly introduced sesame (ALG-007) present in recipe via ING-016.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-004-SCN-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-005"
+                ],
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [
+          {
+            "product_id": "PRD-001",
+            "label_id": "LBL-PRD-001-SCN-004",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+              "ALG-007"
+            ],
+            "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+            "priority": "HIGH",
+            "evidence": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-SCN-004",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+              "ALG-007"
+            ],
+            "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+            "priority": "HIGH",
+            "evidence": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-004",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+              "ALG-007"
+            ],
+            "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+            "priority": "HIGH",
+            "evidence": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "product_id": "PRD-004",
+            "label_id": "LBL-PRD-004-SCN-004",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+              "ALG-007"
+            ],
+            "explanation": "Draft label omits sesame (ALG-007) introduced via updated Baking Powder specification (ING-016).",
+            "priority": "HIGH",
+            "evidence": [
+              {
+                "source_id": "SCN-004_ING-016_v2.txt",
+                "excerpt": "Ingredients: sodium bicarbonate, acid salts, carrier blend (rice starch, sesame flour).",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "additional_findings": [
+          "Supplier specification SCN-004_ING-016_v2.txt introduces sesame flour into baking powder without an explicit allergen declaration statement."
+        ],
+        "recommended_actions": [
+          "Update draft labels for PRD-001, PRD-002, PRD-003, and PRD-004 to include Sesame (ALG-007).",
+          "Obtain missing cleaning verification record CLN-004 for LINE-002.",
+          "Conduct human QA review before any production release."
+        ],
+        "missing_evidence": [
+          "Cleaning verification record for CLN-004 is missing."
+        ],
+        "uncertainties": [
+          "Cleaning verification records for LINE-001 do not explicitly test for sesame residue effectiveness."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "An assessment of supplier specification change SCN-004 for Baking Powder (ING-016) reveals the unannounced introduction of sesame flour. All products utilizing ING-016 (PRD-001, PRD-002, PRD-003, PRD-004) now contain confirmed sesame (ALG-007). The simulated draft labels fail to declare sesame, and cleaning record CLN-002/CLN-004 gaps present cross-contact and compliance discrepancies requiring human QA review.",
+        "agent_name": "Single-Agent Baseline",
+        "case_id": "SCN-004",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.014
+      },
+      {
+        "node": "single_agent",
+        "status": "SUCCESS",
+        "duration_seconds": 13.504
+      },
+      {
+        "node": "evidence_validation",
+        "status": "ISSUES_FOUND",
+        "duration_seconds": 0.003
+      }
+    ],
+    "total_duration_seconds": 13.52,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:17:04.481432+00:00"
+}

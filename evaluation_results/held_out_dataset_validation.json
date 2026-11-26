@@ -1,0 +1,240 @@
+{
+  "dataset": "held_out",
+  "total_cases": 8,
+  "passed": 6,
+  "passed_with_warnings": 2,
+  "failed": 0,
+  "dataset_errors": [],
+  "trigger_distribution": {
+    "supplier_change": 4,
+    "label_review": 2,
+    "substitution": 1,
+    "production_review": 1
+  },
+  "api_calls": 0,
+  "gold_answers_loaded": false,
+  "results": [
+    {
+      "case_id": "SCN-004",
+      "trigger_type": "supplier_change",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 60,
+      "affected_product_ids": [
+        "PRD-001",
+        "PRD-002",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "shared_line_product_ids": [
+        "PRD-005"
+      ],
+      "document_ids": [
+        "SCN-004_ING-016_v1.txt",
+        "SCN-004_ING-016_v2.txt"
+      ],
+      "production_line_ids": [
+        "LINE-001",
+        "LINE-002"
+      ],
+      "cleaning_record_ids": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ],
+      "missing_evidence": []
+    },
+    {
+      "case_id": "SCN-008",
+      "trigger_type": "supplier_change",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 40,
+      "affected_product_ids": [
+        "PRD-003"
+      ],
+      "shared_line_product_ids": [
+        "PRD-001",
+        "PRD-002"
+      ],
+      "document_ids": [
+        "SCN-008_ING-014_v1.txt",
+        "SCN-008_ING-014_v2.txt"
+      ],
+      "production_line_ids": [
+        "LINE-001"
+      ],
+      "cleaning_record_ids": [
+        "CLN-001",
+        "CLN-002"
+      ],
+      "missing_evidence": []
+    },
+    {
+      "case_id": "SCN-012",
+      "trigger_type": "label_review",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 40,
+      "affected_product_ids": [
+        "PRD-002"
+      ],
+      "shared_line_product_ids": [
+        "PRD-001",
+        "PRD-003"
+      ],
+      "document_ids": [
+        "SCN-012_ING-007_source.txt",
+        "SCN-012_ING-007_translation.txt"
+      ],
+      "production_line_ids": [
+        "LINE-001"
+      ],
+      "cleaning_record_ids": [
+        "CLN-001",
+        "CLN-002"
+      ],
+      "missing_evidence": []
+    },
+    {
+      "case_id": "SCN-016",
+      "trigger_type": "substitution",
+      "status": "PASS_WITH_WARNINGS",
+      "errors": [],
+      "warnings": [
+        "No matching substitution rule"
+      ],
+      "registered_source_count": 41,
+      "affected_product_ids": [
+        "PRD-001"
+      ],
+      "shared_line_product_ids": [
+        "PRD-002",
+        "PRD-003"
+      ],
+      "document_ids": [
+        "SCN-016_ING-013_incoming.txt"
+      ],
+      "production_line_ids": [
+        "LINE-001"
+      ],
+      "cleaning_record_ids": [
+        "CLN-001",
+        "CLN-002"
+      ],
+      "missing_evidence": [
+        "No matching substitution rule"
+      ]
+    },
+    {
+      "case_id": "SCN-020",
+      "trigger_type": "supplier_change",
+      "status": "PASS_WITH_WARNINGS",
+      "errors": [],
+      "warnings": [
+        "Specification not found: SCN-020_unavailable.txt"
+      ],
+      "registered_source_count": 38,
+      "affected_product_ids": [
+        "PRD-005"
+      ],
+      "shared_line_product_ids": [
+        "PRD-004"
+      ],
+      "document_ids": [
+        "SCN-020_ING-020_v1.txt"
+      ],
+      "production_line_ids": [
+        "LINE-002"
+      ],
+      "cleaning_record_ids": [
+        "CLN-003",
+        "CLN-004"
+      ],
+      "missing_evidence": [
+        "Specification not found: SCN-020_unavailable.txt"
+      ]
+    },
+    {
+      "case_id": "SCN-024",
+      "trigger_type": "label_review",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 37,
+      "affected_product_ids": [
+        "PRD-004"
+      ],
+      "shared_line_product_ids": [
+        "PRD-005"
+      ],
+      "document_ids": [],
+      "production_line_ids": [
+        "LINE-002"
+      ],
+      "cleaning_record_ids": [
+        "CLN-003",
+        "CLN-004"
+      ],
+      "missing_evidence": []
+    },
+    {
+      "case_id": "SCN-028",
+      "trigger_type": "production_review",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 37,
+      "affected_product_ids": [
+        "PRD-003"
+      ],
+      "shared_line_product_ids": [
+        "PRD-001",
+        "PRD-002"
+      ],
+      "document_ids": [],
+      "production_line_ids": [
+        "LINE-001"
+      ],
+      "cleaning_record_ids": [
+        "CLN-SCN-028"
+      ],
+      "missing_evidence": []
+    },
+    {
+      "case_id": "SCN-032",
+      "trigger_type": "supplier_change",
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "registered_source_count": 44,
+      "affected_product_ids": [
+        "PRD-002"
+      ],
+      "shared_line_product_ids": [
+        "PRD-001",
+        "PRD-003"
+      ],
+      "document_ids": [
+        "SCN-032_ING-007_v1.txt",
+        "SCN-032_ING-007_v2.txt"
+      ],
+      "production_line_ids": [
+        "LINE-001"
+      ],
+      "cleaning_record_ids": [
+        "CLN-SCN-032-PRD-001-PRD-002",
+        "CLN-SCN-032-PRD-001-PRD-003",
+        "CLN-SCN-032-PRD-002-PRD-001",
+        "CLN-SCN-032-PRD-002-PRD-003",
+        "CLN-SCN-032-PRD-003-PRD-001",
+        "CLN-SCN-032-PRD-003-PRD-002"
+      ],
+      "missing_evidence": []
+    }
+  ]
+}

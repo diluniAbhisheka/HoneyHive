@@ -1,0 +1,1333 @@
+{
+  "case_id": "SCN-032",
+  "architecture": "MULTI_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 17.109,
+  "report": {
+    "case_id": "SCN-032",
+    "trigger_type": "supplier_change",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+    "label_verifications": [
+      {
+        "product_id": "PRD-002",
+        "label_id": "LBL-PRD-002-SCN-032",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The draft proposed label for PRD-002 correctly declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), matching the confirmed recipe ingredients and updated supplier specifications.",
+        "evidence": [
+          {
+            "source_id": "RCP-002",
+            "excerpt": null,
+            "field": "recipe_id",
+            "value": "RCP-002",
+            "operator": "equals"
+          },
+          {
+            "source_id": "SCN-032_ING-007_v2.txt",
+            "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "recommended_actions": [
+      "Perform human QA review of the supplier specification administrative renewal and cleaning verification records.",
+      "Verify that production line LINE-001 cleaning records fully cover all product transitions."
+    ],
+    "missing_evidence": [],
+    "uncertainties": [
+      "Simulated data status of specifications and cleaning records requires physical confirmation against plant logs before final operational approval."
+    ],
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-032_ING-007_v1.txt",
+            "role": "previous",
+            "composition": [
+              "sugar",
+              "cocoa mass",
+              "cocoa butter",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-032_ING-007_v1.txt",
+                    "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-032_ING-007_v1.txt",
+                    "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-032_ING-007_v2.txt",
+            "role": "proposed",
+            "composition": [
+              "sugar",
+              "cocoa mass",
+              "cocoa butter",
+              "milk powder",
+              "soy lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-032_ING-007_v2.txt",
+                    "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-032_ING-007_v2.txt",
+                    "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-002",
+            "product_name": "Choco Crunch",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-002",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ],
+            "uncertainties": []
+          }
+        ],
+        "substitution_concerns": [],
+        "missing_evidence": [],
+        "uncertainties": [],
+        "summary": "Analysis of the supplier specification update for Chocolate Chips (ING-007) from version 1 to version 2 indicates that this is an administrative renewal with no changes to the ingredient composition or declared allergens (Milk and Soy remain confirmed). Product PRD-002 (Choco Crunch), which contains ING-007 alongside other allergen-contributing ingredients (Wheat Flour for ALG-001, Butter and Chocolate Chips for ALG-002, Egg Powder for ALG-003, and Chocolate Chips for ALG-004), shows no newly introduced or removed allergens as a result of this specification change.",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "case_id": "SCN-032",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent2_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-002"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-003"
+            ],
+            "explanation": "The supplier specification change for Chocolate Chips (ING-007) is an administrative renewal with no changes to ingredient composition or declared allergens. Consequently, no new allergens are introduced to production line LINE-001. PRD-002 is affected by the ingredient update, while PRD-001 and PRD-003 share the same line and face potential cross-contact risks.",
+            "evidence": [
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-001",
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "risk_level": "LOW",
+            "explanation": "PRD-002 contains Soy (ALG-004) via ING-007. PRD-001 shares LINE-001 and has documented cleaning records verifying cleaning efficacy, supporting a lower risk level.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-003",
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "risk_level": "LOW",
+            "explanation": "PRD-002 contains Soy (ALG-004) via ING-007. PRD-003 shares LINE-001 and has documented cleaning records verifying cleaning efficacy, supporting a lower risk level.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-002-PRD-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-002-PRD-003",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-001-PRD-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-001-PRD-003",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-003-PRD-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-SCN-032-PRD-003-PRD-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Cleaning record includes allergen-specific swab verification for listed allergens and a signed QA record.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Perform human QA review of the supplier specification update and cleaning verification records.",
+          "Verify that line cleaning validation covers all active product transitions."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [
+          "Simulated data status of specifications and cleaning records requires confirmation against physical plant logs before final operational approval."
+        ],
+        "summary": "Review of supplier specification change SCN-032 for ING-007 indicates an administrative renewal with no composition or allergen profile changes. Production line LINE-001 handles existing allergens, and shared-line products PRD-001 and PRD-003 are supported by adequate documented cleaning verification records. Human QA review is mandatory.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "SCN-032",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent3_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "label_verifications": [
+          {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-SCN-032",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The draft proposed label for PRD-002 correctly declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), matching the confirmed recipe ingredients and updated supplier specifications.",
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-002",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "agent_finding_verifications": [
+          {
+            "source_agent": "AGENT_1",
+            "finding": "Analysis of supplier specification update for ING-007 from v1 to v2 indicates an administrative renewal with no changes to ingredient composition or confirmed allergens (Milk and Soy).",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 1 correctly evaluated both version specifications for ING-007 and verified that no compositional or allergen changes occurred.",
+            "evidence": [
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "source_agent": "AGENT_2",
+            "finding": "Production line LINE-001 handles existing allergens, and shared-line products PRD-001 and PRD-003 have adequate cleaning verification records.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 2 correctly identified that no new allergens were introduced to LINE-001 and verified the cleaning records between products, although coverage validation noted missing line source references in cross-contact risks.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "additional_findings": [
+          "Agent 2 cross-contact risk findings omitted explicit source references to LINE-001, triggering coverage validation gaps which should be verified by human QA."
+        ],
+        "recheck_requests": [],
+        "recommended_actions": [
+          "Perform human QA review of the supplier specification administrative renewal and cleaning verification records.",
+          "Verify that production line LINE-001 cleaning records fully cover all product transitions."
+        ],
+        "missing_evidence": [],
+        "uncertainties": [
+          "Simulated data status of specifications and cleaning records requires physical confirmation against plant logs before final operational approval."
+        ],
+        "overall_assessment": "NO_DISCREPANCIES_DETECTED",
+        "summary": "Independent review of case SCN-032 confirms that the supplier specification update for Chocolate Chips (ING-007) is an administrative renewal with no alteration to ingredient composition or allergen profile. The proposed draft label for PRD-002 accurately reflects all confirmed recipe allergens. Production line cleaning records demonstrate PASS status across relevant product transitions. Minor reference omissions in Agent 2 findings do not invalidate safety conclusions but warrant human QA oversight.",
+        "agent_name": "Independent Compliance Verifier",
+        "case_id": "SCN-032",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "recheck_allowed": true
+      }
+    },
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "AGENT_1": {
+        "status": "CHECKS_PASSED",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 6,
+          "valid_references": 6,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "SCN-032_ING-007_v1.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v1.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[1]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-002",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_CHECKS_PASSED",
+          "total_checks": 4,
+          "passed_checks": 4,
+          "failed_checks": 0,
+          "issues": [],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_2": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 10,
+          "valid_references": 10,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "LINE-001",
+              "excerpt": null,
+              "field": "production_line_id",
+              "value": "LINE-001",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-001-PRD-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[2]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-001-PRD-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[3]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-003-PRD-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[4]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-003-PRD-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[5]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 9,
+          "passed_checks": 7,
+          "failed_checks": 2,
+          "issues": [
+            {
+              "path": "cross_contact_risks[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "cross_contact_risks[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_3": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 5,
+          "valid_references": 5,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "recipe_id",
+              "value": "RCP-002",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-032_ING-007_v2.txt",
+              "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            },
+            {
+              "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 1,
+          "passed_checks": 0,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "label_verifications[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LBL-PRD-002-SCN-032"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "AGENT_2",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 10,
+            "valid_references": 10,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[2]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[3]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[4]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[5]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 9,
+            "passed_checks": 7,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 5,
+            "valid_references": 5,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-002-SCN-032"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "AGENT_1",
+        "recheck_count": 0,
+        "validation": {
+          "status": "CHECKS_PASSED",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 6,
+            "valid_references": 6,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-032_ING-007_v1.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v1.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[1]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_CHECKS_PASSED",
+            "total_checks": 4,
+            "passed_checks": 4,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 10,
+            "valid_references": 10,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-001",
+                "excerpt": null,
+                "field": "production_line_id",
+                "value": "LINE-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[2]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-001-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[3]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[4]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-003-PRD-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[5]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 9,
+            "passed_checks": 7,
+            "failed_checks": 2,
+            "issues": [
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 5,
+            "valid_references": 5,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "recipe_id",
+                "value": "RCP-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-032_ING-007_v2.txt",
+                "excerpt": "Ingredients: sugar, cocoa mass, cocoa butter, milk powder, soy lecithin. Contains milk and soy. Administrative renewal only.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-SCN-032-PRD-002-PRD-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-002-SCN-032"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 44,
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.006
+      },
+      {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 4.273
+      },
+      {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 6.971
+      },
+      {
+        "node": "agent3",
+        "status": "SUCCESS",
+        "duration_seconds": 5.847
+      }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:20:26.373774+00:00"
+}

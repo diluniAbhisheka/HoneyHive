@@ -1,4 +1,5 @@
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -10,14 +11,12 @@ from tools.source_index import build_source_index
 ROOT = Path(__file__).resolve().parent.parent
 
 CASE_FILE = ROOT / "data/cases/development_cases.json"
-
 SCENARIO_FILE = ROOT / "data/scenarios/development.json"
-
 RESULT_FILE = (
-    ROOT
-    / "evaluation_results"
-    / "development_dataset_validation.json"
+    ROOT / "evaluation_results/development_dataset_validation.json"
 )
+EXPECTED_COUNT = 24
+DATASET_NAME = "development"
 
 SUPPORTED_TRIGGERS = {
     "supplier_change",
@@ -338,10 +337,11 @@ def main():
 
     dataset_errors = []
 
-    if len(cases) != 24:
+    if len(cases) != EXPECTED_COUNT:
 
         dataset_errors.append(
-            f"Expected 24 cases, found {len(cases)}"
+            f"Expected {EXPECTED_COUNT} cases, "
+            f"found {len(cases)}"
         )
 
     if len(case_ids) != len(set(case_ids)):
@@ -366,11 +366,11 @@ def main():
 
     print("=" * 65)
 
-    print("DEVELOPMENT DATASET VALIDATION")
+    print(f"{DATASET_NAME.upper()} DATASET VALIDATION")
 
     print("=" * 65)
 
-    print(f"Development cases: {len(cases)}")
+    print(f"{DATASET_NAME} cases: {len(cases)}")
 
     print(f"Expected scenario IDs: {len(expected_ids)}")
 
@@ -419,6 +419,7 @@ def main():
     )
 
     summary = {
+        "dataset": DATASET_NAME,
         "total_cases": len(cases),
         "passed": counts["PASS"],
         "passed_with_warnings": counts["PASS_WITH_WARNINGS"],
@@ -480,5 +481,27 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--split",
+        choices=["development", "held_out"],
+        default="development",
+    )
+    args = parser.parse_args()
 
+    DATASET_NAME = args.split
+    EXPECTED_COUNT = (
+        24 if args.split == "development" else 8
+    )
+    CASE_FILE = (
+        ROOT / f"data/cases/{args.split}_cases.json"
+    )
+    SCENARIO_FILE = (
+        ROOT / f"data/scenarios/{args.split}.json"
+    )
+    RESULT_FILE = (
+        ROOT
+        / "evaluation_results"
+        / f"{args.split}_dataset_validation.json"
+    )
     main()
