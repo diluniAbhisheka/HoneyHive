@@ -10,6 +10,7 @@ from frontend.theme import render_html
 from frontend.services.backend_adapter import (
     run_assessment,
     validate_and_extract_upload,
+    check_backend_readiness,
 )
 from frontend.services.mock_service import (
     get_default_dev001_case,
@@ -380,18 +381,14 @@ def _render_upload_slot(label: str, key: str, existing: dict | None) -> dict | N
         parsed = validate_and_extract_upload(uploaded)
         if not parsed.get("valid"):
             st.error(parsed.get("error", "Invalid file."))
-            return existing
+            return {"valid": False}
         st.success(
             f"Validated: {parsed['filename']} ({parsed['size_bytes']:,} bytes)"
         )
         with st.expander(f"Preview: {parsed['filename']}"):
             st.code(parsed.get("preview", ""), language="text")
         return parsed
-    if existing and existing.get("valid"):
-        st.info(
-            f"Previously uploaded: {existing['filename']} ({existing['size_bytes']:,} bytes)"
-        )
-    return existing
+    return None
 
 
 def _render_step3(wdata: dict) -> None:
@@ -421,16 +418,27 @@ def _render_step3(wdata: dict) -> None:
         accept_multiple_files=True,
         key="wiz_up_supp",
     )
-    if supp_files:
-        valid_supp = []
-        for sf in supp_files:
-            parsed = validate_and_extract_upload(sf)
-            if parsed.get("valid"):
-                valid_supp.append(parsed)
-                st.success(f"Validated supporting doc: {parsed['filename']} ({parsed['size_bytes']:,} bytes)")
-            else:
-                st.error(parsed.get("error", "Unsupported supporting file."))
-        wdata["supporting_uploads"] = valid_supp
+    valid_supp = []
+    invalid_supp = False
+    for sf in supp_files or []:
+        parsed = validate_and_extract_upload(sf)
+        if parsed.get("valid"):
+            valid_supp.append(parsed)
+            st.success(
+                f"Validated supporting doc: "
+                f"{parsed['filename']} "
+                f"({parsed['size_bytes']:,} bytes)"
+            )
+        else:
+            invalid_supp = True
+            st.error(
+                parsed.get(
+                    "error",
+                    "Unsupported supporting file."
+                )
+            )
+    wdata["supporting_uploads"] = valid_supp
+    wdata["invalid_supporting_uploads"] = invalid_supp
 
     st.markdown("---")
     c_back, _, c_next = st.columns([1.2, 3.2, 1.2])
@@ -525,6 +533,7 @@ def _build_case_payload(wdata: dict) -> dict:
         "case_id": wdata.get("case_id") or "CASE-NEW-001",
         "trigger_type": wdata.get("trigger_type", "supplier_change"),
         "product_id": pid,
+        "product_name": wdata.get("product_name") or pid,
         "ingredient_id": wdata.get("ingredient_id"),
         "substitute_id": wdata.get("substitute_id"),
         "production_line_id": wdata.get("production_line_id"),
@@ -537,14 +546,33 @@ def _build_case_payload(wdata: dict) -> dict:
                 "version": "2.0",
                 "declared_allergen_ids": wdata.get("draft_declared_allergen_ids", []),
                 "display_text": wdata.get("draft_label_text", ""),
-                "status": "SIMULATED_DRAFT",
+                "status": "DRAFT",
             }
         },
         "uploaded_documents": uploaded_docs,
     }
-    if wdata.get("case_id") == "DEV-001" and wdata.get("trigger_type") == "supplier_change":
-        payload["old_specification"] = "SUP-005_ING-007_v1.txt"
-        payload["new_specification"] = "SUP-005_ING-007_v2.txt"
+    if (
+        wdata.get("case_id") == "DEV-001"
+        and wdata.get("trigger_type") == "supplier_change"
+        and wdata.get("ingredient_id") == "ING-007"
+        and pid == "PRD-002"
+        and not uploaded_docs
+    ):
+        payload["old_specification"] = (
+            "SUP-005_ING-007_v1.txt"
+        )
+        payload["new_specification"] = (
+            "SUP-005_ING-007_v2.txt"
+        )
+
+    trigger = payload["trigger_type"]
+    if trigger not in ("supplier_change", "substitution"):
+        payload.pop("ingredient_id", None)
+    if trigger != "substitution":
+        payload.pop("substitute_id", None)
+    if trigger != "new_product":
+        payload.pop("recipe_ingredient_ids", None)
+
     return payload
 
 
@@ -605,13 +633,161 @@ def _render_step5(wdata: dict) -> None:
                 )
 
     with c2:
-        st.button(
-            "Run Live Gemini Backend (Disabled)",
-            key="wiz_run_live_disabled",
-            disabled=True,
-            use_container_width=True,
-            help="Live Gemini execution is disabled until joint backend integration with Abhisheka.",
+        readiness = check_backend_readiness()
+        live_available = readiness.get(
+            "live_execution_enabled", False
         )
+
+        invalid_upload = (
+            any(
+                isinstance(wdata.get(slot), dict)
+                and wdata.get(slot).get("valid") is False
+                for slot in (
+                    "old_spec_upload",
+                    "new_spec_upload",
+                )
+            )
+            or wdata.get(
+                "invalid_supporting_uploads",
+                False,
+            )
+        )
+
+        if not live_available:
+            st.warning(
+                f"Live mode unavailable: "
+                f"{readiness.get('status_label', 'Check configuration.')}"
+            )
+        if invalid_upload:
+            st.error(
+                "One or more uploaded documents failed validation. "
+                "Please replace or remove invalid files before running a live assessment."
+            )
+
+        st.caption(
+            "Live mode transmits assessment data and "
+            "extracted document text to Google Gemini. "
+            "Only use synthetic or authorized documents. "
+            "Execution may take several minutes."
+        )
+        confirmed = st.checkbox(
+            "I authorize sending assessment data to Gemini "
+            "and consuming API quota. "
+            "Human QA review remains mandatory.",
+            key="wiz_live_confirm",
+            disabled=not live_available or invalid_upload,
+        )
+
+        if st.button(
+            "Run Live AI Assessment",
+            key="wiz_run_live_btn",
+            type="secondary",
+            icon=":material/bolt:",
+            disabled=(
+                is_running
+                or not live_available
+                or not confirmed
+                or invalid_upload
+            ),
+            use_container_width=True,
+        ):
+            st.session_state[
+                "is_submitting_assessment"
+            ] = True
+            try:
+                payload = _build_case_payload(wdata)
+
+                # Remove previous results to prevent stale
+                # findings from appearing during a new run.
+                st.session_state["active_assessment"] = payload
+                st.session_state["assessment_result"] = None
+                st.session_state["qa_review"] = {
+                    "decision": "Review pending",
+                    "reviewer_name": "",
+                    "comments": "",
+                    "timestamp": "",
+                }
+
+                with st.spinner(
+                    "Running live multi-agent verification. "
+                    "Analyzing evidence, production risks, "
+                    "label discrepancies and possible rechecks..."
+                ):
+                    result = run_assessment(
+                        payload,
+                        mode="LIVE",
+                    )
+
+                st.session_state[
+                    "assessment_result"
+                ] = result
+            except Exception as exc:
+                st.session_state["assessment_result"] = {
+                    "mode": "LIVE",
+                    "workflow_status": "FAILED",
+                    "error": (
+                        f"Live assessment failed: "
+                        f"{type(exc).__name__}"
+                    ),
+                    "final_report": None,
+                    "review_status": "HUMAN_REVIEW_REQUIRED",
+                    "production_release_authorized": False,
+                }
+            finally:
+                st.session_state[
+                    "is_submitting_assessment"
+                ] = False
+            st.rerun()
+
+    latest_result = st.session_state.get(
+        "assessment_result"
+    )
+    if latest_result and latest_result.get("mode") == "LIVE":
+        if latest_result.get("workflow_status") == "COMPLETED":
+            st.success(
+                "Live AI assessment completed. "
+                "Mandatory human QA review is required."
+            )
+            report = latest_result.get("final_report") or {}
+            m1, m2, m3 = st.columns(3)
+            m1.metric(
+                "Evidence Sources",
+                report.get("registered_source_count", 0),
+            )
+            m2.metric(
+                "Recheck Cycles",
+                report.get("recheck_count", 0),
+            )
+            m3.metric(
+                "Label Discrepancies",
+                len(report.get("label_discrepancies") or []),
+            )
+            st.write(
+                "**Evidence validation:**",
+                report.get(
+                    "evidence_validation_status",
+                    "UNKNOWN",
+                ),
+            )
+            st.warning(
+                "AI findings do not authorize production release."
+            )
+        else:
+            st.error(
+                "Live assessment failed or verification "
+                "could not be completed."
+            )
+            st.caption(
+                latest_result.get(
+                    "error",
+                    "Inspect the workflow execution details "
+                    "for further information."
+                )
+            )
+            st.info(
+                "No simulated results have been substituted "
+                "for this failed live assessment."
+            )
 
     if st.session_state.get("assessment_result"):
         st.markdown("---")

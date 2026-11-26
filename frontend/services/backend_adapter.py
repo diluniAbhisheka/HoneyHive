@@ -5,6 +5,10 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from frontend.services.mock_service import run_simulated_assessment
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB per file
@@ -26,10 +30,12 @@ def check_backend_readiness() -> dict:
     return {
         "modules_available": modules_ok,
         "missing_modules": missing,
-        "live_execution_enabled": False,
+        "live_execution_enabled": modules_ok and has_api_key,
         "api_key_configured": has_api_key,
         "status_label": (
-            "Backend Modules Ready (Simulated Mode)"
+            "Backend Ready — Live Available"
+            if modules_ok and has_api_key
+            else "Backend Ready — API Key Missing"
             if modules_ok
             else "Backend Modules Unavailable"
         ),
@@ -132,17 +138,59 @@ def run_assessment(
     mode: str = "SIMULATED",
     sim_scenario: str = "DEV-001",
 ) -> dict:
-    """Execute an assessment in Simulated Mode; Live Mode is gated until joint integration."""
-    if mode == "LIVE":
+
+    if mode == "SIMULATED":
+        return run_simulated_assessment(
+            case=case_payload,
+            scenario_variant=sim_scenario,
+        )
+
+    if mode != "LIVE":
+        return {
+            "mode": mode,
+            "workflow_status": "FAILED",
+            "error": "Unsupported assessment mode.",
+            "final_report": None,
+        }
+
+    try:
+        from workflow.graph import workflow
+
+        if not (
+            os.getenv("GEMINI_API_KEY")
+            or os.getenv("GOOGLE_API_KEY")
+        ):
+            raise RuntimeError(
+                "Gemini API key is not configured."
+            )
+
+        state = workflow.invoke({
+            "case": case_payload
+        })
+
+        return {
+            **state,
+            "mode": "LIVE",
+            "is_fixture_result": False,
+            "fixture_source": None,
+            "custom_inputs_not_analyzed": False,
+            "workflow_status": state.get(
+                "workflow_status", "FAILED"
+            ),
+            "final_report": state.get("final_report"),
+            "review_status": "HUMAN_REVIEW_REQUIRED",
+            "production_release_authorized": False,
+        }
+
+    except Exception as exc:
         return {
             "mode": "LIVE",
             "workflow_status": "FAILED",
             "error": (
-                "Live Gemini backend execution is disabled during independent frontend development. "
-                "Switch to Simulated Mode or complete joint backend integration with Abhisheka "
-                "(workflow.graph.workflow.invoke)."
+                f"Live execution failed: "
+                f"{type(exc).__name__}"
             ),
             "final_report": None,
+            "review_status": "HUMAN_REVIEW_REQUIRED",
+            "production_release_authorized": False,
         }
-
-    return run_simulated_assessment(case=case_payload, scenario_variant=sim_scenario)

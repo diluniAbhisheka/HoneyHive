@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from unittest.mock import patch
 import pymupdf
 from streamlit.testing.v1 import AppTest
 
@@ -153,9 +154,14 @@ def test_simulated_scenarios_and_live_gate():
     assert empty["final_report"]["overall_assessment"] == "NO_DISCREPANCIES_DETECTED"
     assert empty["final_report"]["label_discrepancies"] == []
 
-    live_res = run_assessment(case, mode="LIVE")
+    with patch(
+        "frontend.services.backend_adapter.os.getenv",
+        return_value=None,
+    ):
+        live_res = run_assessment(case, mode="LIVE")
     assert live_res["workflow_status"] == "FAILED"
-    assert "disabled" in live_res["error"].lower()
+    assert live_res["production_release_authorized"] is False
+    assert live_res["final_report"] is None
 
 
 def test_evidence_extraction_qa_export_and_benchmark_pending():

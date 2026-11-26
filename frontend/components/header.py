@@ -25,7 +25,9 @@ def render_header(on_reset_callback) -> None:
         if assessment
         else "No Active Case"
     )
-    app_mode = st.session_state.get("app_mode", "SIMULATED")
+    result = st.session_state.get("assessment_result") or {}
+    app_mode = result.get("mode")
+    workflow_status = result.get("workflow_status")
     backend_status = st.session_state.get(
         "backend_status", "Backend Modules Ready (Simulated Mode)"
     )
@@ -38,10 +40,37 @@ def render_header(on_reset_callback) -> None:
         "decision", "Review pending"
     )
 
-    mode_badge = status_badge_html(
-        "SIMULATED" if app_mode == "SIMULATED" else "RUNNING",
-        "Simulated Mode" if app_mode == "SIMULATED" else "Live Backend Mode",
-    )
+    if not result:
+        mode_badge = status_badge_html(
+            "PENDING",
+            "Ready",
+        )
+    elif app_mode == "LIVE":
+        if workflow_status == "FAILED":
+            mode_badge = status_badge_html(
+                "FAILED",
+                "Live Mode - Failed",
+            )
+        elif workflow_status == "COMPLETED":
+            mode_badge = status_badge_html(
+                "COMPLETED",
+                "Live Mode",
+            )
+        else:
+            mode_badge = status_badge_html(
+                "RUNNING",
+                "Live Mode",
+            )
+    elif app_mode == "SIMULATED" or result.get("is_fixture_result"):
+        mode_badge = status_badge_html(
+            "SIMULATED",
+            "Simulated Mode",
+        )
+    else:
+        mode_badge = status_badge_html(
+            "PENDING",
+            "Mode Unknown",
+        )
     backend_badge = (
         f'<span class="ag-badge ag-badge-teal">'
         f'<span aria-hidden="true">●</span>'

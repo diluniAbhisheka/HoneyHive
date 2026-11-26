@@ -25,32 +25,82 @@ QA_DECISIONS = [
 
 
 def _build_export_record(report: dict, qa_state: dict) -> dict:
+    a2_res = (
+        (report.get("agent2_output") or {}).get("result")
+        or {}
+    )
     return {
         "case_id": report.get("case_id", "UNASSIGNED"),
         "trigger_type": report.get("trigger_type", "unknown"),
         "workflow_status": report.get("workflow_status"),
         "overall_assessment": report.get("overall_assessment"),
-        "evidence_validation_status": report.get("evidence_validation_status"),
+        "verification_status": report.get("verification_status"),
+        "findings_status": report.get("findings_status"),
+        "evidence_validation_status": report.get(
+            "evidence_validation_status"
+        ),
+        "review_status": "HUMAN_REVIEW_REQUIRED",
         "production_release_authorized": False,
         "reviewer_name": qa_state.get("reviewer_name", ""),
         "decision": qa_state.get("decision", "Review pending"),
         "comments": qa_state.get("comments", ""),
         "reviewed_at": qa_state.get("timestamp", ""),
         "storage_mode": "SESSION_STATE_ONLY",
-        "label_discrepancies_count": len(report.get("label_discrepancies", [])),
-        "missing_evidence": report.get("missing_evidence", []),
-        "recommended_actions": report.get("recommended_actions", []),
+        "label_discrepancies_count": len(
+            report.get("label_discrepancies") or []
+        ),
+        "label_discrepancies": (
+            report.get("label_discrepancies") or []
+        ),
+        "cross_contact_risks": (
+            a2_res.get("cross_contact_risks") or []
+        ),
+        "cleaning_assessments": (
+            a2_res.get("cleaning_assessments") or []
+        ),
+        "recheck_count": report.get("recheck_count", 0),
+        "missing_evidence": (
+            report.get("missing_evidence") or []
+        ),
+        "uncertainties": (
+            report.get("uncertainties") or []
+        ),
+        "unresolved_validation_issues": (
+            report.get("unresolved_validation_issues") or []
+        ),
+        "unresolved_recheck_requests": (
+            report.get("unresolved_recheck_requests") or []
+        ),
+        "recommended_actions": (
+            report.get("recommended_actions") or []
+        ),
     }
 
 
 def _record_to_csv(record: dict) -> str:
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=list(record.keys()))
+    writer = csv.DictWriter(
+        buf,
+        fieldnames=list(record.keys()),
+    )
     writer.writeheader()
-    flat = {
-        k: ("; ".join(map(str, v)) if isinstance(v, list) else v)
-        for k, v in record.items()
-    }
+    flat = {}
+    for key, value in record.items():
+        if isinstance(value, (list, dict)):
+            flat[key] = json.dumps(
+                value,
+                ensure_ascii=False,
+            )
+        elif isinstance(value, str):
+            # Reduce spreadsheet formula injection risk.
+            if value.lstrip().startswith(
+                ("=", "+", "-", "@")
+            ) or value.startswith(("\t", "\r", "\n")):
+                flat[key] = "'" + value
+            else:
+                flat[key] = value
+        else:
+            flat[key] = value
     writer.writerow(flat)
     return buf.getvalue()
 
@@ -70,7 +120,8 @@ def render_qa_review() -> None:
     if not result or not result.get("final_report"):
         render_empty_state(
             "No Assessment Pending QA Review",
-            "Run a simulated assessment or load DEV-001 from Overview before recording a QA review.",
+            "Run a live or simulated assessment with an available "
+            "final report before recording a QA review.",
         )
         return
 
@@ -116,12 +167,56 @@ def render_qa_review() -> None:
             st.caption("No production cross-contact risks reported.")
 
         st.markdown("**Evidence Gaps & Unresolved Issues**")
-        gaps = report.get("missing_evidence", [])
+        gaps = report.get("missing_evidence") or []
+        uncertainties = (
+            report.get("uncertainties") or []
+        )
+        validation_issues = (
+            report.get("unresolved_validation_issues") or []
+        )
+        recheck_requests = (
+            report.get("unresolved_recheck_requests") or []
+        )
+
+        st.markdown("**Missing Evidence**")
         if gaps:
-            for g in gaps:
-                st.info(g)
+            for gap in gaps:
+                st.info(str(gap))
         else:
             st.caption("No missing evidence gaps reported.")
+
+        st.markdown("**Uncertainties & Conflicting Evidence**")
+        if uncertainties:
+            for uncertainty in uncertainties:
+                st.warning(str(uncertainty))
+        else:
+            st.caption("No additional uncertainties reported.")
+
+        st.markdown("**Unresolved Evidence Validation Issues**")
+        if validation_issues:
+            for issue in validation_issues:
+                if isinstance(issue, dict):
+                    st.warning(
+                        f"{issue.get('agent', 'AGENT')}: "
+                        f"{issue.get('status', 'REVIEW_REQUIRED')}"
+                    )
+                else:
+                    st.warning(str(issue))
+        else:
+            st.caption("No unresolved validation issues reported.")
+
+        st.markdown("**Unresolved Recheck Requests**")
+        if recheck_requests:
+            for req in recheck_requests:
+                if isinstance(req, dict):
+                    st.warning(
+                        f"{req.get('target_agent', 'AGENT')}: "
+                        f"{req.get('reason') or req.get('instruction') or json.dumps(req, ensure_ascii=False)}"
+                    )
+                else:
+                    st.warning(str(req))
+        else:
+            st.caption("No unresolved recheck requests.")
 
     with c_right:
         st.markdown("### Record QA Decision")
@@ -178,6 +273,10 @@ def render_qa_review() -> None:
             st.caption(f"Last recorded: {qa_state['timestamp']} by {qa_state['reviewer_name']}")
 
         st.markdown("### Export QA Audit Record")
+        st.warning(
+            "This system does not authorize production release. "
+            "All findings require manual QA governance."
+        )
         export_obj = _build_export_record(report, st.session_state["qa_review"])
         e1, e2 = st.columns(2)
         with e1:

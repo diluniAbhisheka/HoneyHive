@@ -515,47 +515,117 @@ def build_evidence(case):
             )
 
     # ------------------------------------
+    # UPLOADED DOCUMENTS
+    # ------------------------------------
+
+    uploaded_roles = set()
+    uploaded_ids = set()
+
+    allowed_roles = {
+        "previous",
+        "proposed",
+        "supporting",
+        "source_language",
+        "translated",
+        "substitute_specification",
+    }
+
+    for index, document in enumerate(
+        case.get("uploaded_documents", []),
+        start=1
+    ):
+
+        if not isinstance(document, dict):
+            gaps.append("Invalid uploaded document record")
+            continue
+
+        filename = document.get("document_id")
+        role = document.get("role", "supporting")
+        text = document.get("text")
+
+        if (
+            not isinstance(filename, str)
+            or not filename
+            or "/" in filename
+            or "\\" in filename
+            or Path(filename).suffix.lower()
+                not in (".txt", ".pdf")
+        ):
+            gaps.append("Invalid uploaded document filename")
+            continue
+
+        if role not in allowed_roles:
+            gaps.append(
+                f"Unsupported uploaded document role: {role}"
+            )
+            continue
+
+        if not isinstance(text, str) or not text.strip():
+            gaps.append(
+                f"No extractable text: {filename}"
+            )
+            continue
+
+        if len(text.encode("utf-8")) > 5 * 1024 * 1024:
+            gaps.append(
+                f"Uploaded document text too large: {filename}"
+            )
+            continue
+
+        document_id = (
+            f"UPLOAD-{index:03d}-{filename}"
+        )
+
+        docs.append({
+            "document_id": document_id,
+            "original_filename": filename,
+            "role": role,
+            "text": text,
+            "source_type": "USER_UPLOAD"
+        })
+
+        uploaded_roles.add(role)
+        uploaded_ids.add(document_id)
+
+    # ------------------------------------
     # PREVIOUS AND PROPOSED SPECIFICATIONS
     # ------------------------------------
 
     if trigger == "supplier_change":
 
-        read_spec(
-            case.get("old_specification"),
-            "previous"
-        )
+        if "previous" not in uploaded_roles:
+            read_spec(
+                case.get("old_specification"),
+                "previous"
+            )
 
-        read_spec(
-            case.get("new_specification"),
-            "proposed"
-        )
+        if "proposed" not in uploaded_roles:
+            read_spec(
+                case.get("new_specification"),
+                "proposed"
+            )
 
-    # Existing document format remains supported.
+    # Existing repository document format.
 
     for filename in case.get(
         "input_document_ids", []
     ):
-
         read_spec(filename, "supporting")
 
-    # New role-aware supporting document format.
+    # Role-aware repository supporting documents.
 
     for document in case.get(
         "supporting_documents", []
     ):
 
         if not isinstance(document, dict):
-
             gaps.append(
                 "Invalid supporting document record"
             )
-
             continue
 
         read_spec(
-
             document.get("document_id"),
-
             document.get("role", "supporting")
         )
 
