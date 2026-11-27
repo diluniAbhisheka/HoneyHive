@@ -2,7 +2,6 @@
 
 import html
 import streamlit as st
-from frontend.theme import theme_color
 from frontend.theme import render_html
 
 
@@ -14,14 +13,14 @@ def render_metric_card(
 ) -> None:
     """Render a styled KPI card with semantic border/value accent."""
     color_map = {
-        "default": theme_color("#F1F5F9"),
-        "teal": theme_color("#2DD4BF"),
-        "blue": theme_color("#38BDF8"),
-        "success": theme_color("#34D399"),
-        "warning": theme_color("#FBBF24"),
-        "critical": theme_color("#F87171"),
+        "default": "var(--ag-text)",
+        "teal": "var(--ag-accent)",
+        "blue": "var(--ag-accent-sec)",
+        "success": "var(--ag-success)",
+        "warning": "var(--ag-warning)",
+        "critical": "var(--ag-critical)",
     }
-    val_color = color_map.get(tone, theme_color("#F1F5F9"))
+    val_color = color_map.get(tone, "var(--ag-text)")
     foot_html = (
         f'<div class="ag-kpi-foot">{html.escape(footnote)}</div>'
         if footnote

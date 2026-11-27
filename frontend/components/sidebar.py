@@ -75,7 +75,7 @@ def render_sidebar() -> str:
                 st.rerun()
 
         st.markdown("---")
-        st.caption("Appearance: use the top-right menu → Settings → Theme. If needed, refresh styling below.")
+        st.caption("Appearance: use the top-right menu → System, Light or Dark. If a diagram retains its previous colors, refresh appearance.")
         st.button("Refresh appearance", key="refresh_appearance", use_container_width=True)
         assessment = st.session_state.get("active_assessment")
         if assessment:

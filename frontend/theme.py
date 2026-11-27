@@ -31,9 +31,9 @@ LIGHT_COLORS = {'#0B1120': '#F8FAFC', '#0F172A': '#F1F5F9', '#131E30': '#FFFFFF'
 
 
 def is_light_theme() -> bool:
-    """Follow the native Streamlit browser theme; default to dark if unavailable."""
+    """Follow the native Streamlit browser theme; default to light if unavailable."""
     theme = getattr(st.context, "theme", None)
-    return getattr(theme, "type", None) == "light"
+    return str(getattr(theme, "type", "light")).lower() != "dark"
 
 
 def theme_color(color: str) -> str:
@@ -61,8 +61,8 @@ def inject_theme() -> None:
     """Inject the custom CSS design system into the Streamlit page."""
     css_path = Path(__file__).parent / "assets" / "styles.css"
     css = css_path.read_text(encoding="utf-8")
-    if is_light_theme():
-        css = re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: LIGHT_COLORS.get(m.group(), m.group()), css)
+    # Native Streamlit owns the page, toolbar and widgets. Custom cards use
+    # browser-resolved theme tokens, not Python-baked inline colors.
     # Remove any accidental blank lines inside CSS blocks and inject via st.html/markdown
     css_compact = re.sub(r"\n\s*\n", "\n", css).strip()
     if hasattr(st, "html"):
@@ -72,4 +72,4 @@ def inject_theme() -> None:
 
 
 def theme_dot(dot: str) -> str:
-    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: theme_color(m.group()), dot)
+    return dot  # Stable dark diagram palette, independent of browser theme changes.

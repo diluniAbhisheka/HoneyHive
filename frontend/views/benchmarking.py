@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
-from frontend.theme import theme_color
 
 from frontend.components.metric_cards import render_metric_row  
 from frontend.components.status_indicators import render_empty_state
@@ -85,18 +84,16 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
         {
             "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
             "encoding": {
-                "x": {"field": "Metric", "type": "nominal", "axis": {"labelAngle": -20, "labelColor": theme_color("#CBD5E1")}},
+                "x": {"field": "Metric", "type": "nominal", "axis": {"labelAngle": -20}},
                 "xOffset": {"field": "system"},
-                "y": {"field": "Score", "type": "quantitative", "scale": {"domain": [0, 1]}, "axis": {"labelColor": theme_color("#CBD5E1")}},
+                "y": {"field": "Score", "type": "quantitative", "scale": {"domain": [0, 1]}},
                 "color": {
                     "field": "system",
                     "type": "nominal",
-                    "scale": {"range": [theme_color("#94A3B8"), theme_color("#38BDF8"), theme_color("#2DD4BF")]},
-                    "legend": {"labelColor": theme_color("#F1F5F9"), "titleColor": theme_color("#94A3B8")},
                 },
                 "tooltip": ["system", "Metric", "Score"],       
             },
-            "background": theme_color("#131E30"),
+            "background": "transparent",
             "height": 280,
         },
         use_container_width=True,
@@ -110,11 +107,11 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
             {
                 "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
                 "encoding": {
-                    "x": {"field": "system", "type": "nominal", "axis": {"labelColor": theme_color("#CBD5E1")}},
-                    "y": {"field": "avg_execution_seconds", "type": "quantitative", "axis": {"labelColor": theme_color("#CBD5E1")}},
-                    "color": {"value": theme_color("#38BDF8")},
+                    "x": {"field": "system", "type": "nominal"},
+                    "y": {"field": "avg_execution_seconds", "type": "quantitative"},
+                    
                 },
-                "background": theme_color("#131E30"),
+                "background": "transparent",
                 "height": 220,
             },
             use_container_width=True,

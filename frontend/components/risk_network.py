@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import html
 import pandas as pd
 import streamlit as st
-from frontend.theme import theme_dot
+
+from frontend.theme import is_light_theme
 
 
 def build_exposure_network_dot(
@@ -15,21 +17,34 @@ def build_exposure_network_dot(
     allergen_map: dict,
 ) -> str:
     """Build a Graphviz DOT graph showing Ingredient -> Product -> Line -> Exposed Products & Cleaning."""
+    light = is_light_theme()
+
+    node_font = "#0F172A" if light else "#F1F5F9"
+    edge_color = "#475569" if light else "#94A3B8"
+    edge_font = "#334155" if light else "#E2E8F0"
+
+    blue_c, blue_bg = ("#0369A1", "#E0F2FE") if light else ("#38BDF8", "#132338")
+    teal_c, teal_bg = ("#0F766E", "#CCFBF1") if light else ("#2DD4BF", "#112A2E")
+    green_c, green_bg = ("#047857", "#DCFCE7") if light else ("#34D399", "#132928")
+    amber_c, amber_bg = ("#92400E", "#FEF3C7") if light else ("#FCD34D", "#2B2314")
+    red_c, red_bg = ("#B91C1C", "#FEE2E2") if light else ("#FCA5A5", "#2B161B")
+    clean_bg = "#F1F5F9" if light else "#1E293B"
+
     lines_dot = [
         "digraph ProductionExposure {",
         '  rankdir=LR;',
-        '  bgcolor="#0B1120";',
-        '  pad="0.25";',
-        '  nodesep="0.4";',
+        '  bgcolor="transparent";',
+        '  pad="0.20";',
+        '  nodesep="0.45";',
         '  ranksep="0.65";',
-        '  node [shape=box, style="rounded,filled", fontname="Inter, Arial", fontsize=10, fontcolor="#F1F5F9", penwidth=1.6];',
-        '  edge [color="#64748B", fontname="Inter, Arial", fontsize=9, fontcolor="#CBD5E1"];',
+        f'  node [shape=box, style="rounded,filled", fontname="Inter, Helvetica, Arial, sans-serif", fontsize=12, fontcolor="{node_font}", penwidth=1.8, margin="0.18,0.10"];',
+        f'  edge [color="{edge_color}", fontname="Inter, Helvetica, Arial, sans-serif", fontsize=11, fontcolor="{edge_font}", penwidth=1.5];',
     ]
 
     ing_id = (case or {}).get("ingredient_id")
     if ing_id:
         lines_dot.append(
-            f'  "{ing_id}" [label="Changed Ingredient\\n{ing_id}", color="#38BDF8", fillcolor="#132338"];'
+            f'  "{ing_id}" [label=<<B>Changed Ingredient</B><BR/>{html.escape(str(ing_id))}>, color="{blue_c}", fillcolor="{blue_bg}"];'
         )
 
     line_impacts = agent2_result.get("production_line_impacts", [])
@@ -46,32 +61,35 @@ def build_exposure_network_dot(
         alg_label = ", ".join(new_algs) if new_algs else "No new allergen"
 
         lines_dot.append(
-            f'  "{lid}" [label="Production Line\\n{lid}: {lname}\\nNew: {alg_label}", '
-            f'color="#2DD4BF", fillcolor="#112A2E"];'
+            f'  "{lid}" [label=<<B>Production Line</B><BR/>{html.escape(str(lid))}: {html.escape(str(lname))}<BR/>New: {html.escape(alg_label)}>, '
+            f'color="{teal_c}", fillcolor="{teal_bg}"];'
         )
 
         for apid in impact.get("affected_product_ids", []):
             apname = product_map.get(apid, {}).get("product_name", apid)
             lines_dot.append(
-                f'  "{apid}" [label="Affected Product\\n{apid}: {apname}", color="#2DD4BF", fillcolor="#132928"];'
+                f'  "{apid}" [label=<<B>Affected Product</B><BR/>{html.escape(str(apid))}: {html.escape(str(apname))}>, color="{teal_c}", fillcolor="{green_bg}"];'
             )
             if ing_id:
-                lines_dot.append(f'  "{ing_id}" -> "{apid}" [label="recipe"];')
-            lines_dot.append(f'  "{apid}" -> "{lid}" [label="manufactured on"];')
+                lines_dot.append(f'  "{ing_id}" -> "{apid}" [label=" recipe "];')
+            lines_dot.append(f'  "{apid}" -> "{lid}" [label=" manufactured on "];')
 
         for epid in impact.get("potentially_exposed_product_ids", []):
             epname = product_map.get(epid, {}).get("product_name", epid)
-            # Determine highest risk level for this exposed product
             matching_risks = [r for r in risks if r.get("potentially_affected_product_id") == epid]
             risk_lvl = matching_risks[0].get("risk_level", "UNKNOWN") if matching_risks else "UNKNOWN"
-            node_color = "#F87171" if risk_lvl == "HIGH" else ("#FBBF24" if risk_lvl in ("MEDIUM", "UNKNOWN") else "#34D399")
-            fill_color = "#2B161B" if risk_lvl == "HIGH" else ("#2B2314" if risk_lvl in ("MEDIUM", "UNKNOWN") else "#132928")
+            if risk_lvl == "HIGH":
+                node_color, fill_color = red_c, red_bg
+            elif risk_lvl in ("MEDIUM", "UNKNOWN"):
+                node_color, fill_color = amber_c, amber_bg
+            else:
+                node_color, fill_color = green_c, green_bg
             lines_dot.append(
-                f'  "{epid}" [label="Potentially Exposed\\n{epid}: {epname}\\nRisk: {risk_lvl}", '
+                f'  "{epid}" [label=<<B>Potentially Exposed</B><BR/>{html.escape(str(epid))}: {html.escape(str(epname))}<BR/>Risk: {html.escape(str(risk_lvl))}>, '
                 f'color="{node_color}", fillcolor="{fill_color}"];'
             )
             lines_dot.append(
-                f'  "{lid}" -> "{epid}" [label="potential cross-contact", color="{node_color}", style="dashed"];'
+                f'  "{lid}" -> "{epid}" [label=" potential cross-contact ", color="{node_color}", fontcolor="{node_color}", style="dashed"];'
             )
 
     for cln in cleaning_list:
@@ -79,15 +97,17 @@ def build_exposure_network_dot(
         lid = cln.get("production_line_id", "LINE")
         adequacy = cln.get("evidence_adequacy", "UNKNOWN")
         rec_stat = cln.get("recorded_status", "N/A")
-        c_color = "#34D399" if adequacy == "ADEQUATE" else "#FBBF24"
+        c_color = green_c if adequacy == "ADEQUATE" else amber_c
         lines_dot.append(
-            f'  "{cid}" [label="Cleaning {cid}\\nStatus: {rec_stat} | Adequacy: {adequacy}", '
-            f'color="{c_color}", fillcolor="#1E293B"];'
+            f'  "{cid}" [label=<<B>Cleaning {html.escape(str(cid))}</B><BR/>Status: {html.escape(str(rec_stat))} | Adequacy: {html.escape(str(adequacy))}>, '
+            f'color="{c_color}", fillcolor="{clean_bg}"];'
         )
-        lines_dot.append(f'  "{cid}" -> "{lid}" [label="cleaning control", style="dotted", color="{c_color}"];')
+        lines_dot.append(
+            f'  "{cid}" -> "{lid}" [label=" cleaning control ", style="dotted", color="{c_color}", fontcolor="{c_color}"];'
+        )
 
     lines_dot.append("}")
-    return theme_dot("\n".join(lines_dot))
+    return "\n".join(lines_dot)
 
 
 def render_cross_contact_network(
@@ -115,7 +135,6 @@ def render_cross_contact_network(
     dot = build_exposure_network_dot(case, agent2_result, product_map, line_map, allergen_map)
     st.graphviz_chart(dot, use_container_width=True)
 
-    # Cleaning summary map per line
     cleaning_by_line: dict[str, list[str]] = {}
     for c in cleaning:
         lid = c.get("production_line_id", "")

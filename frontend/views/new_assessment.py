@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import streamlit as st
-from frontend.theme import theme_color
 
 from frontend.components.status_indicators import render_simulated_banner
 from frontend.theme import render_html
@@ -104,8 +103,8 @@ def _render_step1(wdata: dict) -> None:
     for idx, trig in enumerate(TRIGGER_OPTIONS):
         with cols[idx % 3]:
             selected = wdata.get("trigger_type") == trig["id"]
-            border_color = theme_color("#2DD4BF") if selected else theme_color("#253349")
-            bg = "rgba(45, 212, 191, 0.08)" if selected else theme_color("#131E30")
+            border_color = "var(--ag-accent)" if selected else "var(--ag-border)"
+            bg = "rgba(45, 212, 191, 0.08)" if selected else "var(--ag-bg-card)"
             render_html(
                 f"""
                 <div style="background:{bg}; border:1px solid {border_color}; border-radius:10px;
