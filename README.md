@@ -6,7 +6,16 @@ Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing
 AllerGuard AI is a multi-agent decision-support prototype for biscuit manufacturing quality assurance (QA). It connects supplier specifications, ingredient and recipe records, production-line information, cleaning evidence and draft allergen labels to identify inconsistencies and potential cross-contact risks before human review.
 
 > Research prototype using synthetic data. It does not certify regulatory compliance, establish product safety or authorize production release.
+## 🎬 Project Demonstration
 
+Watch AllerGuard AI in action — from supplier
+specification changes to allergen verification,
+production risk analysis, human QA review and
+benchmarking.
+
+[![Project Demo](https://img.shields.io/badge/Project_Demo-Watch_Video-0D9488?style=for-the-badge&logo=youtube&logoColor=white)](./project-demo.mp4)
+
+**Format:** MP4 | **File size:** 77.87 MB
 ## Problem and approach
 
 Supplier changes, ingredient substitutions and incomplete declarations can affect several products at once. Reviewing documents separately can obscure downstream recipe and label impacts. Shared equipment introduces further uncertainty about potential cross-contact.
