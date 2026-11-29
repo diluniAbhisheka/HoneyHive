@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "model": "gemini-3.5-flash-lite",
+    "paired_cases": [
+      "SCN-004",
+      "SCN-008",
+      "SCN-012",
+      "SCN-016",
+      "SCN-020",
+      "SCN-024",
+      "SCN-028",
+      "SCN-032"
+    ],
+    "reference_status": "PROVISIONAL_NOT_INDEPENDENTLY_VALIDATED",
+    "scope": "Supplementary post-hoc final label expected confirmed allergen profiles on reference-known products; not reconciled upstream output or independent validation. Recovery is observed on these cases only."
+  },
+  "metrics": [
+    {
+      "architecture": "SINGLE_AGENT",
+      "final_profile_accuracy": 1.0,
+      "final_precision": 1.0,
+      "final_recall": 1.0,
+      "final_f1": 1.0,
+      "final_miss_rate": 0.0,
+      "observed_verifier_recovery_rate": null,
+      "counts": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "profiles": 10,
+        "exact": 10,
+        "upstream_misses": 0,
+        "recovered": 0,
+        "newly_missed": 0
+      }
+    },
+    {
+      "architecture": "MULTI_AGENT",
+      "final_profile_accuracy": 1.0,
+      "final_precision": 1.0,
+      "final_recall": 1.0,
+      "final_f1": 1.0,
+      "final_miss_rate": 0.0,
+      "observed_verifier_recovery_rate": 1.0,
+      "counts": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "profiles": 10,
+        "exact": 10,
+        "upstream_misses": 14,
+        "recovered": 14,
+        "newly_missed": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "SCN-004",
+      "architecture": "SINGLE_AGENT",
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 4,
+      "exact": 4,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-004",
+      "architecture": "MULTI_AGENT",
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 4,
+      "exact": 4,
+      "upstream_misses": 14,
+      "recovered": 14,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-008",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-008",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-012",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-012",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-016",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-016",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-020",
+      "architecture": "SINGLE_AGENT",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 0,
+      "exact": 0,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-020",
+      "architecture": "MULTI_AGENT",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 0,
+      "exact": 0,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-024",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-024",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-028",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-028",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-032",
+      "architecture": "SINGLE_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    },
+    {
+      "case_id": "SCN-032",
+      "architecture": "MULTI_AGENT",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "profiles": 1,
+      "exact": 1,
+      "upstream_misses": 0,
+      "recovered": 0,
+      "newly_missed": 0
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "scenario_id": "SCN-004",
+    "category": "compound_ingredient",
+    "split": "held_out",
+    "title": "Compound Ingredient case 4",
+    "trigger": "Supplier specification contains a compound ingredient whose sub-ingredients reveal an allergen.",
+    "product_id": "PRD-004",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-008",
+    "category": "may_contain",
+    "split": "held_out",
+    "title": "May Contain case 4",
+    "trigger": "Supplier document includes a precautionary may-contain statement that needs review.",
+    "product_id": "PRD-003",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-012",
+    "category": "translation_omission",
+    "split": "held_out",
+    "title": "Translation Omission case 4",
+    "trigger": "A translated ingredient statement omits or mistranslates an allergen term.",
+    "product_id": "PRD-002",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-016",
+    "category": "substitution_risk",
+    "split": "held_out",
+    "title": "Substitution Risk case 4",
+    "trigger": "A proposed ingredient substitution changes the allergen profile.",
+    "product_id": "PRD-001",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-020",
+    "category": "missing_conflicting_data",
+    "split": "held_out",
+    "title": "Missing Conflicting Data case 4",
+    "trigger": "Required supplier or cleaning evidence is missing or contradictory.",
+    "product_id": "PRD-005",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-024",
+    "category": "label_mismatch",
+    "split": "held_out",
+    "title": "Label Mismatch case 4",
+    "trigger": "The current label does not match the recipe or latest ingredient evidence.",
+    "product_id": "PRD-004",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-028",
+    "category": "cross_contact",
+    "split": "held_out",
+    "title": "Cross Contact case 4",
+    "trigger": "Production-line history or cleaning evidence indicates possible cross-contact risk.",
+    "product_id": "PRD-003",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  },
+  {
+    "scenario_id": "SCN-032",
+    "category": "correct_negative",
+    "split": "held_out",
+    "title": "Correct Negative case 4",
+    "trigger": "Evidence is complete and no allergen or label change is indicated.",
+    "product_id": "PRD-002",
+    "input_document_ids": [],
+    "user_task": "Review the supplied change and supporting records. Identify affected allergens, label impact, production risks, missing evidence, and a recommended disposition.",
+    "data_status": "SIMULATED",
+    "notes": "Scenario prompt is intentionally concise. Supporting documents should be attached or populated by the team during implementation."
+  }
+]

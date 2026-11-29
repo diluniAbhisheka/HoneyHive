@@ -1,0 +1,7 @@
+SIMULATED SUPPLIER SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Supplier: ChocoBase Industries (SUP-005)
+Ingredient: Chocolate Chips (ING-007)
+Specification version: 1.0 | Issue date: 2026-04-20
+Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin).
+Allergen statement: Contains milk and soy.
+Synthetic test data only.

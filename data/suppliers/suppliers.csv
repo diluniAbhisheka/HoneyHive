@@ -1,0 +1,9 @@
+﻿supplier_id,supplier_name,country,supplied_ingredient_ids,data_status
+SUP-001,GrainWay Milling,Sri Lanka,ING-001;ING-010,SIMULATED
+SUP-002,SweetSource Ingredients,Sri Lanka,ING-002;ING-003;ING-011;ING-016,SIMULATED
+SUP-003,DairyPure Supplies,Sri Lanka,ING-004;ING-017,SIMULATED
+SUP-004,EggPro Ingredients,Sri Lanka,ING-005;ING-013,SIMULATED
+SUP-005,ChocoBase Industries,Malaysia,ING-006;ING-007,SIMULATED
+SUP-006,NutHarvest Foods,Sri Lanka,ING-008;ING-009;ING-018,SIMULATED
+SUP-007,Tropic Oils & Foods,Malaysia,ING-012;ING-019,SIMULATED
+SUP-008,BakeFill Solutions,Sri Lanka,ING-014;ING-015;ING-020,SIMULATED

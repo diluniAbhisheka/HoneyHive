@@ -1,0 +1,5 @@
+SIMULATED SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Ingredient: Cream Filling (ING-014)
+Supplier: SUP-008
+Version: 2
+Ingredients: sugar, palm oil, milk powder, soy lecithin. Contains milk and soy. May contain egg.

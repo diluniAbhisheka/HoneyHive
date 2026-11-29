@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-008
+Ingredient: Dried Fruit Mix (ING-020)
+Version: 2.0
+Ingredients: raisins, cranberries, vegetable oil, sulphur dioxide. Contains sulphites. May contain peanuts. Quantitative sulphite value not supplied.

@@ -1,0 +1,104 @@
+{
+    "execution_status": "SUCCESS",
+    "result": {
+        "specification_analyses": [
+            {
+                "document_id": "SUP-005_ING-007_v1.txt",
+                "role": "previous",
+                "composition": [
+                    "Sugar",
+                    "cocoa mass",
+                    "cocoa butter",
+                    "milk powder",
+                    "emulsifier (soy lecithin)"
+                ],
+                "allergens": [
+                    {
+                        "allergen_id": "ALG-002",
+                        "allergen_name": "Milk",
+                        "status": "confirmed",
+                        "evidence": [
+                            {
+                                "source_id": "SUP-005_ING-007_v1.txt",
+                                "excerpt": "Allergen statement: Contains milk and soy."
+                            }
+                        ]
+                    },
+                    {
+                        "allergen_id": "ALG-004",
+                        "allergen_name": "Soy",
+                        "status": "confirmed",
+                        "evidence": [
+                            {
+                                "source_id": "SUP-005_ING-007_v1.txt",
+                                "excerpt": "Allergen statement: Contains milk and soy."
+                            }
+                        ]
+                    }
+                ],
+                "missing_information": []
+            },
+            {
+                "document_id": "SUP-005_ING-007_v2.txt",
+                "role": "proposed",
+                "composition": [
+                    "Sugar",
+                    "cocoa mass",
+                    "cocoa butter",
+                    "milk powder",
+                    "emulsifier (soy lecithin)"
+                ],
+                "allergens": [
+                    {
+                        "allergen_id": "ALG-002",
+                        "allergen_name": "Milk",
+                        "status": "confirmed",
+                        "evidence": [
+                            {
+                                "source_id": "SUP-005_ING-007_v2.txt",
+                                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                            }
+                        ]
+                    },
+                    {
+                        "allergen_id": "ALG-004",
+                        "allergen_name": "Soy",
+                        "status": "confirmed",
+                        "evidence": [
+                            {
+                                "source_id": "SUP-005_ING-007_v2.txt",
+                                "excerpt": "Allergen statement: Contains milk, soy and hazelnuts."
+                            }
+                        ]
+                    }
+                ],
+                "missing_information": []
+            }
+        ],
+        "affected_products": [
+            {
+                "product_id": "PRD-002",
+                "product_name": "Choco Crunch",
+                "confirmed_allergen_ids": [
+                    "ALG-001",
+                    "ALG-002",
+                    "ALG-003",
+                    "ALG-004"
+                ],
+                "precautionary_allergen_ids": [],
+                "newly_introduced_allergen_ids": [],
+                "removed_allergen_ids": [],
+                "evidence": [],
+                "uncertainties": []
+            }
+        ],
+        "substitution_concerns": [],
+        "missing_evidence": [],
+        "uncertainties": [],
+        "summary": "The supplier specification update does not introduce any new confirmed allergens. The existing allergen profile of PRD-002 remains unchanged.",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "case_id": "DEV-001",
+        "trigger_type": "supplier_change",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    }
+}

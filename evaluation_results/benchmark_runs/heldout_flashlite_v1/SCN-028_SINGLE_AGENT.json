@@ -1,0 +1,709 @@
+{
+  "case_id": "SCN-028",
+  "architecture": "SINGLE_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 6.34,
+  "report": {
+    "case_id": "SCN-028",
+    "trigger_type": "production_review",
+    "architecture": "SINGLE_AGENT",
+    "model": "gemini-3.5-flash-lite",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "specification_analyses": [],
+    "affected_products": [
+      {
+        "product_id": "PRD-003",
+        "product_name": "Cream Sandwich",
+        "confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-004",
+          "ALG-003"
+        ],
+        "precautionary_allergen_ids": [],
+        "newly_introduced_allergen_ids": [],
+        "removed_allergen_ids": [],
+        "evidence": [
+          {
+            "source_id": "RCP-003",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": [
+              "ING-001",
+              "ING-002",
+              "ING-003",
+              "ING-005",
+              "ING-012",
+              "ING-014",
+              "ING-015",
+              "ING-016"
+            ],
+            "operator": "contains"
+          }
+        ],
+        "uncertainties": [
+          "Recipe ingredients include ING-014 (Cream Filling) which contains Milk (ALG-002) and Soy (ALG-004)."
+        ]
+      }
+    ],
+    "substitution_concerns": [],
+    "production_line_impacts": [
+      {
+        "production_line_id": "LINE-001",
+        "production_line_name": "Standard Biscuit Line",
+        "existing_handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "newly_introduced_allergen_ids": [
+          "ALG-006"
+        ],
+        "affected_product_ids": [
+          "PRD-003"
+        ],
+        "potentially_exposed_product_ids": [
+          "PRD-001",
+          "PRD-002",
+          "PRD-003"
+        ],
+        "explanation": "An unregistered almond trial batch containing Tree Nuts (ALG-006) was processed on LINE-001 prior to running Cream Sandwich (PRD-003), introducing a potential cross-contact risk for Tree Nuts.",
+        "evidence": [
+          {
+            "source_id": "CLN-SCN-028",
+            "excerpt": null,
+            "field": "previous_batch_allergen_ids",
+            "value": [
+              "ALG-006"
+            ],
+            "operator": "contains"
+          }
+        ]
+      }
+    ],
+    "cross_contact_risks": [
+      {
+        "production_line_id": "LINE-001",
+        "source_product_id": null,
+        "potentially_affected_product_id": "PRD-003",
+        "allergen_id": "ALG-006",
+        "allergen_name": "Tree Nuts",
+        "risk_level": "HIGH",
+        "explanation": "A trial batch containing tree nuts was processed on LINE-001 immediately prior to PRD-003 using only a dry clean method with missing verification status and no specific allergen testing.",
+        "evidence": [
+          {
+            "source_id": "CLN-SCN-028",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "MISSING",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "cleaning_assessments": [
+      {
+        "cleaning_record_id": "CLN-SCN-028",
+        "production_line_id": "LINE-001",
+        "recorded_status": "MISSING",
+        "evidence_adequacy": "INADEQUATE",
+        "explanation": "The cleaning record for LINE-001 specifies a dry clean after an unregistered almond trial batch, but verification status is recorded as missing with no almond-specific verification supplied.",
+        "evidence": [
+          {
+            "source_id": "CLN-SCN-028",
+            "excerpt": null,
+            "field": "verification_status",
+            "value": "MISSING",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_verifications": [
+      {
+        "product_id": "PRD-003",
+        "label_id": "LBL-PRD-003-SCN-028",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The draft label for PRD-003 matches the expected confirmed allergens derived from the recipe formulation.",
+        "evidence": [
+          {
+            "source_id": "LBL-PRD-003-SCN-028",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "operator": "contains"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "additional_findings": [
+      "Unregistered almond trial batch processed on production line LINE-001 without validated cleaning verification."
+    ],
+    "recommended_actions": [
+      "Perform mandatory human QA review of the cross-contact risk from tree nuts on LINE-001.",
+      "Verify the effectiveness of cleaning protocols following the unregistered almond trial batch before running further production on LINE-001."
+    ],
+    "missing_evidence": [
+      "Supplier specifications for ingredients used in recipe RCP-003.",
+      "Almond-specific cleaning validation and verification records for CLN-SCN-028."
+    ],
+    "uncertainties": [
+      "Complete ingredient allergen profiles rely on simulated data notes and require current supplier specification checks."
+    ],
+    "summary": "A production review for PRD-003 (Cream Sandwich) on LINE-001 revealed a high cross-contact risk due to a preceding unregistered almond trial batch (Tree Nuts, ALG-006) with missing cleaning verification. The draft label correctly reflects known recipe ingredients but does not address the unverified cross-contact risk.",
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "SINGLE_AGENT": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 5,
+          "valid_references": 2,
+          "flagged_references": 3,
+          "details": [
+            {
+              "source_id": "RCP-003",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": [
+                "ING-001",
+                "ING-002",
+                "ING-003",
+                "ING-005",
+                "ING-012",
+                "ING-014",
+                "ING-015",
+                "ING-016"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "CLN-SCN-028",
+              "excerpt": null,
+              "field": "previous_batch_allergen_ids",
+              "value": [
+                "ALG-006"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-SCN-028",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-SCN-028",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "LBL-PRD-003-SCN-028",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003",
+                "ALG-004"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.label_verifications[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 4,
+          "passed_checks": 1,
+          "failed_checks": 3,
+          "issues": [
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "cross_contact_risks[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "label_verifications[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LBL-PRD-003-SCN-028"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "SINGLE_AGENT",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 5,
+            "valid_references": 2,
+            "flagged_references": 3,
+            "details": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-003",
+                  "ING-005",
+                  "ING-012",
+                  "ING-014",
+                  "ING-015",
+                  "ING-016"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "previous_batch_allergen_ids",
+                "value": [
+                  "ALG-006"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-028",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 4,
+            "passed_checks": 1,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-003-SCN-028"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "SINGLE_AGENT",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 5,
+            "valid_references": 2,
+            "flagged_references": 3,
+            "details": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-003",
+                  "ING-005",
+                  "ING-012",
+                  "ING-014",
+                  "ING-015",
+                  "ING-016"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "previous_batch_allergen_ids",
+                "value": [
+                  "ALG-006"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "LBL-PRD-003-SCN-028",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.label_verifications[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 4,
+            "passed_checks": 1,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-003-SCN-028"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "registered_source_count": 37,
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "previous_verifier_validation": null,
+    "agent_output": {
+      "execution_status": "SUCCESS",
+      "architecture": "SINGLE_AGENT",
+      "model": "gemini-3.5-flash-lite",
+      "duration_seconds": 6.33,
+      "result": {
+        "specification_analyses": [],
+        "affected_products": [
+          {
+            "product_id": "PRD-003",
+            "product_name": "Cream Sandwich",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-004",
+              "ALG-003"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-003",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-003",
+                  "ING-005",
+                  "ING-012",
+                  "ING-014",
+                  "ING-015",
+                  "ING-016"
+                ],
+                "operator": "contains"
+              }
+            ],
+            "uncertainties": [
+              "Recipe ingredients include ING-014 (Cream Filling) which contains Milk (ALG-002) and Soy (ALG-004)."
+            ]
+          }
+        ],
+        "substitution_concerns": [],
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [
+              "ALG-006"
+            ],
+            "affected_product_ids": [
+              "PRD-003"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-002",
+              "PRD-003"
+            ],
+            "explanation": "An unregistered almond trial batch containing Tree Nuts (ALG-006) was processed on LINE-001 prior to running Cream Sandwich (PRD-003), introducing a potential cross-contact risk for Tree Nuts.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "previous_batch_allergen_ids",
+                "value": [
+                  "ALG-006"
+                ],
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": null,
+            "potentially_affected_product_id": "PRD-003",
+            "allergen_id": "ALG-006",
+            "allergen_name": "Tree Nuts",
+            "risk_level": "HIGH",
+            "explanation": "A trial batch containing tree nuts was processed on LINE-001 immediately prior to PRD-003 using only a dry clean method with missing verification status and no specific allergen testing.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-SCN-028",
+            "production_line_id": "LINE-001",
+            "recorded_status": "MISSING",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "The cleaning record for LINE-001 specifies a dry clean after an unregistered almond trial batch, but verification status is recorded as missing with no almond-specific verification supplied.",
+            "evidence": [
+              {
+                "source_id": "CLN-SCN-028",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_verifications": [
+          {
+            "product_id": "PRD-003",
+            "label_id": "LBL-PRD-003-SCN-028",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The draft label for PRD-003 matches the expected confirmed allergens derived from the recipe formulation.",
+            "evidence": [
+              {
+                "source_id": "LBL-PRD-003-SCN-028",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003",
+                  "ALG-004"
+                ],
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "additional_findings": [
+          "Unregistered almond trial batch processed on production line LINE-001 without validated cleaning verification."
+        ],
+        "recommended_actions": [
+          "Perform mandatory human QA review of the cross-contact risk from tree nuts on LINE-001.",
+          "Verify the effectiveness of cleaning protocols following the unregistered almond trial batch before running further production on LINE-001."
+        ],
+        "missing_evidence": [
+          "Supplier specifications for ingredients used in recipe RCP-003.",
+          "Almond-specific cleaning validation and verification records for CLN-SCN-028."
+        ],
+        "uncertainties": [
+          "Complete ingredient allergen profiles rely on simulated data notes and require current supplier specification checks."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "A production review for PRD-003 (Cream Sandwich) on LINE-001 revealed a high cross-contact risk due to a preceding unregistered almond trial batch (Tree Nuts, ALG-006) with missing cleaning verification. The draft label correctly reflects known recipe ingredients but does not address the unverified cross-contact risk.",
+        "agent_name": "Single-Agent Baseline",
+        "case_id": "SCN-028",
+        "trigger_type": "production_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "review_status": "HUMAN_REVIEW_REQUIRED",
+      "production_release_authorized": false
+    },
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.007
+      },
+      {
+        "node": "single_agent",
+        "status": "SUCCESS",
+        "duration_seconds": 6.332
+      },
+      {
+        "node": "evidence_validation",
+        "status": "ISSUES_FOUND",
+        "duration_seconds": 0.0
+      }
+    ],
+    "total_duration_seconds": 6.34,
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:19:46.720341+00:00"
+}

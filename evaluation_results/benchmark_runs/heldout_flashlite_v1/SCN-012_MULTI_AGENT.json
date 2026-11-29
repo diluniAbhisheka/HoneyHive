@@ -1,0 +1,1569 @@
+{
+  "case_id": "SCN-012",
+  "architecture": "MULTI_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 15.025,
+  "report": {
+    "case_id": "SCN-012",
+    "trigger_type": "label_review",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "label_verifications": [
+      {
+        "product_id": "PRD-002",
+        "label_id": "LBL-PRD-002-SCN-012",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "missing_allergen_ids": [],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MATCH",
+        "explanation": "The draft label declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), which correctly matches the expected confirmed allergens derived from recipe RCP-002 and its component ingredients (ING-001, ING-004, ING-005, and ING-007).",
+        "evidence": [
+          {
+            "source_id": "RCP-002",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": [
+              "ING-001",
+              "ING-002",
+              "ING-004",
+              "ING-005",
+              "ING-006",
+              "ING-007",
+              "ING-003",
+              "ING-016",
+              "ING-015"
+            ],
+            "operator": "contains"
+          },
+          {
+            "source_id": "SCN-012_ING-007_source.txt",
+            "excerpt": "Contiene leche y soja.",
+            "field": null,
+            "value": null,
+            "operator": null
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [],
+    "recommended_actions": [
+      "Perform human QA review to correct the mistranslation/omission in SCN-012_ING-007_translation.txt to ensure alignment with the source language specification.",
+      "Verify that the draft label for PRD-002 remains consistent with verified ingredient specifications."
+    ],
+    "missing_evidence": [
+      "Certified accurate English translation for ingredient ING-007 reconciling the soy omission."
+    ],
+    "uncertainties": [
+      "Discrepancy between source language specification and translated specification for ingredient ING-007."
+    ],
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "specification_analyses": [
+          {
+            "document_id": "SCN-012_ING-007_source.txt",
+            "role": "source_language",
+            "composition": [
+              "azúcar",
+              "cacao",
+              "leche en polvo",
+              "lecitina de soja"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_source.txt",
+                    "excerpt": "Contiene leche y soja.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              },
+              {
+                "allergen_id": "ALG-004",
+                "allergen_name": "Soy",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_source.txt",
+                    "excerpt": "Contiene leche y soja.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": []
+          },
+          {
+            "document_id": "SCN-012_ING-007_translation.txt",
+            "role": "translated",
+            "composition": [
+              "sugar",
+              "cocoa",
+              "milk powder",
+              "lecithin"
+            ],
+            "allergens": [
+              {
+                "allergen_id": "ALG-002",
+                "allergen_name": "Milk",
+                "status": "confirmed",
+                "evidence": [
+                  {
+                    "source_id": "SCN-012_ING-007_translation.txt",
+                    "excerpt": "Contains milk.",
+                    "field": null,
+                    "value": null,
+                    "operator": null
+                  }
+                ]
+              }
+            ],
+            "missing_information": [
+              "The translated document omits the soy allergen in the contains statement and omits 'soja' from lecithin, resulting in a mistranslation/omission regarding soy allergen declaration."
+            ]
+          }
+        ],
+        "affected_products": [
+          {
+            "product_id": "PRD-002",
+            "product_name": "Choco Crunch",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-007",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002;ALG-004",
+                "operator": "equals"
+              }
+            ],
+            "uncertainties": [
+              "Review is a label_review case; no historical baseline change occurred, but translation discrepancies between source language and translation documents for ING-007 require resolution to ensure correct label declaration for soy."
+            ]
+          }
+        ],
+        "substitution_concerns": [],
+        "missing_evidence": [],
+        "uncertainties": [
+          "Discrepancy found between source_language specification (SCN-012_ING-007_source.txt) and translated specification (SCN-012_ING-007_translation.txt) regarding soy allergen inclusion."
+        ],
+        "summary": "Analysed specification documents for ingredient ING-007 (Chocolate Chips) under a label_review trigger for product PRD-002 (Choco Crunch). A critical omission/mistranslation was identified between the source_language document (which declares both milk and soy) and the translated document (which omits soy). Based on recipe RCP-002 and ingredient records, confirmed allergens for PRD-002 include Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004).",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "case_id": "SCN-012",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent2_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-001",
+            "production_line_name": "Standard Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "newly_introduced_allergen_ids": [],
+            "affected_product_ids": [
+              "PRD-002"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-001",
+              "PRD-003"
+            ],
+            "explanation": "Production line LINE-001 (Standard Biscuit Line) processes PRD-002 (Choco Crunch), along with neighbouring shared-line products PRD-001 (Classic Butter) and PRD-003 (Cream Sandwich). No new allergens are newly introduced to the line because all associated allergens (ALG-001, ALG-002, ALG-003, ALG-004) are already handled within the line's baseline profile. However, translation discrepancies in ingredient ING-007 require label and specification alignment.",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-001",
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "risk_level": "LOW",
+            "explanation": "PRD-002 contains soy via ingredient ING-007, and shares LINE-001 with PRD-001 (Classic Butter). Relevant documented controls support a lower concern backed by routine cleaning and established line management.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "production_line_id": "LINE-001",
+            "source_product_id": "PRD-002",
+            "potentially_affected_product_id": "PRD-003",
+            "allergen_id": "ALG-004",
+            "allergen_name": "Soy",
+            "risk_level": "LOW",
+            "explanation": "PRD-002 is produced on the same line as PRD-003 (Cream Sandwich). Both handle existing allergens, and cleaning records are documented with passing status.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-001",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Wet clean recorded between Choco Crunch and Classic Butter with a PASS verification status, supported by signed verification records.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-002",
+            "production_line_id": "LINE-001",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "ADEQUATE",
+            "explanation": "Dry clean recorded between Classic Butter and Cream Sandwich with a PASS verification status, supported by signed verification records.",
+            "evidence": [
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Conduct human QA review to resolve translation discrepancies between the source language document and English translation for ingredient ING-007 regarding soy allergen declaration.",
+          "Verify that the draft label for PRD-002 correctly reflects all confirmed allergens including Soy (ALG-004) and Milk (ALG-002).",
+          "Maintain standard operating procedures for shared-line allergen management on LINE-001."
+        ],
+        "missing_evidence": [
+          "Certified translation document reconciling the exact text omission of soy in SCN-012_ING-007_translation.txt."
+        ],
+        "uncertainties": [
+          "Discrepancy found between source_language specification (SCN-012_ING-007_source.txt) and translated specification (SCN-012_ING-007_translation.txt) regarding soy allergen inclusion.",
+          "Draft label document contents were not directly provided in the evidence package for validation against recipe constituents."
+        ],
+        "summary": "Assessment of production line LINE-001 under a label review trigger for product PRD-002 (Choco Crunch). Ingredient ING-007 (Chocolate Chips) exhibits a translation discrepancy omitting soy in the English translation compared to the source language document. All line-handled allergens are accounted for in existing profiles, and cleaning records CLN-001 and CLN-002 show passing status. Human QA review is mandatory.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "SCN-012",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent3_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "label_verifications": [
+          {
+            "product_id": "PRD-002",
+            "label_id": "LBL-PRD-002-SCN-012",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-004"
+            ],
+            "missing_allergen_ids": [],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MATCH",
+            "explanation": "The draft label declares Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Soy (ALG-004), which correctly matches the expected confirmed allergens derived from recipe RCP-002 and its component ingredients (ING-001, ING-004, ING-005, and ING-007).",
+            "evidence": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [],
+        "agent_finding_verifications": [
+          {
+            "source_agent": "AGENT_1",
+            "finding": "Analysed specification documents for ingredient ING-007 and identified a translation omission of soy in the translated document compared to the source language document.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 1 correctly identified that the source language document (SCN-012_ING-007_source.txt) states 'Contiene leche y soja.', whereas the translated document (SCN-012_ING-007_translation.txt) omits soy in its contains statement.",
+            "evidence": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null
+              }
+            ]
+          },
+          {
+            "source_agent": "AGENT_2",
+            "finding": "Production line LINE-001 processes PRD-002 and neighbouring shared-line products PRD-001 and PRD-003, with cleaning records showing PASS status.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 2 correctly identified the shared line products on LINE-001 and referenced cleaning verification records CLN-001 and CLN-002 showing PASS status, although coverage checks flagged missing explicit citations of production line identifiers in structured records.",
+            "evidence": [
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "additional_findings": [
+          "A material translation discrepancy exists between SCN-012_ING-007_source.txt and SCN-012_ING-007_translation.txt regarding the omission of soy in the English translation."
+        ],
+        "recheck_requests": [],
+        "recommended_actions": [
+          "Perform human QA review to correct the mistranslation/omission in SCN-012_ING-007_translation.txt to ensure alignment with the source language specification.",
+          "Verify that the draft label for PRD-002 remains consistent with verified ingredient specifications."
+        ],
+        "missing_evidence": [
+          "Certified accurate English translation for ingredient ING-007 reconciling the soy omission."
+        ],
+        "uncertainties": [
+          "Discrepancy between source language specification and translated specification for ingredient ING-007."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "Independent compliance verification confirmed that product PRD-002 contains Wheat/Gluten, Milk, Egg, and Soy based on its recipe and ingredient specifications. Although the draft label correctly declares these four allergens, a material omission/mistranslation was identified in the English translation document for ingredient ING-007, which omits soy. Agent findings were verified and supported by original evidence, and human QA review is required to resolve the translation discrepancy.",
+        "agent_name": "Independent Compliance Verifier",
+        "case_id": "SCN-012",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "recheck_allowed": true
+      }
+    },
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "AGENT_1": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 8,
+          "valid_references": 7,
+          "flagged_references": 1,
+          "details": [
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[0].allergens[1]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_translation.txt",
+              "excerpt": "Contains milk.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.specification_analyses[1].allergens[0]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": [
+                "ING-001",
+                "ING-002",
+                "ING-004",
+                "ING-005",
+                "ING-006",
+                "ING-007",
+                "ING-003",
+                "ING-016",
+                "ING-015"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-001",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-001",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-002",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-005",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-003",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-007",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-002;ALG-004",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_CHECKS_PASSED",
+          "total_checks": 3,
+          "passed_checks": 3,
+          "failed_checks": 0,
+          "issues": [],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_2": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 8,
+          "valid_references": 7,
+          "flagged_references": 1,
+          "details": [
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_translation.txt",
+              "excerpt": "Contains milk.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": [
+                "ING-001",
+                "ING-002",
+                "ING-004",
+                "ING-005",
+                "ING-006",
+                "ING-007",
+                "ING-003",
+                "ING-016",
+                "ING-015"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 5,
+          "passed_checks": 2,
+          "failed_checks": 3,
+          "issues": [
+            {
+              "path": "production_line_impacts[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "cross_contact_risks[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            },
+            {
+              "path": "cross_contact_risks[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-001"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_3": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "ISSUES_FOUND",
+          "total_references": 6,
+          "valid_references": 5,
+          "flagged_references": 1,
+          "details": [
+            {
+              "source_id": "RCP-002",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": [
+                "ING-001",
+                "ING-002",
+                "ING-004",
+                "ING-005",
+                "ING-006",
+                "ING-007",
+                "ING-003",
+                "ING-016",
+                "ING-015"
+              ],
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALUE_MISMATCH",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_source.txt",
+              "excerpt": "Contiene leche y soja.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "SCN-012_ING-007_translation.txt",
+              "excerpt": "Contains milk.",
+              "field": null,
+              "value": null,
+              "operator": null,
+              "reference_type": "TEXT",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "CLN-001",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            },
+            {
+              "source_id": "CLN-002",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 1,
+          "passed_checks": 0,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "label_verifications[0]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LBL-PRD-002-SCN-012"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "AGENT_1",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 8,
+            "valid_references": 7,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-007",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002;ALG-004",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_CHECKS_PASSED",
+            "total_checks": 3,
+            "passed_checks": 3,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 8,
+            "valid_references": 7,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 2,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 6,
+            "valid_references": 5,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-002-SCN-012"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "AGENT_1",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 8,
+            "valid_references": 7,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[0].allergens[1]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.specification_analyses[1].allergens[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-007",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002;ALG-004",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_CHECKS_PASSED",
+            "total_checks": 3,
+            "passed_checks": 3,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 8,
+            "valid_references": 7,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 2,
+            "failed_checks": 3,
+            "issues": [
+              {
+                "path": "production_line_impacts[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              },
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-001"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "ISSUES_FOUND",
+            "total_references": 6,
+            "valid_references": 5,
+            "flagged_references": 1,
+            "details": [
+              {
+                "source_id": "RCP-002",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": [
+                  "ING-001",
+                  "ING-002",
+                  "ING-004",
+                  "ING-005",
+                  "ING-006",
+                  "ING-007",
+                  "ING-003",
+                  "ING-016",
+                  "ING-015"
+                ],
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALUE_MISMATCH",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_source.txt",
+                "excerpt": "Contiene leche y soja.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "SCN-012_ING-007_translation.txt",
+                "excerpt": "Contains milk.",
+                "field": null,
+                "value": null,
+                "operator": null,
+                "reference_type": "TEXT",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "CLN-001",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-002",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 1,
+            "passed_checks": 0,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "label_verifications[0]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LBL-PRD-002-SCN-012"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 40,
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.006
+      },
+      {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 5.024
+      },
+      {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 5.345
+      },
+      {
+        "node": "agent3",
+        "status": "SUCCESS",
+        "duration_seconds": 4.635
+      }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:18:09.285380+00:00"
+}

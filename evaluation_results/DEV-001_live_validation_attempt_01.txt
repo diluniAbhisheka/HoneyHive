@@ -1,0 +1,125 @@
+Starting multi-agent workflow...
+
+
+--- EXECUTION LOG ---
+[
+    {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.024
+    },
+    {
+        "node": "agent1",
+        "status": "FAILED",
+        "duration_seconds": 9.847
+    }
+]
+
+--- FINAL QA REPORT ---
+{
+    "case_id": "DEV-001",
+    "trigger_type": "supplier_change",
+    "workflow_status": "FAILED",
+    "verification_status": "FINAL_VERIFICATION_INCOMPLETE",
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "UNAVAILABLE",
+    "overall_assessment": "INSUFFICIENT_EVIDENCE",
+    "label_verifications": [],
+    "label_discrepancies": [],
+    "recommended_actions": [],
+    "missing_evidence": [],
+    "uncertainties": [],
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+        "execution_status": "FAILED",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    "agent2_output": null,
+    "agent3_output": null,
+    "evidence_validation_status": "VALIDATION_INCOMPLETE",
+    "validation_reports": {
+        "AGENT_1": {
+            "status": "NOT_VALIDATED",
+            "reference_validation": {
+                "validation_status": "NOT_VALIDATED",
+                "reason": "Agent execution incomplete."
+            },
+            "coverage_validation": {
+                "coverage_status": "NOT_VALIDATED",
+                "issues": []
+            },
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "AGENT_2": {},
+        "AGENT_3": {}
+    },
+    "unresolved_validation_issues": [
+        {
+            "agent": "AGENT_1",
+            "status": "NOT_VALIDATED",
+            "details": {
+                "status": "NOT_VALIDATED",
+                "reference_validation": {
+                    "validation_status": "NOT_VALIDATED",
+                    "reason": "Agent execution incomplete."
+                },
+                "coverage_validation": {
+                    "coverage_status": "NOT_VALIDATED",
+                    "issues": []
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        },
+        {
+            "agent": "AGENT_2",
+            "status": "NOT_VALIDATED",
+            "details": {}
+        },
+        {
+            "agent": "AGENT_3",
+            "status": "NOT_VALIDATED",
+            "details": {}
+        }
+    ],
+    "validation_history": [
+        {
+            "agent": "AGENT_1",
+            "recheck_count": 0,
+            "validation": {
+                "status": "NOT_VALIDATED",
+                "reference_validation": {
+                    "validation_status": "NOT_VALIDATED",
+                    "reason": "Agent execution incomplete."
+                },
+                "coverage_validation": {
+                    "coverage_status": "NOT_VALIDATED",
+                    "issues": []
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 32,
+    "errors": [
+        "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ],
+    "execution_log": [
+        {
+            "node": "evidence_processor",
+            "status": "SUCCESS",
+            "duration_seconds": 0.024
+        },
+        {
+            "node": "agent1",
+            "status": "FAILED",
+            "duration_seconds": 9.847
+        }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+}

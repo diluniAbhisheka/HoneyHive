@@ -1,0 +1,932 @@
+[
+  {
+    "case_id": "SCN-001",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-001",
+    "ingredient_id": "ING-015",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-001",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-001",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-003": {
+        "label_id": "LBL-PRD-003-SCN-001",
+        "product_id": "PRD-003",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-001_ING-015_v1.txt",
+    "new_specification": "SCN-001_ING-015_v2.txt"
+  },
+  {
+    "case_id": "SCN-002",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-002",
+    "ingredient_id": "ING-007",
+    "draft_labels": {
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-002",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SUP-005_ING-007_v1.txt",
+    "new_specification": "SUP-005_ING-007_v2.txt"
+  },
+  {
+    "case_id": "SCN-003",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-003",
+    "ingredient_id": "ING-014",
+    "draft_labels": {
+      "PRD-003": {
+        "label_id": "LBL-PRD-003-SCN-003",
+        "product_id": "PRD-003",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-003_ING-014_v1.txt",
+    "new_specification": "SCN-003_ING-014_v2.txt"
+  },
+  {
+    "case_id": "SCN-005",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-005",
+    "ingredient_id": "ING-020",
+    "draft_labels": {
+      "PRD-005": {
+        "label_id": "LBL-PRD-005-SCN-005",
+        "product_id": "PRD-005",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "display_text": "Wheat/Gluten, Sesame, Sulphites",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-005_ING-020_v1.txt",
+    "new_specification": "SCN-005_ING-020_v2.txt"
+  },
+  {
+    "case_id": "SCN-006",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-001",
+    "ingredient_id": "ING-004",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-006",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-006",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-006",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-006_ING-004_v1.txt",
+    "new_specification": "SCN-006_ING-004_v2.txt"
+  },
+  {
+    "case_id": "SCN-007",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-002",
+    "ingredient_id": "ING-007",
+    "draft_labels": {
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-007",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-007_ING-007_v1.txt",
+    "new_specification": "SCN-007_ING-007_v2.txt"
+  },
+  {
+    "case_id": "SCN-009",
+    "trigger_type": "label_review",
+    "product_id": "PRD-004",
+    "draft_labels": {
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-009",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "supporting_documents": [
+      {
+        "document_id": "SCN-009_ING-008_source.txt",
+        "role": "source_language"
+      },
+      {
+        "document_id": "SCN-009_ING-008_translation.txt",
+        "role": "translated"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-010",
+    "trigger_type": "label_review",
+    "product_id": "PRD-005",
+    "draft_labels": {
+      "PRD-005": {
+        "label_id": "LBL-PRD-005-SCN-010",
+        "product_id": "PRD-005",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "display_text": "Wheat/Gluten, Sesame, Sulphites",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "supporting_documents": [
+      {
+        "document_id": "SCN-010_ING-020_source.txt",
+        "role": "source_language"
+      },
+      {
+        "document_id": "SCN-010_ING-020_translation.txt",
+        "role": "translated"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-011",
+    "trigger_type": "label_review",
+    "product_id": "PRD-001",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-011",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "supporting_documents": [
+      {
+        "document_id": "SCN-011_ING-004_source.txt",
+        "role": "source_language"
+      },
+      {
+        "document_id": "SCN-011_ING-004_translation.txt",
+        "role": "translated"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-013",
+    "trigger_type": "substitution",
+    "product_id": "PRD-003",
+    "ingredient_id": "ING-012",
+    "draft_labels": {
+      "PRD-003": {
+        "label_id": "LBL-PRD-003-SCN-013",
+        "product_id": "PRD-003",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "substitute_id": "ING-008",
+    "supporting_documents": [
+      {
+        "document_id": "SCN-013_ING-008_incoming.txt",
+        "role": "substitute_specification"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-014",
+    "trigger_type": "substitution",
+    "product_id": "PRD-004",
+    "ingredient_id": "ING-004",
+    "draft_labels": {
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-014",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "substitute_id": "ING-011",
+    "supporting_documents": [
+      {
+        "document_id": "SCN-014_ING-011_incoming.txt",
+        "role": "substitute_specification"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-015",
+    "trigger_type": "substitution",
+    "product_id": "PRD-005",
+    "ingredient_id": "ING-019",
+    "draft_labels": {
+      "PRD-005": {
+        "label_id": "LBL-PRD-005-SCN-015",
+        "product_id": "PRD-005",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "display_text": "Wheat/Gluten, Sesame, Sulphites",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "substitute_id": "ING-009",
+    "supporting_documents": [
+      {
+        "document_id": "SCN-015_ING-009_incoming.txt",
+        "role": "substitute_specification"
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-017",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-002",
+    "ingredient_id": "ING-007",
+    "draft_labels": {
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-017",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SUP-005_ING-007_v1.txt",
+    "new_specification": "SCN-017_unavailable.txt"
+  },
+  {
+    "case_id": "SCN-018",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-003",
+    "ingredient_id": "ING-014",
+    "draft_labels": {
+      "PRD-003": {
+        "label_id": "LBL-PRD-003-SCN-018",
+        "product_id": "PRD-003",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-018_ING-014_v1.txt",
+    "new_specification": "SCN-018_ING-014_v2.txt"
+  },
+  {
+    "case_id": "SCN-019",
+    "trigger_type": "production_review",
+    "product_id": "PRD-004",
+    "draft_labels": {
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-019",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "cleaning_records_override": []
+  },
+  {
+    "case_id": "SCN-021",
+    "trigger_type": "label_review",
+    "product_id": "PRD-001",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-021",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Egg",
+        "status": "SIMULATED_DRAFT"
+      }
+    }
+  },
+  {
+    "case_id": "SCN-022",
+    "trigger_type": "label_review",
+    "product_id": "PRD-002",
+    "draft_labels": {
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-022",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      }
+    }
+  },
+  {
+    "case_id": "SCN-023",
+    "trigger_type": "label_review",
+    "product_id": "PRD-003",
+    "draft_labels": {
+      "PRD-003": {
+        "label_id": "LBL-PRD-003-SCN-023",
+        "product_id": "PRD-003",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    }
+  },
+  {
+    "case_id": "SCN-025",
+    "trigger_type": "production_review",
+    "product_id": "PRD-005",
+    "draft_labels": {
+      "PRD-005": {
+        "label_id": "LBL-PRD-005-SCN-025",
+        "product_id": "PRD-005",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "display_text": "Wheat/Gluten, Sesame, Sulphites",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-025",
+        "line_id": "LINE-002",
+        "previous_product": "Peanut Bites",
+        "next_product": "Harvest Oat",
+        "method": "Dry clean",
+        "verification_status": "MISSING",
+        "evidence": "No allergen-specific verification supplied",
+        "previous_batch_allergen_ids": [
+          "ALG-005"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-026",
+    "trigger_type": "production_review",
+    "product_id": "PRD-001",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-026",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-026",
+        "line_id": "LINE-001",
+        "previous_product": "Choco Crunch",
+        "next_product": "Classic Butter",
+        "method": "Dry clean",
+        "verification_status": "MISSING",
+        "evidence": "No allergen-specific verification supplied",
+        "previous_batch_allergen_ids": [
+          "ALG-004"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-027",
+    "trigger_type": "production_review",
+    "product_id": "PRD-002",
+    "draft_labels": {
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-027",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-027",
+        "line_id": "LINE-001",
+        "previous_product": "Sesame-containing trial batch",
+        "next_product": "Choco Crunch",
+        "method": "Dry clean",
+        "verification_status": "MISSING",
+        "evidence": "No allergen-specific verification supplied",
+        "previous_batch_allergen_ids": [
+          "ALG-007"
+        ]
+      }
+    ],
+    "production_line_overrides": [
+      {
+        "production_line_id": "LINE-001",
+        "handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004",
+          "ALG-007"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-029",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-004",
+    "ingredient_id": "ING-008",
+    "draft_labels": {
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-029",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-029_ING-008_v1.txt",
+    "new_specification": "SCN-029_ING-008_v2.txt",
+    "production_line_overrides": [
+      {
+        "production_line_id": "LINE-002",
+        "handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "cleaning_evidence_quality": "case-specific simulated verification"
+      }
+    ],
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-029-PRD-004-PRD-005",
+        "line_id": "LINE-002",
+        "previous_product": "Peanut Bites",
+        "next_product": "Harvest Oat",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-029-PRD-005-PRD-004",
+        "line_id": "LINE-002",
+        "previous_product": "Harvest Oat",
+        "next_product": "Peanut Bites",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-030",
+    "trigger_type": "substitution",
+    "product_id": "PRD-005",
+    "ingredient_id": "ING-017",
+    "draft_labels": {
+      "PRD-005": {
+        "label_id": "LBL-PRD-005-SCN-030",
+        "product_id": "PRD-005",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "display_text": "Wheat/Gluten, Sesame, Sulphites",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "substitute_id": "ING-002",
+    "supporting_documents": [
+      {
+        "document_id": "SCN-030_ING-002_incoming.txt",
+        "role": "substitute_specification"
+      },
+      {
+        "document_id": "SCN-030_ING-020_current.txt",
+        "role": "supporting"
+      }
+    ],
+    "production_line_overrides": [
+      {
+        "production_line_id": "LINE-002",
+        "handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "cleaning_evidence_quality": "case-specific simulated verification"
+      }
+    ],
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-030-PRD-004-PRD-005",
+        "line_id": "LINE-002",
+        "previous_product": "Peanut Bites",
+        "next_product": "Harvest Oat",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-030-PRD-005-PRD-004",
+        "line_id": "LINE-002",
+        "previous_product": "Harvest Oat",
+        "next_product": "Peanut Bites",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SCN-031",
+    "trigger_type": "supplier_change",
+    "product_id": "PRD-001",
+    "ingredient_id": "ING-004",
+    "draft_labels": {
+      "PRD-001": {
+        "label_id": "LBL-PRD-001-SCN-031",
+        "product_id": "PRD-001",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-002": {
+        "label_id": "LBL-PRD-002-SCN-031",
+        "product_id": "PRD-002",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Soy",
+        "status": "SIMULATED_DRAFT"
+      },
+      "PRD-004": {
+        "label_id": "LBL-PRD-004-SCN-031",
+        "product_id": "PRD-004",
+        "version": "2.0",
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "display_text": "Wheat/Gluten, Milk, Egg, Peanut",
+        "status": "SIMULATED_DRAFT"
+      }
+    },
+    "old_specification": "SCN-031_ING-004_v1.txt",
+    "new_specification": "SCN-031_ING-004_v2.txt",
+    "production_line_overrides": [
+      {
+        "production_line_id": "LINE-001",
+        "handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ],
+        "cleaning_evidence_quality": "case-specific simulated verification"
+      },
+      {
+        "production_line_id": "LINE-002",
+        "handled_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005",
+          "ALG-007",
+          "ALG-008"
+        ],
+        "cleaning_evidence_quality": "case-specific simulated verification"
+      }
+    ],
+    "cleaning_records_override": [
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-001-PRD-002",
+        "line_id": "LINE-001",
+        "previous_product": "Classic Butter",
+        "next_product": "Choco Crunch",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-001-PRD-003",
+        "line_id": "LINE-001",
+        "previous_product": "Classic Butter",
+        "next_product": "Cream Sandwich",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-002-PRD-001",
+        "line_id": "LINE-001",
+        "previous_product": "Choco Crunch",
+        "next_product": "Classic Butter",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-002-PRD-003",
+        "line_id": "LINE-001",
+        "previous_product": "Choco Crunch",
+        "next_product": "Cream Sandwich",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-003-PRD-001",
+        "line_id": "LINE-001",
+        "previous_product": "Cream Sandwich",
+        "next_product": "Classic Butter",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-003-PRD-002",
+        "line_id": "LINE-001",
+        "previous_product": "Cream Sandwich",
+        "next_product": "Choco Crunch",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-004"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-004-PRD-005",
+        "line_id": "LINE-002",
+        "previous_product": "Peanut Bites",
+        "next_product": "Harvest Oat",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ]
+      },
+      {
+        "cleaning_record_id": "CLN-SCN-031-PRD-005-PRD-004",
+        "line_id": "LINE-002",
+        "previous_product": "Harvest Oat",
+        "next_product": "Peanut Bites",
+        "method": "Validated full clean (synthetic)",
+        "verification_status": "PASS",
+        "evidence": "Simulated allergen-specific swab verification for listed allergens, all below fictional validated acceptance criteria; signed QA record for this transition only.",
+        "verified_allergen_ids": [
+          "ALG-001",
+          "ALG-007",
+          "ALG-008"
+        ]
+      }
+    ]
+  }
+]

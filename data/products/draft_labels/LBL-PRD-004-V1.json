@@ -1,0 +1,14 @@
+{
+  "label_id": "LBL-PRD-004-V1",
+  "product_id": "PRD-004",
+  "version": "1.0",
+  "declared_allergen_ids": [
+    "ALG-001",
+    "ALG-002",
+    "ALG-003",
+    "ALG-005"
+  ],
+  "display_text": "Wheat, Milk, Egg, Peanut",
+  "status": "SIMULATED_BASELINE",
+  "warning": "Illustrative label only; not approved for sale."
+}

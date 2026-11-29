@@ -1,0 +1,5 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-003
+Ingredient: Butter (ING-004)
+Version: 1.0
+Ingredients: butter (milk). Contains milk.

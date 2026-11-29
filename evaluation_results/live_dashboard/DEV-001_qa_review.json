@@ -1,0 +1,22 @@
+{
+  "case_id": "DEV-001",
+  "trigger_type": "supplier_change",
+  "workflow_status": "COMPLETED",
+  "overall_assessment": "DISCREPANCIES_FOUND",
+  "evidence_validation_status": "CHECKS_PASSED",
+  "production_release_authorized": false,
+  "reviewer_name": "Demo QA Reviewer",
+  "decision": "Corrections requested",
+  "comments": "Synthetic demonstration review only.\n\nThe updated chocolate chip specification introduces hazelnuts (ALG-006), which are missing from the proposed Choco Crunch label.\n\nLabel correction is required. The LINE-001 allergen profile must be reviewed, and cleaning procedures CLN-001 and CLN-002 require allergen-specific effectiveness validation.\n\nPotential cross-contact risks for Classic Butter and Cream Sandwich require further investigation.\n\nProduction release is not authorized.",
+  "reviewed_at": "2026-11-26 18:57:19 UTC",
+  "storage_mode": "SESSION_STATE_ONLY",
+  "label_discrepancies_count": 1,
+  "missing_evidence": [],
+  "recommended_actions": [
+    "Update the proposed product label LBL-PRD-002-DRAFT for 'Choco Crunch' (PRD-002) to include Hazelnuts (ALG-006) in the allergen declaration.",
+    "Review and update the production line allergen profile for LINE-001 to formally include Hazelnuts (ALG-006).",
+    "Conduct specific validation for cleaning procedures ('Wet clean' and 'Dry clean') on LINE-001 to ensure proven effectiveness against Hazelnuts (ALG-006) contamination.",
+    "Assess and adjust the production schedule and product sequencing on LINE-001 to minimize potential cross-contact risks for PRD-001 and PRD-003 from Hazelnuts (ALG-006).",
+    "Human QA review is mandatory for all findings and proposed corrective actions."
+  ]
+}

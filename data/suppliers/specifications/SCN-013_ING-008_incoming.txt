@@ -1,0 +1,4 @@
+SIMULATED SUPPLIER SPECIFICATION — SOFTWARE TEST ONLY
+Supplier ID: SUP-006
+Ingredient: Peanut Paste (ING-008)
+Ingredients: peanuts. Contains peanuts.

@@ -1,0 +1,961 @@
+Case ID: DEV-001
+Model: gemini-2.5-flash
+Execution date: 2026-11-26
+Execution type: Actual live multi-agent workflow
+
+Note:
+This is a partial original terminal log.
+Earlier output was unavailable due to terminal
+output limitations. The available output is
+preserved without modification.
+
+]"
+                        },
+                        {
+                            "source_id": "ING-005",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-004",
+                                "ING-005",
+                                "ING-011",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-005",
+                                "ING-012",
+                                "ING-014",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[3]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "PRD-001",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "PRD-003",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-004",
+                                "ING-005",
+                                "ING-011",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-005",
+                                "ING-012",
+                                "ING-014",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[4]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[5]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[5]"
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[5]"
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[5]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[5]"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "coverage_validation": {
+                    "coverage_status": "COVERAGE_CHECKS_PASSED",
+                    "total_checks": 1,
+                    "passed_checks": 1,
+                    "failed_checks": 0,
+                    "issues": [],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        },
+        {
+            "agent": "AGENT_2",
+            "recheck_count": 1,
+            "validation": {
+                "status": "CHECKS_PASSED",
+                "reference_validation": {
+                    "validation_status": "REFERENCES_VALID",
+                    "total_references": 23,
+                    "valid_references": 23,
+                    "flagged_references": 0,
+                    "details": [
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"  
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"  
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"  
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"  
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.production_line_impacts[0]"  
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-002",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"      
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"      
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"      
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-004",
+                                "ING-005",
+                                "ING-011",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[0]"      
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-002",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"      
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"      
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"      
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-005",
+                                "ING-012",
+                                "ING-014",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cross_contact_risks[1]"      
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"     
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "previous_product",
+                            "value": "Choco Crunch",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"     
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "next_product",
+                            "value": "Classic Butter",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"     
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"     
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[0]"     
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[1]"     
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "previous_product",
+                            "value": "Classic Butter",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[1]"     
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "next_product",
+                            "value": "Cream Sandwich",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[1]"     
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[1]"     
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.cleaning_assessments[1]"     
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "coverage_validation": {
+                    "coverage_status": "COVERAGE_CHECKS_PASSED",
+                    "total_checks": 5,
+                    "passed_checks": 5,
+                    "failed_checks": 0,
+                    "issues": [],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        },
+        {
+            "agent": "AGENT_3",
+            "recheck_count": 1,
+            "validation": {
+                "status": "CHECKS_PASSED",
+                "reference_validation": {
+                    "validation_status": "REFERENCES_VALID",
+                    "total_references": 25,
+                    "valid_references": 25,
+                    "flagged_references": 0,
+                    "details": [
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "ING-001",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-004",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "ING-004",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-002",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-005",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "ING-005",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": "ALG-003",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_verifications[0]"      
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.label_discrepancies[0]"      
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_discrepancies[0]"      
+                        },
+                        {
+                            "source_id": "LBL-PRD-002-V2",
+                            "excerpt": null,
+                            "field": "declared_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.label_discrepancies[0]"      
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Ingredients: Sugar, cocoa mass, cocoa butter, milk powder, emulsifier (soy lecithin), hazelnut paste.\n\nAllergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[0]"
+                        },
+                        {
+                            "source_id": "RCP-002",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": "ING-007",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[0]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "PRD-002",
+                            "excerpt": null,
+                            "field": "production_line_id",
+                            "value": "LINE-001",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-001",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "products",
+                            "value": "PRD-003",
+                            "operator": "contains",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "RCP-001",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-004",
+                                "ING-005",
+                                "ING-011",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "RCP-003",
+                            "excerpt": null,
+                            "field": "ingredient_ids",
+                            "value": [
+                                "ING-001",
+                                "ING-002",
+                                "ING-003",
+                                "ING-005",
+                                "ING-012",
+                                "ING-014",
+                                "ING-015",
+                                "ING-016"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[1]"
+                        },
+                        {
+                            "source_id": "CLN-001",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "CLN-002",
+                            "excerpt": null,
+                            "field": "verification_status",
+                            "value": "PASS",
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "LINE-001",
+                            "excerpt": null,
+                            "field": "handled_allergen_ids",
+                            "value": [
+                                "ALG-001",
+                                "ALG-002",
+                                "ALG-003",
+                                "ALG-004"
+                            ],
+                            "operator": "equals",
+                            "reference_type": "STRUCTURED",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        },
+                        {
+                            "source_id": "SUP-005_ING-007_v2.txt",       
+                            "excerpt": "Allergen statement: Contains milk, soy and hazelnuts.",
+                            "field": null,
+                            "value": null,
+                            "operator": null,
+                            "reference_type": "TEXT",
+                            "status": "VALID",
+                            "path": "result.agent_finding_verifications[2]"
+                        }
+                    ],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "coverage_validation": {
+                    "coverage_status": "COVERAGE_CHECKS_PASSED",
+                    "total_checks": 1,
+                    "passed_checks": 1,
+                    "failed_checks": 0,
+                    "issues": [],
+                    "review_status": "HUMAN_REVIEW_REQUIRED"
+                },
+                "review_status": "HUMAN_REVIEW_REQUIRED"
+            }
+        }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 40,
+    "errors": [],
+    "execution_log": [
+        {
+            "node": "evidence_processor",
+            "status": "SUCCESS",
+            "duration_seconds": 0.035
+        },
+        {
+            "node": "agent1",
+            "status": "SUCCESS",
+            "duration_seconds": 16.477
+        },
+        {
+            "node": "agent2",
+            "status": "SUCCESS",
+            "duration_seconds": 21.499
+        },
+        {
+            "node": "agent3",
+            "status": "SUCCESS",
+            "duration_seconds": 50.049
+        },
+        {
+            "node": "prepare_recheck",
+            "status": "SUCCESS",
+            "target": "AGENT_2",
+            "requested_agents": [
+                "AGENT_2"
+            ],
+            "requests": [
+                {
+                    "target_agent": "AGENT_2",
+                    "reason": "Agent 2's findings on production line impacts, cross-contact risks, and cleaning assessments contain invalid source references and incorrect operator usage for recipe ingredients.",       
+                    "instructions": "Correct all references that point to 'agent1_findings' to instead point to the original source evidence (e.g., SUP-005_ING-007_v2.txt for the introduction of hazelnuts). For RCP-001 and RCP-003, update the evidence to accurately reflect that these recipes do not contain ING-007 (e.g., by using 'operator: not contains' or by referencing their full ingredient lists to show the absence of hazelnut-containing ingredients). Ensure that LINE-001 is explicitly referenced as the shared production line within the evidence for cross-contact risks for PRD-001 and PRD-003.",
+                    "relevant_source_ids": [
+                        "SUP-005_ING-007_v2.txt",
+                        "RCP-001",
+                        "RCP-003",
+                        "LINE-001",
+                        "PRD-001",
+                        "PRD-003"
+                    ]
+                }
+            ]
+        },
+        {
+            "node": "agent2",
+            "status": "SUCCESS",
+            "duration_seconds": 51.827
+        },
+        {
+            "node": "agent3",
+            "status": "SUCCESS",
+            "duration_seconds": 23.544
+        }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+}

@@ -1,0 +1,228 @@
+{
+  "total_cases": 24,
+  "counts": {
+    "STRUCTURAL_PASS": 24
+  },
+  "dataset_errors": [],
+  "api_calls": 0,
+  "semantic_review_completed": false,
+  "results": [
+    {
+      "case_id": "SCN-001",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-002",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-003",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-005",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-006",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-007",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-009",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-010",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-011",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-013",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-014",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-015",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-017",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-018",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-019",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-021",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-022",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-023",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-025",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-026",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-027",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-029",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-030",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    },
+    {
+      "case_id": "SCN-031",
+      "status": "STRUCTURAL_PASS",
+      "errors": [],
+      "warnings": [
+        "Independent review pending",
+        "Focal cross-contact list is non-exhaustive; not a false-positive reference"
+      ]
+    }
+  ],
+  "dataset": "development"
+}

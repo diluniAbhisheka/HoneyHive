@@ -1,0 +1,8 @@
+SIMULATED SUPPLIER SPECIFICATION — NOT A REAL COMMERCIAL DOCUMENT
+Supplier: BakeFill Solutions (SUP-008)
+Ingredient: Dried Fruit Mix (ING-020)
+Specification version: 1.0 | Issue date: 2026-07-02
+Ingredients: Raisins, dried cranberries, vegetable oil, preservative (sulphur dioxide).
+Allergen statement: Contains sulphites (simulated declaration).
+Precautionary statement: The supplier has not provided a quantitative sulphite value.
+Synthetic test data only.

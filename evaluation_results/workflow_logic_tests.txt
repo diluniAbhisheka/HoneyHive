@@ -1,0 +1,12 @@
+test_agent1_recheck (test_workflow_logic.TestWorkflowLogic.test_agent1_recheck) ... ok
+test_agent2_recheck (test_workflow_logic.TestWorkflowLogic.test_agent2_recheck) ... ok
+test_both_agents_recheck (test_workflow_logic.TestWorkflowLogic.test_both_agents_recheck) ... ok
+test_final_verifier_failure (test_workflow_logic.TestWorkflowLogic.test_final_verifier_failure) ... ok
+test_initial_verifier_failure (test_workflow_logic.TestWorkflowLogic.test_initial_verifier_failure) ... ok
+test_maximum_recheck_limit (test_workflow_logic.TestWorkflowLogic.test_maximum_recheck_limit) ... ok
+test_normal_execution (test_workflow_logic.TestWorkflowLogic.test_normal_execution) ... ok   
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+OK

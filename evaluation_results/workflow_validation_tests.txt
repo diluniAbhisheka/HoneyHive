@@ -1,0 +1,14 @@
+python -m unittest test_workflow_validation -vabhis\Desktop\SLIIT\INNODATA\Pocket Rockets\Pocket_Rockets-SLIIT>
+test_final_verifier_validation_preserved (test_workflow_validation.TestWorkflowValidation.test_final_verifier_validation_preserved) ... ok
+test_initial_verifier_validation_failure (test_workflow_validation.TestWorkflowValidation.test_initial_verifier_validation_failure) ... ok
+test_recheck_correction (test_workflow_validation.TestWorkflowValidation.test_recheck_correction) ... ok        
+test_unresolved_validation_issues (test_workflow_validation.TestWorkflowValidation.test_unresolved_validation_issues) ... ok
+test_valid_workflow (test_workflow_validation.TestWorkflowValidation.test_valid_workflow) ... ok
+test_validation_history (test_workflow_validation.TestWorkflowValidation.test_validation_history) ... ok
+test_verifier_invalid_reference (test_workflow_validation.TestWorkflowValidation.test_verifier_invalid_reference) ... ok
+test_warning_propagation (test_workflow_validation.TestWorkflowValidation.test_warning_propagation) ... ok      
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.101s
+
+OK

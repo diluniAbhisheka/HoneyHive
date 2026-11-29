@@ -1,0 +1,1491 @@
+{
+  "case_id": "SCN-024",
+  "architecture": "MULTI_AGENT",
+  "status": "COMPLETED",
+  "duration_seconds": 23.749,
+  "report": {
+    "case_id": "SCN-024",
+    "trigger_type": "label_review",
+    "workflow_status": "COMPLETED",
+    "verification_status": "VERIFICATION_COMPLETED",
+    "using_previous_verification": false,
+    "previous_verifier_output": null,
+    "findings_status": "AI_FINDINGS_REQUIRE_EVIDENCE_REVIEW",
+    "overall_assessment": "DISCREPANCIES_FOUND",
+    "label_verifications": [
+      {
+        "product_id": "PRD-004",
+        "label_id": "LBL-PRD-004-SCN-024",
+        "expected_confirmed_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003",
+          "ALG-005"
+        ],
+        "declared_allergen_ids": [
+          "ALG-001",
+          "ALG-002",
+          "ALG-003"
+        ],
+        "missing_allergen_ids": [
+          "ALG-005"
+        ],
+        "unsupported_allergen_ids": [],
+        "verification_status": "MISMATCH",
+        "explanation": "The proposed draft label (LBL-PRD-004-SCN-024) declares Wheat/Gluten (ALG-001), Milk (ALG-002), and Egg (ALG-003), but omits Peanut (ALG-005), which is confirmed by recipe RCP-004 and ingredient ING-008.",
+        "evidence": [
+          {
+            "source_id": "RCP-004",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-008",
+            "operator": "contains"
+          },
+          {
+            "source_id": "ING-008",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": "ALG-005",
+            "operator": "equals"
+          },
+          {
+            "source_id": "LBL-PRD-004-SCN-024",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003"
+            ],
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "label_discrepancies": [
+      {
+        "product_id": "PRD-004",
+        "label_id": "LBL-PRD-004-SCN-024",
+        "discrepancy_type": "MISSING_ALLERGEN",
+        "allergen_ids": [
+          "ALG-005"
+        ],
+        "explanation": "Peanut (ALG-005) is present in recipe RCP-004 via Peanut Paste (ING-008) but is omitted from the proposed draft label declaration.",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "source_id": "RCP-004",
+            "excerpt": null,
+            "field": "ingredient_ids",
+            "value": "ING-008",
+            "operator": "contains"
+          },
+          {
+            "source_id": "ING-008",
+            "excerpt": null,
+            "field": "declared_allergen_ids",
+            "value": "ALG-005",
+            "operator": "equals"
+          }
+        ]
+      }
+    ],
+    "recommended_actions": [
+      "Mandate human QA review to update the proposed draft label for PRD-004 to include Peanut (ALG-005).",
+      "Investigate and verify cleaning effectiveness for cleaning record CLN-004 before authorizing any production runs on LINE-002.",
+      "Update production line LINE-002 handled allergen profiles to officially include Milk (ALG-002) and Egg (ALG-003)."
+    ],
+    "missing_evidence": [
+      "Official supplier specification documents for ingredients ING-001 through ING-020 (current evidence relies on simulated metadata records).",
+      "Verification attachment and analytical validation records for cleaning record CLN-004."
+    ],
+    "uncertainties": [
+      "Source product identity for the sesame-containing batch preceding PRD-004 in cleaning record CLN-004 is unspecified (source_product_id is null).",
+      "Line cleaning evidence quality is recorded as inconsistent across LINE-002."
+    ],
+    "recheck_count": 0,
+    "unresolved_recheck_requests": [],
+    "agent1_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "specification_analyses": [],
+        "affected_products": [
+          {
+            "product_id": "PRD-004",
+            "product_name": "Peanut Bites",
+            "confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005"
+            ],
+            "precautionary_allergen_ids": [],
+            "newly_introduced_allergen_ids": [],
+            "removed_allergen_ids": [],
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-001",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals"
+              }
+            ],
+            "uncertainties": [
+              "Label review is triggered, but no specific proposed draft label document (LBL-PRD-004) was provided in the evidence to verify against recipe ingredients."
+            ]
+          }
+        ],
+        "substitution_concerns": [],
+        "missing_evidence": [
+          "Proposed draft label document for product PRD-004.",
+          "Supplier specification documents for ingredients (ING-001, ING-002, ING-003, ING-004, ING-005, ING-008, ING-011, ING-016)."
+        ],
+        "uncertainties": [
+          "Ingredient allergen declarations are based on simulated metadata records rather than official supplier specifications.",
+          "No draft label text or document was supplied for comparison during the label review."
+        ],
+        "summary": "Completed a label review assessment for Peanut Bites (PRD-004). Based on recipe RCP-004 and associated ingredient records, confirmed allergens include Wheat/Gluten (ALG-001 from Wheat Flour ING-001), Milk (ALG-002 from Butter ING-004), Egg (ALG-003 from Egg Powder ING-005), and Peanut (ALG-005 from Peanut Paste ING-008). The actual draft label text was missing from the evidence, so label text verification cannot be finalized.",
+        "agent_name": "Ingredient & Recipe Intelligence",
+        "case_id": "SCN-024",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent2_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "production_line_impacts": [
+          {
+            "production_line_id": "LINE-002",
+            "production_line_name": "Specialty Biscuit Line",
+            "existing_handled_allergen_ids": [
+              "ALG-001",
+              "ALG-005",
+              "ALG-006",
+              "ALG-007"
+            ],
+            "newly_introduced_allergen_ids": [
+              "ALG-002",
+              "ALG-003"
+            ],
+            "affected_product_ids": [
+              "PRD-004"
+            ],
+            "potentially_exposed_product_ids": [
+              "PRD-005"
+            ],
+            "explanation": "Production line LINE-002 handles Peanut Bites (PRD-004) and Harvest Oat (PRD-005). PRD-004 contains Wheat/Gluten (ALG-001), Milk (ALG-002), Egg (ALG-003), and Peanut (ALG-005). While Wheat/Gluten and Peanut are already recorded as line allergens, Milk (ALG-002) and Egg (ALG-003) are present in recipe RCP-004 but missing from the line's recorded handled allergen profile, representing newly introduced allergens to the line.",
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-001",
+                "operator": "contains"
+              }
+            ]
+          }
+        ],
+        "cross_contact_risks": [
+          {
+            "production_line_id": "LINE-002",
+            "source_product_id": "PRD-004",
+            "potentially_affected_product_id": "PRD-005",
+            "allergen_id": "ALG-005",
+            "allergen_name": "Peanut",
+            "risk_level": "MEDIUM",
+            "explanation": "Peanut Bites (PRD-004) contains Peanut (ALG-005) and shares production line LINE-002 with Harvest Oat (PRD-005). Cleaning record CLN-003 indicates a Full clean with a PASS status between PRD-004 and PRD-005, but cleaning evidence quality is inconsistent and a PASS record does not automatically establish absolute effectiveness against cross-contact.",
+            "evidence": [
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "production_line_id": "LINE-002",
+            "source_product_id": null,
+            "potentially_affected_product_id": "PRD-004",
+            "allergen_id": "ALG-007",
+            "allergen_name": "Sesame",
+            "risk_level": "HIGH",
+            "explanation": "Cleaning record CLN-004 indicates that Peanut Bites (PRD-004) was preceded by a Sesame-containing batch on LINE-002, but the verification status is MISSING with no verification attachment supplied. This creates a credible shared-line exposure concern for Sesame (ALG-007) without verified controls.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "previous_product",
+                "value": "Sesame-containing batch",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "cleaning_assessments": [
+          {
+            "cleaning_record_id": "CLN-003",
+            "production_line_id": "LINE-002",
+            "recorded_status": "PASS",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-003 for the transition from Peanut Bites to Harvest Oat shows a PASS status based on a signed simulated verification record, but line cleaning evidence quality is noted as inconsistent and lacks allergen-specific analytical verification.",
+            "evidence": [
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals"
+              }
+            ]
+          },
+          {
+            "cleaning_record_id": "CLN-004",
+            "production_line_id": "LINE-002",
+            "recorded_status": "MISSING",
+            "evidence_adequacy": "INADEQUATE",
+            "explanation": "Cleaning record CLN-004 for the transition from a Sesame-containing batch to Peanut Bites has a verification status of MISSING and no verification attachment was supplied.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Perform human QA review of production line allergen profiles and cross-contact risks on LINE-002.",
+          "Obtain the missing proposed draft label document for product PRD-004 before label verification completion.",
+          "Investigate and verify cleaning effectiveness for cleaning record CLN-004 where verification status is missing following a sesame-containing batch.",
+          "Update production line LINE-002 handled allergen records to include Milk (ALG-002) and Egg (ALG-003) as identified in recipe RCP-004."
+        ],
+        "missing_evidence": [
+          "Proposed draft label document for product PRD-004.",
+          "Supplier specification documents for ingredients ING-001, ING-002, ING-003, ING-004, ING-005, ING-008, ING-010, ING-011, ING-016, ING-017, ING-018, ING-019, and ING-020.",
+          "Verification attachment and analytical cleaning validation records for cleaning record CLN-004."
+        ],
+        "uncertainties": [
+          "Ingredient allergen declarations are based on simulated metadata records rather than official supplier specifications.",
+          "Line cleaning evidence quality is recorded as inconsistent.",
+          "The identity of the source product in the sesame-containing batch preceding PRD-004 is unspecified."
+        ],
+        "summary": "Conducted a production and cross-contact risk assessment for Peanut Bites (PRD-004) on Specialty Biscuit Line (LINE-002). Recipe RCP-004 introduces Milk (ALG-002) and Egg (ALG-003) to LINE-002, which were not listed in the line's baseline handled allergens. Furthermore, missing cleaning verification following a sesame-containing batch prior to running PRD-004 creates a high cross-contact risk for Sesame (ALG-007). Human QA review is mandatory; production release is not authorized.",
+        "agent_name": "Production Risk Intelligence",
+        "case_id": "SCN-024",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "agent3_output": {
+      "execution_status": "SUCCESS",
+      "result": {
+        "label_verifications": [
+          {
+            "product_id": "PRD-004",
+            "label_id": "LBL-PRD-004-SCN-024",
+            "expected_confirmed_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003",
+              "ALG-005"
+            ],
+            "declared_allergen_ids": [
+              "ALG-001",
+              "ALG-002",
+              "ALG-003"
+            ],
+            "missing_allergen_ids": [
+              "ALG-005"
+            ],
+            "unsupported_allergen_ids": [],
+            "verification_status": "MISMATCH",
+            "explanation": "The proposed draft label (LBL-PRD-004-SCN-024) declares Wheat/Gluten (ALG-001), Milk (ALG-002), and Egg (ALG-003), but omits Peanut (ALG-005), which is confirmed by recipe RCP-004 and ingredient ING-008.",
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals"
+              },
+              {
+                "source_id": "LBL-PRD-004-SCN-024",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003"
+                ],
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "label_discrepancies": [
+          {
+            "product_id": "PRD-004",
+            "label_id": "LBL-PRD-004-SCN-024",
+            "discrepancy_type": "MISSING_ALLERGEN",
+            "allergen_ids": [
+              "ALG-005"
+            ],
+            "explanation": "Peanut (ALG-005) is present in recipe RCP-004 via Peanut Paste (ING-008) but is omitted from the proposed draft label declaration.",
+            "priority": "HIGH",
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "agent_finding_verifications": [
+          {
+            "source_agent": "AGENT_1",
+            "finding": "Product PRD-004 confirmed allergens include ALG-001, ALG-002, ALG-003, and ALG-005 based on recipe RCP-004 and ingredient records.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 1 correctly mapped recipe ingredients ING-001, ING-004, ING-005, and ING-008 to their respective declared allergen IDs.",
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-001",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains"
+              }
+            ]
+          },
+          {
+            "source_agent": "AGENT_2",
+            "finding": "Recipe RCP-004 introduces Milk (ALG-002) and Egg (ALG-003) to line LINE-002, which were missing from recorded line handled allergens.",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 2 correctly identified that line LINE-002 handled allergens did not previously list Milk or Egg while recipe RCP-004 includes butter and egg powder.",
+            "evidence": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains"
+              }
+            ]
+          },
+          {
+            "source_agent": "AGENT_2",
+            "finding": "Cleaning record CLN-004 shows a MISSING verification status for a transition from a sesame-containing batch prior to running PRD-004, presenting a cross-contact risk for Sesame (ALG-007).",
+            "verification_status": "SUPPORTED",
+            "explanation": "Agent 2 accurately cited cleaning record CLN-004 where verification status is MISSING.",
+            "evidence": [
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals"
+              }
+            ]
+          }
+        ],
+        "additional_findings": [
+          "The baseline label for PRD-004 correctly declared Peanut (ALG-005), whereas the proposed draft label has removed it, representing a regression in safety declaration accuracy.",
+          "Cleaning record CLN-004 indicates an unverified cleaning status following a sesame-containing batch before production of Peanut Bites (PRD-004) on LINE-002."
+        ],
+        "recheck_requests": [],
+        "recommended_actions": [
+          "Mandate human QA review to update the proposed draft label for PRD-004 to include Peanut (ALG-005).",
+          "Investigate and verify cleaning effectiveness for cleaning record CLN-004 before authorizing any production runs on LINE-002.",
+          "Update production line LINE-002 handled allergen profiles to officially include Milk (ALG-002) and Egg (ALG-003)."
+        ],
+        "missing_evidence": [
+          "Official supplier specification documents for ingredients ING-001 through ING-020 (current evidence relies on simulated metadata records).",
+          "Verification attachment and analytical validation records for cleaning record CLN-004."
+        ],
+        "uncertainties": [
+          "Source product identity for the sesame-containing batch preceding PRD-004 in cleaning record CLN-004 is unspecified (source_product_id is null).",
+          "Line cleaning evidence quality is recorded as inconsistent across LINE-002."
+        ],
+        "overall_assessment": "DISCREPANCIES_FOUND",
+        "summary": "The independent compliance review identified a critical label discrepancy: the proposed draft label for Peanut Bites (PRD-004) omits Peanut (ALG-005), which is a confirmed ingredient in recipe RCP-004. Furthermore, production and line verification records reveal that Milk (ALG-002) and Egg (ALG-003) represent newly introduced allergens to production line LINE-002, and cleaning record CLN-004 lacks verification following a sesame-containing batch. Human QA review is mandatory; production release is not authorized.",
+        "agent_name": "Independent Compliance Verifier",
+        "case_id": "SCN-024",
+        "trigger_type": "label_review",
+        "review_status": "HUMAN_REVIEW_REQUIRED",
+        "recheck_allowed": true
+      }
+    },
+    "evidence_validation_status": "REVIEW_REQUIRED",
+    "validation_reports": {
+      "AGENT_1": {
+        "status": "LIMITED_COVERAGE",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 8,
+          "valid_references": 8,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-001",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-004",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-005",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-008",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-001",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-001",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-004",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-002",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-005",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-003",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            },
+            {
+              "source_id": "ING-008",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-005",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.affected_products[0]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "NO_APPLICABLE_CHECKS",
+          "total_checks": 0,
+          "passed_checks": 0,
+          "failed_checks": 0,
+          "issues": [],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_2": {
+        "status": "ISSUES_FOUND",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 9,
+          "valid_references": 9,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-004",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-005",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "LINE-002",
+              "excerpt": null,
+              "field": "handled_allergen_ids",
+              "value": "ALG-001",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.production_line_impacts[0]"
+            },
+            {
+              "source_id": "CLN-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "LINE-002",
+              "excerpt": null,
+              "field": "cleaning_evidence_quality",
+              "value": "inconsistent",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[0]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "previous_product",
+              "value": "Sesame-containing batch",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cross_contact_risks[1]"
+            },
+            {
+              "source_id": "CLN-003",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "PASS",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[0]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.cleaning_assessments[1]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_GAPS_FOUND",
+          "total_checks": 5,
+          "passed_checks": 4,
+          "failed_checks": 1,
+          "issues": [
+            {
+              "path": "cross_contact_risks[1]",
+              "status": "REQUIRED_SOURCE_MISSING",
+              "required_source_id": "LINE-002"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      },
+      "AGENT_3": {
+        "status": "CHECKS_PASSED",
+        "reference_validation": {
+          "validation_status": "REFERENCES_VALID",
+          "total_references": 10,
+          "valid_references": 10,
+          "flagged_references": 0,
+          "details": [
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-008",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "ING-008",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-005",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "LBL-PRD-004-SCN-024",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": [
+                "ALG-001",
+                "ALG-002",
+                "ALG-003"
+              ],
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_verifications[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-008",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_discrepancies[0]"
+            },
+            {
+              "source_id": "ING-008",
+              "excerpt": null,
+              "field": "declared_allergen_ids",
+              "value": "ALG-005",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.label_discrepancies[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-001",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-008",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[0]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-004",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            },
+            {
+              "source_id": "RCP-004",
+              "excerpt": null,
+              "field": "ingredient_ids",
+              "value": "ING-005",
+              "operator": "contains",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[1]"
+            },
+            {
+              "source_id": "CLN-004",
+              "excerpt": null,
+              "field": "verification_status",
+              "value": "MISSING",
+              "operator": "equals",
+              "reference_type": "STRUCTURED",
+              "status": "VALID",
+              "path": "result.agent_finding_verifications[2]"
+            }
+          ],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "coverage_validation": {
+          "coverage_status": "COVERAGE_CHECKS_PASSED",
+          "total_checks": 1,
+          "passed_checks": 1,
+          "failed_checks": 0,
+          "issues": [],
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        },
+        "review_status": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    "unresolved_validation_issues": [
+      {
+        "agent": "AGENT_1",
+        "status": "LIMITED_COVERAGE",
+        "details": {
+          "status": "LIMITED_COVERAGE",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 8,
+            "valid_references": 8,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-001",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "NO_APPLICABLE_CHECKS",
+            "total_checks": 0,
+            "passed_checks": 0,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "status": "ISSUES_FOUND",
+        "details": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 9,
+            "valid_references": 9,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-001",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "previous_product",
+                "value": "Sesame-containing batch",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 4,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "validation_history": [
+      {
+        "agent": "AGENT_1",
+        "recheck_count": 0,
+        "validation": {
+          "status": "LIMITED_COVERAGE",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 8,
+            "valid_references": 8,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-001",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-001",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-001",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-004",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-002",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-005",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-003",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.affected_products[0]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "NO_APPLICABLE_CHECKS",
+            "total_checks": 0,
+            "passed_checks": 0,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_2",
+        "recheck_count": 0,
+        "validation": {
+          "status": "ISSUES_FOUND",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 9,
+            "valid_references": 9,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "handled_allergen_ids",
+                "value": "ALG-001",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.production_line_impacts[0]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "LINE-002",
+                "excerpt": null,
+                "field": "cleaning_evidence_quality",
+                "value": "inconsistent",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "previous_product",
+                "value": "Sesame-containing batch",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cross_contact_risks[1]"
+              },
+              {
+                "source_id": "CLN-003",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "PASS",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[0]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.cleaning_assessments[1]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_GAPS_FOUND",
+            "total_checks": 5,
+            "passed_checks": 4,
+            "failed_checks": 1,
+            "issues": [
+              {
+                "path": "cross_contact_risks[1]",
+                "status": "REQUIRED_SOURCE_MISSING",
+                "required_source_id": "LINE-002"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      },
+      {
+        "agent": "AGENT_3",
+        "recheck_count": 0,
+        "validation": {
+          "status": "CHECKS_PASSED",
+          "reference_validation": {
+            "validation_status": "REFERENCES_VALID",
+            "total_references": 10,
+            "valid_references": 10,
+            "flagged_references": 0,
+            "details": [
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "LBL-PRD-004-SCN-024",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": [
+                  "ALG-001",
+                  "ALG-002",
+                  "ALG-003"
+                ],
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_verifications[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "ING-008",
+                "excerpt": null,
+                "field": "declared_allergen_ids",
+                "value": "ALG-005",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.label_discrepancies[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-001",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-008",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[0]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-004",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "RCP-004",
+                "excerpt": null,
+                "field": "ingredient_ids",
+                "value": "ING-005",
+                "operator": "contains",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[1]"
+              },
+              {
+                "source_id": "CLN-004",
+                "excerpt": null,
+                "field": "verification_status",
+                "value": "MISSING",
+                "operator": "equals",
+                "reference_type": "STRUCTURED",
+                "status": "VALID",
+                "path": "result.agent_finding_verifications[2]"
+              }
+            ],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "coverage_validation": {
+            "coverage_status": "COVERAGE_CHECKS_PASSED",
+            "total_checks": 1,
+            "passed_checks": 1,
+            "failed_checks": 0,
+            "issues": [],
+            "review_status": "HUMAN_REVIEW_REQUIRED"
+          },
+          "review_status": "HUMAN_REVIEW_REQUIRED"
+        }
+      }
+    ],
+    "previous_verifier_validation": null,
+    "registered_source_count": 37,
+    "errors": [],
+    "execution_log": [
+      {
+        "node": "evidence_processor",
+        "status": "SUCCESS",
+        "duration_seconds": 0.007
+      },
+      {
+        "node": "agent1",
+        "status": "SUCCESS",
+        "duration_seconds": 7.519
+      },
+      {
+        "node": "agent2",
+        "status": "SUCCESS",
+        "duration_seconds": 9.462
+      },
+      {
+        "node": "agent3",
+        "status": "SUCCESS",
+        "duration_seconds": 6.749
+      }
+    ],
+    "review_status": "HUMAN_REVIEW_REQUIRED",
+    "production_release_authorized": false
+  },
+  "finished_at": "2026-11-26T20:19:40.369711+00:00"
+}

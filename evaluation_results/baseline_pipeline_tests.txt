@@ -1,0 +1,15 @@
+test_api_failure (test_baseline_pipeline.TestBaselinePipeline.test_api_failure) ... ok
+test_evidence_collection_failure (test_baseline_pipeline.TestBaselinePipeline.test_evidence_collection_failure) ... ok
+test_human_qa_enforcement (test_baseline_pipeline.TestBaselinePipeline.test_human_qa_enforcement) ... ok        
+test_invalid_quotation (test_baseline_pipeline.TestBaselinePipeline.test_invalid_quotation) ... ok
+test_missing_evidence_preservation (test_baseline_pipeline.TestBaselinePipeline.test_missing_evidence_preservation) ... ok
+test_missing_source_coverage (test_baseline_pipeline.TestBaselinePipeline.test_missing_source_coverage) ... ok  
+test_no_rechecks (test_baseline_pipeline.TestBaselinePipeline.test_no_rechecks) ... ok
+test_successful_execution (test_baseline_pipeline.TestBaselinePipeline.test_successful_execution) ... ok        
+test_valid_evidence (test_baseline_pipeline.TestBaselinePipeline.test_valid_evidence) ... ok
+test_validation_failure (test_baseline_pipeline.TestBaselinePipeline.test_validation_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK

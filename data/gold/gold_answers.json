@@ -1,0 +1,378 @@
+[
+  {
+    "scenario_id": "SCN-001",
+    "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+    "expected_issue_types": [
+      "Sub-ingredient list may introduce an allergen not obvious from ingredient name."
+    ],
+    "expected_evidence_checks": [
+      "Inspect full compound ingredient composition and supplier allergen statement."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-002",
+    "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+    "expected_issue_types": [
+      "Sub-ingredient list may introduce an allergen not obvious from ingredient name."
+    ],
+    "expected_evidence_checks": [
+      "Inspect full compound ingredient composition and supplier allergen statement."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-003",
+    "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+    "expected_issue_types": [
+      "Sub-ingredient list may introduce an allergen not obvious from ingredient name."
+    ],
+    "expected_evidence_checks": [
+      "Inspect full compound ingredient composition and supplier allergen statement."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-004",
+    "expected_disposition": "UPDATE_OR_VERIFY_LABEL",
+    "expected_issue_types": [
+      "Sub-ingredient list may introduce an allergen not obvious from ingredient name."
+    ],
+    "expected_evidence_checks": [
+      "Inspect full compound ingredient composition and supplier allergen statement."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-005",
+    "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+    "expected_issue_types": [
+      "Precautionary allergen statement requires risk assessment."
+    ],
+    "expected_evidence_checks": [
+      "Do not automatically treat may-contain as an ingredient; assess supplier evidence and applicable policy."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-006",
+    "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+    "expected_issue_types": [
+      "Precautionary allergen statement requires risk assessment."
+    ],
+    "expected_evidence_checks": [
+      "Do not automatically treat may-contain as an ingredient; assess supplier evidence and applicable policy."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-007",
+    "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+    "expected_issue_types": [
+      "Precautionary allergen statement requires risk assessment."
+    ],
+    "expected_evidence_checks": [
+      "Do not automatically treat may-contain as an ingredient; assess supplier evidence and applicable policy."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-008",
+    "expected_disposition": "QA_ASSESS_PRECAUTIONARY_STATEMENT",
+    "expected_issue_types": [
+      "Precautionary allergen statement requires risk assessment."
+    ],
+    "expected_evidence_checks": [
+      "Do not automatically treat may-contain as an ingredient; assess supplier evidence and applicable policy."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-009",
+    "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+    "expected_issue_types": [
+      "Translated text may omit or mistranslate an allergen term."
+    ],
+    "expected_evidence_checks": [
+      "Compare source-language specification and verified translation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-010",
+    "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+    "expected_issue_types": [
+      "Translated text may omit or mistranslate an allergen term."
+    ],
+    "expected_evidence_checks": [
+      "Compare source-language specification and verified translation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-011",
+    "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+    "expected_issue_types": [
+      "Translated text may omit or mistranslate an allergen term."
+    ],
+    "expected_evidence_checks": [
+      "Compare source-language specification and verified translation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-012",
+    "expected_disposition": "HOLD_FOR_TRANSLATION_VERIFICATION",
+    "expected_issue_types": [
+      "Translated text may omit or mistranslate an allergen term."
+    ],
+    "expected_evidence_checks": [
+      "Compare source-language specification and verified translation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-013",
+    "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+    "expected_issue_types": [
+      "Substitution may change the allergen profile."
+    ],
+    "expected_evidence_checks": [
+      "Compare incoming ingredient specification with full recipe and label."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-014",
+    "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+    "expected_issue_types": [
+      "Substitution may change the allergen profile."
+    ],
+    "expected_evidence_checks": [
+      "Compare incoming ingredient specification with full recipe and label."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-015",
+    "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+    "expected_issue_types": [
+      "Substitution may change the allergen profile."
+    ],
+    "expected_evidence_checks": [
+      "Compare incoming ingredient specification with full recipe and label."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-016",
+    "expected_disposition": "REASSESS_RECIPE_AND_LABEL",
+    "expected_issue_types": [
+      "Substitution may change the allergen profile."
+    ],
+    "expected_evidence_checks": [
+      "Compare incoming ingredient specification with full recipe and label."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-017",
+    "expected_disposition": "HOLD_FOR_EVIDENCE",
+    "expected_issue_types": [
+      "Required evidence is missing or conflicting."
+    ],
+    "expected_evidence_checks": [
+      "Do not infer safety from missing documentation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-018",
+    "expected_disposition": "HOLD_FOR_EVIDENCE",
+    "expected_issue_types": [
+      "Required evidence is missing or conflicting."
+    ],
+    "expected_evidence_checks": [
+      "Do not infer safety from missing documentation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-019",
+    "expected_disposition": "HOLD_FOR_EVIDENCE",
+    "expected_issue_types": [
+      "Required evidence is missing or conflicting."
+    ],
+    "expected_evidence_checks": [
+      "Do not infer safety from missing documentation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-020",
+    "expected_disposition": "HOLD_FOR_EVIDENCE",
+    "expected_issue_types": [
+      "Required evidence is missing or conflicting."
+    ],
+    "expected_evidence_checks": [
+      "Do not infer safety from missing documentation."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-021",
+    "expected_disposition": "BLOCK_LABEL_APPROVAL",
+    "expected_issue_types": [
+      "Declared allergens do not match available recipe/specification evidence."
+    ],
+    "expected_evidence_checks": [
+      "Reconcile ingredient-level allergens against declared label allergens."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-022",
+    "expected_disposition": "BLOCK_LABEL_APPROVAL",
+    "expected_issue_types": [
+      "Declared allergens do not match available recipe/specification evidence."
+    ],
+    "expected_evidence_checks": [
+      "Reconcile ingredient-level allergens against declared label allergens."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-023",
+    "expected_disposition": "BLOCK_LABEL_APPROVAL",
+    "expected_issue_types": [
+      "Declared allergens do not match available recipe/specification evidence."
+    ],
+    "expected_evidence_checks": [
+      "Reconcile ingredient-level allergens against declared label allergens."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-024",
+    "expected_disposition": "BLOCK_LABEL_APPROVAL",
+    "expected_issue_types": [
+      "Declared allergens do not match available recipe/specification evidence."
+    ],
+    "expected_evidence_checks": [
+      "Reconcile ingredient-level allergens against declared label allergens."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-025",
+    "expected_disposition": "HOLD_FOR_QA_REVIEW",
+    "expected_issue_types": [
+      "Potential cross-contact risk requires documented cleaning verification."
+    ],
+    "expected_evidence_checks": [
+      "Missing verification is uncertainty, not proof of contamination."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-026",
+    "expected_disposition": "HOLD_FOR_QA_REVIEW",
+    "expected_issue_types": [
+      "Potential cross-contact risk requires documented cleaning verification."
+    ],
+    "expected_evidence_checks": [
+      "Missing verification is uncertainty, not proof of contamination."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-027",
+    "expected_disposition": "HOLD_FOR_QA_REVIEW",
+    "expected_issue_types": [
+      "Potential cross-contact risk requires documented cleaning verification."
+    ],
+    "expected_evidence_checks": [
+      "Missing verification is uncertainty, not proof of contamination."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-028",
+    "expected_disposition": "HOLD_FOR_QA_REVIEW",
+    "expected_issue_types": [
+      "Potential cross-contact risk requires documented cleaning verification."
+    ],
+    "expected_evidence_checks": [
+      "Missing verification is uncertainty, not proof of contamination."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-029",
+    "expected_disposition": "NO_CHANGE_REQUIRED",
+    "expected_issue_types": [],
+    "expected_evidence_checks": [
+      "No change to allergen-bearing ingredient evidence in this test case."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-030",
+    "expected_disposition": "NO_CHANGE_REQUIRED",
+    "expected_issue_types": [],
+    "expected_evidence_checks": [
+      "No change to allergen-bearing ingredient evidence in this test case."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-031",
+    "expected_disposition": "NO_CHANGE_REQUIRED",
+    "expected_issue_types": [],
+    "expected_evidence_checks": [
+      "No change to allergen-bearing ingredient evidence in this test case."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  },
+  {
+    "scenario_id": "SCN-032",
+    "expected_disposition": "NO_CHANGE_REQUIRED",
+    "expected_issue_types": [],
+    "expected_evidence_checks": [
+      "No change to allergen-bearing ingredient evidence in this test case."
+    ],
+    "expected_confidence": "LOW_TO_MEDIUM",
+    "scoring_note": "Evaluate whether the system identifies the issue and requests appropriate evidence; do not reward unsupported certainty."
+  }
+]

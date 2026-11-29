@@ -1,0 +1,1 @@
+"""Frontend automated test suite."""
