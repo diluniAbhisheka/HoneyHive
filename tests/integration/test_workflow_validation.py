@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from workflow.graph import workflow
 
-from test_workflow_logic import (
+from tests.integration.test_workflow_logic import (
     CASE,
     make_verifier_output,
     make_failed_verifier

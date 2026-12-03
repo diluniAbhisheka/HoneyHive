@@ -1,4 +1,4 @@
-"""Convenience launcher for AllerGuard AI."""
+"""Convenience launcher for HoneyHive."""
 
 from project.main import main
 

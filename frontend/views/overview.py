@@ -1,4 +1,4 @@
-"""Overview dashboard page for AllerGuard AI."""
+"""Overview dashboard page for HoneyHive."""
 
 from __future__ import annotations
 
@@ -60,10 +60,11 @@ def _extract_overview_metrics(result: dict | None) -> dict:
 
 def render_overview() -> None:
     """Render the executive Overview dashboard."""
-    st.title("AllerGuard AI Operations Overview")
+    st.title("HoneyHive Operations Overview")
     st.caption(
-        "Multi-agent allergen verification control centre for food manufacturing change management, "
-        "label compliance review, and shared-line cross-contact risk assessment."
+        "Intelligent Food Quality Assurance — Every ingredient matters. Every finding verified. "
+        "Multi-agent allergen verification control centre for change management, label compliance, "
+        "and shared-line cross-contact risk assessment."
     )
 
     render_simulated_banner()

@@ -1,6 +1,8 @@
 
 import json
-from tools.case_evidence import build_evidence
+
+from workflow.graph import workflow
+
 
 case = {
     "case_id": "DEV-001",
@@ -27,21 +29,33 @@ case = {
     }
 }
 
-result = build_evidence(case)
 
-print("\n--- SUPPLIER SPECIFICATIONS ---")
+def main() -> None:
+    print("\nStarting multi-agent workflow...\n")
 
-for spec in result["specifications"]:
-    print("Document:", spec["document_id"])
-    print("Role:", spec["role"])
-    print("Content:", spec["text"])
-    print()
 
-print("--- PRODUCT LABELS ---")
-print(json.dumps(result["labels"], indent=4))
+    result = workflow.invoke(
+        {"case": case},
+        config={"recursion_limit": 25}
+    )
 
-print("\n--- MISSING EVIDENCE ---")
-print(result["missing_evidence"])
 
-print("\n--- REVIEW STATUS ---")
-print(result["review_status"])
+    print("\n--- EXECUTION LOG ---")
+
+    print(json.dumps(
+        result.get("execution_log", []),
+        indent=4
+    ))
+
+
+    print("\n--- FINAL QA REPORT ---")
+
+    print(json.dumps(
+        result["final_report"],
+        indent=4,
+        ensure_ascii=False
+    ))
+
+
+if __name__ == "__main__":
+    main()

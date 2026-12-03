@@ -13,24 +13,24 @@ def _node_colors(status: str, light: bool) -> tuple[str, str]:
     """Return (border_color, fill_color) for a workflow node status."""
     if light:
         mapping = {
-            "SUCCESS": ("#047857", "#DCFCE7"),
-            "COMPLETED": ("#047857", "#DCFCE7"),
+            "SUCCESS": ("#15803D", "#DCFCE7"),
+            "COMPLETED": ("#15803D", "#DCFCE7"),
             "FAILED": ("#B91C1C", "#FEE2E2"),
-            "RECHECK_REQUESTED": ("#92400E", "#FEF3C7"),
-            "INCOMPLETE_VERIFICATION": ("#92400E", "#FEF3C7"),
-            "RUNNING": ("#0369A1", "#E0F2FE"),
+            "RECHECK_REQUESTED": ("#B45309", "#FDE68A"),
+            "INCOMPLETE_VERIFICATION": ("#B45309", "#FEF3C7"),
+            "RUNNING": ("#D97706", "#FEF3C7"),
         }
-        return mapping.get(status, ("#64748B", "#FFFFFF"))
+        return mapping.get(status, ("#D97706", "#FFFFFF"))
 
     mapping = {
-        "SUCCESS": ("#34D399", "#132928"),
-        "COMPLETED": ("#34D399", "#132928"),
-        "FAILED": ("#FCA5A5", "#2B161B"),
-        "RECHECK_REQUESTED": ("#FCD34D", "#2B2314"),
-        "INCOMPLETE_VERIFICATION": ("#FCD34D", "#2B2314"),
-        "RUNNING": ("#38BDF8", "#132338"),
+        "SUCCESS": ("#34D399", "#163024"),
+        "COMPLETED": ("#34D399", "#163024"),
+        "FAILED": ("#F87171", "#3B1A1A"),
+        "RECHECK_REQUESTED": ("#FBBF24", "#3B2E14"),
+        "INCOMPLETE_VERIFICATION": ("#FBBF24", "#3B2E14"),
+        "RUNNING": ("#FBBF24", "#36302A"),
     }
-    return mapping.get(status, ("#64748B", "#131E30"))
+    return mapping.get(status, ("#57534E", "#292524"))
 
 
 def build_langgraph_dot(execution_log: list[dict], report: dict | None) -> str:
@@ -62,12 +62,12 @@ def build_langgraph_dot(execution_log: list[dict], report: dict | None) -> str:
     a3_c, a3_bg = _node_colors(a3_status, light)
     rc_c, rc_bg = _node_colors(rec_status, light)
     fn_c, fn_bg = _node_colors(fin_status, light)
-    qa_c, qa_bg = ("#92400E", "#FEF3C7") if light else ("#FCD34D", "#2B2314")
+    qa_c, qa_bg = ("#B45309", "#FDE68A") if light else ("#FBBF24", "#3B2E14")
 
-    node_font = "#0F172A" if light else "#F1F5F9"
-    edge_color = "#475569" if light else "#94A3B8"
-    edge_font = "#334155" if light else "#E2E8F0"
-    amber_color = "#92400E" if light else "#FCD34D"
+    node_font = "#442A17" if light else "#FAF5E9"
+    edge_color = "#78716C" if light else "#A8A29E"
+    edge_font = "#442A17" if light else "#FAF5E9"
+    amber_color = "#B45309" if light else "#FBBF24"
 
     recheck_edge_color = amber_color if recheck_count > 0 else edge_color
     recheck_font_color = amber_color if recheck_count > 0 else edge_font
@@ -124,9 +124,21 @@ def build_langgraph_dot(execution_log: list[dict], report: dict | None) -> str:
 
 
 def render_workflow_diagram(execution_log: list[dict], report: dict | None) -> None:
-    """Render the interactive LangGraph workflow diagram."""
+    """Render the interactive LangGraph workflow diagram with an accessible legend."""
     dot = build_langgraph_dot(execution_log, report)
     st.graphviz_chart(dot, use_container_width=True)
+    render_html(
+        """
+        <div class="ag-legend" aria-label="Workflow status legend">
+            <span style="font-weight:700; color:var(--ag-text-sec); text-transform:uppercase; font-size:0.7rem; letter-spacing:0.05em;">Legend</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-success-bg); color:var(--ag-success);"></span>Completed</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-warning-bg); color:var(--ag-warning);"></span>Recheck / Mandatory Human QA</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-critical-bg); color:var(--ag-critical);"></span>Failed</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-bg-card); color:var(--ag-border);"></span>Pending / Not Triggered</span>
+            <span class="ag-legend-item" style="color:var(--ag-text-sec);">Solid arrow: primary flow &bull; Dashed arrow: conditional recheck</span>
+        </div>
+        """
+    )
 
 
 def render_agent_card(

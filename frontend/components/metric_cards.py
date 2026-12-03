@@ -14,8 +14,9 @@ def render_metric_card(
     """Render a styled KPI card with semantic border/value accent."""
     color_map = {
         "default": "var(--ag-text)",
-        "teal": "var(--ag-accent)",
-        "blue": "var(--ag-accent-sec)",
+        "teal": "var(--ag-accent-text)",
+        "honey": "var(--ag-accent-text)",
+        "blue": "var(--ag-info)",
         "success": "var(--ag-success)",
         "warning": "var(--ag-warning)",
         "critical": "var(--ag-critical)",

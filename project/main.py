@@ -1,4 +1,4 @@
-"""Official application launcher for AllerGuard AI."""
+"""Official application launcher for HoneyHive."""
 
 from pathlib import Path
 import subprocess

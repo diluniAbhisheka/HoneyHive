@@ -1,1 +1,1 @@
-"""Workspace page views for AllerGuard AI."""
+"""Workspace page views for HoneyHive."""

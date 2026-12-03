@@ -1,4 +1,4 @@
-"""Automated tests for AllerGuard AI Streamlit frontend."""
+"""Automated tests for HoneyHive Streamlit frontend."""
 
 from __future__ import annotations
 
@@ -213,7 +213,7 @@ def test_qa_review_form_validation_in_apptest():
 def test_html_normalization_prevents_markdown_code_blocks():
     sample = """
             <div class="ag-header">
-                <div class="ag-brand">AllerGuard AI</div>
+                <div class="ag-brand">HoneyHive</div>
             </div>
     """
     normalized = normalize_html(sample)
@@ -246,4 +246,4 @@ def test_rendered_html_elements_have_no_raw_markup_leakage():
     assert len(at.html) >= 2
     header_html = at.html[0].value if at.html else ""
     assert "ag-header" in header_html
-    assert "AllerGuard AI" in header_html
+    assert "HoneyHive" in header_html

@@ -1,7 +1,8 @@
-# AllerGuard AI — Frontend Guide & Integration Handoff
+# HoneyHive — Frontend Guide & Integration Handoff
 
-**Project:** Pocket Rockets — Innodata AI Catalyst ’26  
-**Application:** AllerGuard AI (*Intelligent Allergen Verification for Food Manufacturing*)  
+**Application:** HoneyHive (*Intelligent Food Quality Assurance*)  
+**Tagline:** *Every ingredient matters. Every finding verified.*  
+**Domain:** Food Manufacturing Quality Assurance  
 **Frontend Branch:** `Shalitha`  
 **Backend Branch:** `Abhisheka`  
 
@@ -15,10 +16,10 @@ frontend/
 ├── app.py                          # Main Streamlit entry point & session state router
 ├── theme.py                        # Design tokens & CSS injection
 ├── assets/
-│   └── styles.css                  # Dark-navy industrial SaaS theme (Inter font, badges, cards)
+│   └── styles.css                  # HoneyHive warm honey & honeycomb SaaS theme (light/dark)
 ├── components/
 │   ├── __init__.py
-│   ├── header.py                   # Shield logo, branding, case/mode/QA badges, reset action
+│   ├── header.py                   # Three-hexagon HoneyHive logo, branding, badges, reset action
 │   ├── sidebar.py                  # Workspace & System navigation shell
 │   ├── metric_cards.py             # KPI metric card components
 │   ├── status_indicators.py        # Accessible non-color-only badges, simulated & safety banners
@@ -53,12 +54,17 @@ frontend/
 
 ## 2. Design System
 
-- **Theme:** Industrial Intelligence × Modern SaaS × AI Risk Management
-- **Palette:**
-  - Main background: `#0B1120` | Secondary: `#0F172A` | Cards: `#131E30` | Elevated: `#1E293B` | Borders: `#253349`
-  - Primary accent: `#2DD4BF` (Teal) | Secondary accent: `#38BDF8` (Sky Blue)
-  - Success: `#34D399` | Warning: `#FBBF24` | Critical: `#F87171`
-- **Accessibility:** All risk and workflow statuses pair semantic color with explicit text prefixes (`[OK]`, `[ALERT]`, `[HIGH]`, `[WARN]`, `[QA]`, `[MISMATCH]`).
+- **Theme:** HoneyHive Enterprise Food QA — Warm Honey & Honeycomb Design System (native Streamlit Light & Dark mode)
+- **Light-Mode Palette:**
+  - Main background: `#FFFBF5` | Sidebar: `#F5E8CF` | Cards: `#FFFFFF` | Borders: `#E7D4A5`
+  - Primary honey gold: `#F59E0B` | Secondary amber: `#D97706` | Honeycomb accent: `#FDE68A`
+  - Primary text: `#442A17` | Secondary text: `#78716C` | Primary button text: `#422006`
+- **Dark-Mode Palette:**
+  - Main background: `#1C1917` | Sidebar: `#211C17` | Cards: `#292524` | Elevated: `#36302A` | Borders: `#57534E`
+  - Primary accent: `#FBBF24` | Secondary accent: `#F59E0B`
+  - Primary text: `#FAF5E9` | Secondary text: `#D6D3D1`
+- **Semantic Colours:** Red for critical risks, green for success, and amber for warnings with accessible contrast in both light and dark modes.
+- **Accessibility:** All risk and workflow statuses pair semantic color with explicit icon/text indicators.
 - **Safety:** Uploaded document previews are rendered via `st.code` / `html.escape` and never executed as HTML.
 
 ---
@@ -69,7 +75,7 @@ frontend/
 All dependencies are already listed in `requirements.txt` (`streamlit`, `pandas`, `pydantic`, `PyMuPDF`, `langgraph`, `langchain`, `langchain-google-genai`, `python-dotenv`).
 
 ### Launch the Frontend
-From the repository root (`d:\Pocket_Rockets-SLIIT`):
+From the repository root:
 
 ```bash
 streamlit run frontend/app.py
@@ -77,8 +83,12 @@ streamlit run frontend/app.py
 
 ### Run Frontend & Backend Tests
 ```bash
+# Run all offline tests safely (live API tests in tests/live/ are excluded via pytest.ini)
+pytest -v
+
+# Or target individual suites:
 pytest frontend/tests/test_frontend.py -v
-pytest test_workflow_logic.py -v
+pytest tests/integration/test_workflow_logic.py -v
 ```
 
 ---
@@ -100,7 +110,7 @@ pytest test_workflow_logic.py -v
 5. **Evidence Centre:** Extracts all cited `EvidenceReference` items, cross-checks `source_id` against `source_index`, and filters by Agent, Product, Source Type, Validation Status, and keyword.
 6. **Human QA Review:** Mandatory human sign-off form (stored in session state only), mandatory safety notice, and JSON/CSV audit export.
 7. **Benchmarking:** Compares Human Manual Review, Single-Agent AI, and Multi-Agent AI. Defaults to a clean pending empty state until backend benchmark files are available.
-8. **About the System:** Architecture overview, team ownership, and live backend readiness check.
+8. **About the System:** Product overview, core capabilities, responsible AI notice, and contributor attribution.
 
 ---
 

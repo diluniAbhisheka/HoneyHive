@@ -1,1 +1,1 @@
-"""AllerGuard AI Streamlit frontend package."""
+"""HoneyHive Streamlit frontend package."""

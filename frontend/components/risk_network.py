@@ -6,7 +6,7 @@ import html
 import pandas as pd
 import streamlit as st
 
-from frontend.theme import is_light_theme
+from frontend.theme import is_light_theme, render_html
 
 
 def build_exposure_network_dot(
@@ -19,16 +19,16 @@ def build_exposure_network_dot(
     """Build a Graphviz DOT graph showing Ingredient -> Product -> Line -> Exposed Products & Cleaning."""
     light = is_light_theme()
 
-    node_font = "#0F172A" if light else "#F1F5F9"
-    edge_color = "#475569" if light else "#94A3B8"
-    edge_font = "#334155" if light else "#E2E8F0"
+    node_font = "#442A17" if light else "#FAF5E9"
+    edge_color = "#78716C" if light else "#A8A29E"
+    edge_font = "#442A17" if light else "#FAF5E9"
 
-    blue_c, blue_bg = ("#0369A1", "#E0F2FE") if light else ("#38BDF8", "#132338")
-    teal_c, teal_bg = ("#0F766E", "#CCFBF1") if light else ("#2DD4BF", "#112A2E")
-    green_c, green_bg = ("#047857", "#DCFCE7") if light else ("#34D399", "#132928")
-    amber_c, amber_bg = ("#92400E", "#FEF3C7") if light else ("#FCD34D", "#2B2314")
-    red_c, red_bg = ("#B91C1C", "#FEE2E2") if light else ("#FCA5A5", "#2B161B")
-    clean_bg = "#F1F5F9" if light else "#1E293B"
+    blue_c, blue_bg = ("#0369A1", "#E0F2FE") if light else ("#38BDF8", "#1C2A38")
+    honey_c, honey_bg = ("#D97706", "#FEF3C7") if light else ("#FBBF24", "#36302A")
+    green_c, green_bg = ("#15803D", "#DCFCE7") if light else ("#34D399", "#163024")
+    amber_c, amber_bg = ("#B45309", "#FDE68A") if light else ("#FBBF24", "#3B2E14")
+    red_c, red_bg = ("#B91C1C", "#FEE2E2") if light else ("#F87171", "#3B1A1A")
+    clean_bg = "#F5E8CF" if light else "#36302A"
 
     lines_dot = [
         "digraph ProductionExposure {",
@@ -62,13 +62,13 @@ def build_exposure_network_dot(
 
         lines_dot.append(
             f'  "{lid}" [label=<<B>Production Line</B><BR/>{html.escape(str(lid))}: {html.escape(str(lname))}<BR/>New: {html.escape(alg_label)}>, '
-            f'color="{teal_c}", fillcolor="{teal_bg}"];'
+            f'color="{honey_c}", fillcolor="{honey_bg}"];'
         )
 
         for apid in impact.get("affected_product_ids", []):
             apname = product_map.get(apid, {}).get("product_name", apid)
             lines_dot.append(
-                f'  "{apid}" [label=<<B>Affected Product</B><BR/>{html.escape(str(apid))}: {html.escape(str(apname))}>, color="{teal_c}", fillcolor="{green_bg}"];'
+                f'  "{apid}" [label=<<B>Affected Product</B><BR/>{html.escape(str(apid))}: {html.escape(str(apname))}>, color="{green_c}", fillcolor="{green_bg}"];'
             )
             if ing_id:
                 lines_dot.append(f'  "{ing_id}" -> "{apid}" [label=" recipe "];')
@@ -134,6 +134,18 @@ def render_cross_contact_network(
 
     dot = build_exposure_network_dot(case, agent2_result, product_map, line_map, allergen_map)
     st.graphviz_chart(dot, use_container_width=True)
+    render_html(
+        """
+        <div class="ag-legend" aria-label="Cross-contact exposure network legend">
+            <span style="font-weight:700; color:var(--ag-text-sec); text-transform:uppercase; font-size:0.7rem; letter-spacing:0.05em;">Legend</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-info-bg); color:var(--ag-info);"></span>Changed Ingredient</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-success-bg); color:var(--ag-success);"></span>Affected Product / Adequate Control</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-honey-tint); color:var(--ag-accent-text);"></span>Shared Production Line</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-warning-bg); color:var(--ag-warning);"></span>Medium / Unknown Risk</span>
+            <span class="ag-legend-item"><span class="ag-legend-swatch" style="background:var(--ag-critical-bg); color:var(--ag-critical);"></span>High Cross-Contact Risk</span>
+        </div>
+        """
+    )
 
     cleaning_by_line: dict[str, list[str]] = {}
     for c in cleaning:

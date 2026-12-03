@@ -55,7 +55,7 @@ Return structured output.
 results = []
 
 print("=" * 65)
-print("ALLERGUARD AI - GEMINI MODEL AVAILABILITY TEST")
+print("HONEYHIVE - GEMINI MODEL AVAILABILITY TEST")
 print("=" * 65)
 
 

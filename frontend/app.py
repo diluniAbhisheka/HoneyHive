@@ -1,4 +1,4 @@
-"""Main Streamlit entry point for AllerGuard AI."""
+"""Main Streamlit entry point for HoneyHive."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import streamlit as st
 from frontend.components.header import render_header
 from frontend.components.sidebar import render_sidebar
 from frontend.services.backend_adapter import check_backend_readiness
-from frontend.theme import APP_NAME, inject_theme
+from frontend.theme import APP_NAME, APP_SUBTITLE, inject_theme
 from frontend.views.about import render_about
 from frontend.views.agent_analysis import render_agent_analysis
 from frontend.views.benchmarking import render_benchmarking
@@ -26,8 +26,8 @@ from frontend.views.qa_review import render_qa_review
 from frontend.views.risk_assessment import render_risk_assessment
 
 st.set_page_config(
-    page_title=f"{APP_NAME} | Allergen Verification",
-    page_icon=":shield:",
+    page_title=f"{APP_NAME} | {APP_SUBTITLE}",
+    page_icon="⬡",
     layout="wide",
     initial_sidebar_state="expanded",
 )

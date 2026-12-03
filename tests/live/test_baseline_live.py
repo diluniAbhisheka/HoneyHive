@@ -51,6 +51,9 @@ case = {
 }
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
 def main():
 
     print("Starting single-agent baseline...\n")
@@ -77,7 +80,7 @@ def main():
     # SAVE ACTUAL EXECUTION RESULTS
     # --------------------------------
 
-    results_dir = Path("evaluation_results")
+    results_dir = REPO_ROOT / "evaluation_results"
 
     results_dir.mkdir(
         parents=True,

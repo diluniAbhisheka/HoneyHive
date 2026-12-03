@@ -1,26 +1,21 @@
-# AllerGuard AI
+# HoneyHive
 
-**Supplier-to-Label Allergen Change Verification System**  
-Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing
+**Intelligent Food Quality Assurance**  
+*Every ingredient matters. Every finding verified.*
 
-AllerGuard AI is a multi-agent decision-support prototype for biscuit manufacturing quality assurance (QA). It connects supplier specifications, ingredient and recipe records, production-line information, cleaning evidence and draft allergen labels to identify inconsistencies and potential cross-contact risks before human review.
+HoneyHive is a multi-agent decision-support prototype for biscuit manufacturing quality assurance (QA). It connects supplier specifications, ingredient and recipe records, production-line information, cleaning evidence and draft allergen labels to identify inconsistencies and potential cross-contact risks before human review.
 
 > Research prototype using synthetic data. It does not certify regulatory compliance, establish product safety or authorize production release.
 ## 🎬 Project Demonstration
 
-Watch AllerGuard AI in action — from supplier
-specification changes to allergen verification,
-production risk analysis, human QA review and
-benchmarking.
+HoneyHive can be launched locally (`python project/main.py`) in simulated mode to demonstrate the complete workflow — from supplier specification changes to allergen verification, production cross-contact risk analysis, human QA review, and benchmarking.
 
-[![Project Demo](https://img.shields.io/badge/Project_Demo-Watch_Video-0D9488?style=for-the-badge&logo=youtube&logoColor=white)](./project-demo.mp4)
-
-**Format:** MP4 | **File size:** 77.87 MB
+> *The original pre-rebrand demonstration recording is preserved separately in `archive/original_submission/project-demo.mp4` and is excluded from the active product layout.*
 ## Problem and approach
 
 Supplier changes, ingredient substitutions and incomplete declarations can affect several products at once. Reviewing documents separately can obscure downstream recipe and label impacts. Shared equipment introduces further uncertainty about potential cross-contact.
 
-AllerGuard AI separates ingredient analysis, production risk analysis and independent evidence verification. The verifier examines original evidence as well as upstream findings and may request one targeted recheck. Independence here means a separate verification stage, not a different model or independent human expert.
+HoneyHive separates ingredient analysis, production risk analysis and independent evidence verification. The verifier examines original evidence as well as upstream findings and may request one targeted recheck. Independence here means a separate verification stage, not a different model or independent human expert.
 
 ## Features
 
@@ -147,29 +142,39 @@ Use a new run name to preserve original results. Earlier Gemini 2.5 Flash attemp
 
 ## Testing
 
+`pytest.ini` configures default test discovery to run **offline tests only** and explicitly excludes `tests/live/` and `tools/test_gemini.py` so automated regression runs never consume Gemini API credits.
+
 ```powershell
 python -m pip install -r project/requirements-dev.txt
+
+# Run the complete offline regression suite (164 tests)
+python -m pytest -v
+
+# Or run individual offline suites explicitly:
 python -m pytest frontend/tests -v
 python -m unittest evaluation.test_score_benchmark evaluation.test_score_verifier -v
-python -m unittest tools.test_case_evidence tools.test_evidence_validator tools.test_source_index tools.test_structured_evidence tools.test_evidence_upgrade tools.test_review_triggers test_workflow_logic test_workflow_validation test_baseline_pipeline test_agent_inputs test_schema_compatibility test_live_adapter tools.test_uploaded_evidence -v
+python -m unittest tools.test_case_evidence tools.test_evidence_validator tools.test_source_index tools.test_structured_evidence tools.test_evidence_upgrade tools.test_review_triggers tests.integration.test_workflow_logic tests.integration.test_workflow_validation tests.integration.test_baseline_pipeline tests.unit.test_agent_inputs tests.unit.test_schema_compatibility tests.unit.test_live_adapter tools.test_uploaded_evidence -v
 ```
 
-Recorded results across separate suites: 120 backend tests, 32 frontend tests, three original scoring tests and nine supplementary scoring tests (164 distinct tests). The frontend suite also passed in a fresh Windows Python 3.12.10 environment after resolving incompatible binary installations. These are software-behavior tests, not measures of allergen safety or model accuracy. Avoid unrestricted test discovery because some root scripts make live API calls.
+Recorded results across offline suites: 120 backend unit/integration tests, 32 frontend tests, three original scoring tests and nine supplementary scoring tests (164 distinct tests). These are software-behavior tests, not measures of allergen safety or model accuracy. Live Gemini API scripts live under `tests/live/` and must be invoked explicitly (e.g., `python -m tests.live.test_workflow`).
 
 ## Repository structure
 
 ```text
 project/             Application launcher and pinned dependencies
-frontend/            Streamlit dashboard, services and tests
+frontend/            Streamlit dashboard, services and frontend tests
 agents/              Specialized agents and structured schemas
 baseline/            Single-agent comparison pipeline
 workflow/            LangGraph state, nodes and routing
-tools/               Evidence collection, indexing and validation
+tools/               Evidence collection, indexing, validation and tool tests
+tests/               Organized test suites (unit/, integration/, live/)
 data/                Synthetic records, cases and provisional references
 evaluation/          Benchmark runner, scoring and validation
 evaluation_results/  Saved execution and test evidence
 test_fixtures/       Offline test fixtures
-docs/                Proposal and technical documentation
+docs/                Technical documentation and archived proposal
+archive/             Preserved original submission artifacts (outside active app)
+pytest.ini           Offline-safe pytest discovery configuration
 main.py              Alternative application launcher
 requirements.txt     Convenience copy of application dependencies
 ```
@@ -188,10 +193,10 @@ Keep the supporting directories alongside `project/`; the launcher depends on th
 
 ## Documentation and acknowledgments
 
-- [Original proposal](docs/Proposal.docx)
+- [Original project proposal (historical archive)](docs/Proposal.docx)
 - [Workflow documentation](docs/Workflow.md)
 - [Technical details and AI-use disclosure](docs/PROJECT_DETAILS.md)
 - [Dataset documentation](data/README.md)
 - [Held-out review notes](data/cases/HELD_OUT_REVIEW.md)
 
-Developed by Pocket Rockets – SLIIT for Innodata AI Catalyst ’26. Google Gemini is used for runtime AI analysis. ChatGPT assisted development, synthetic test material, evaluation tooling and documentation. The team must verify the complete AI-tool disclosure in `docs/PROJECT_DETAILS.md` before submission, including any additional coding assistants used by members.
+Originally developed by SLIIT contributors (D. A. Abeynayake, R. M. T. S. Rathnayake, R. M. H. T. Rathnayake, and M. M. G. A. S. Karunarathna). Google Gemini is used for runtime AI analysis. ChatGPT, Google Antigravity, and Claude assisted with development, synthetic test material, evaluation tooling, and documentation. See `docs/PROJECT_DETAILS.md` for the complete AI-tool and third-party component disclosure.

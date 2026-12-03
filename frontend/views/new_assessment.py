@@ -1,4 +1,4 @@
-"""5-step New Assessment Wizard for AllerGuard AI."""
+"""5-step New Assessment Wizard for HoneyHive."""
 
 from __future__ import annotations
 

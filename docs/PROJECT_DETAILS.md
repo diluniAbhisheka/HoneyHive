@@ -1,10 +1,10 @@
-# AllerGuard AI — Project Details
+# HoneyHive — Project Details
 
-**Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing**
+**Intelligent Food Quality Assurance | Supplier-to-Label Allergen Change Verification**
 
 ## 1. Project objectives
 
-AllerGuard AI is a supplier-to-label allergen change verification prototype for biscuit manufacturing. It supports quality assurance (QA) personnel when supplier specifications, ingredient substitutions, recipes or production conditions change. Its objectives are to identify affected products, detect inconsistencies in draft allergen declarations, surface potential cross-contact risks, and provide traceable findings for human review. It is not a regulatory certification or production-release system.
+HoneyHive is a supplier-to-label allergen change verification prototype for biscuit manufacturing. It supports quality assurance (QA) personnel when supplier specifications, ingredient substitutions, recipes or production conditions change. Its objectives are to identify affected products, detect inconsistencies in draft allergen declarations, surface potential cross-contact risks, and provide traceable findings for human review. It is not a regulatory certification or production-release system.
 
 The original proposal hypothesized that specialized agents and independent verification could improve reliability relative to a single-agent approach. The implemented prototype tests this hypothesis rather than assuming superiority.
 
@@ -144,7 +144,7 @@ Install using `python -m pip install -r project/requirements.txt`; use `project/
 | Streamlit | 1.67.0 | User interface |
 | pytest | 9.2.0 | Development testing |
 
-Python standard-library modules, Git/GitHub and transitive dependencies are also used. The installed dependency snapshot is in `evaluation_results/tested_environment.txt`. Third-party components remain subject to their respective licenses and service terms. Before submission, the team must verify applicable license notices and distribution permissions, including PyMuPDF's licensing requirements; this document does not certify license compliance.
+Python standard-library modules, Git/GitHub and transitive dependencies are also used. The installed dependency snapshot is in `evaluation_results/tested_environment.txt`. Third-party components remain subject to their respective licenses and service terms. Before distribution or deployment, maintainers must verify applicable license notices and distribution permissions, including PyMuPDF's licensing requirements; this document does not certify license compliance.
 
 ### 7.2 AI models, services and development tools
 
@@ -154,11 +154,11 @@ Python standard-library modules, Git/GitHub and transitive dependencies are also
 | `gemini-3.5-flash-lite` | Completed reserved benchmark and configured default |
 | `gemini-2.5-flash` | Earlier live demonstrations, baseline and recheck experiments; interrupted reserved run |
 | `gemini-2.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-3.5-flash`, `gemini-3.6-flash` | Availability probes; not the completed reserved benchmark model |
-| OpenAI ChatGPT | AI-assisted design, implementation/code generation, debugging, synthetic evidence and provisional reference-answer preparation, evaluation scripts, documentation and submission preparation |
-| Google Antigravity | AI-assisted software development and implementation support using Gemini 4 Neon (Low), as reported by the team; official model spelling to be confirmed. |
+| OpenAI ChatGPT | AI-assisted design, implementation/code generation, debugging, synthetic evidence and provisional reference-answer preparation, evaluation scripts, and technical documentation |
+| Google Antigravity | AI-assisted software development and implementation support using Gemini 4 Neon (Low), as reported by the contributors; official model spelling to be confirmed. |
 | Anthropic Claude | AI-assisted project development; exact model version not recorded. |
 
-Google Gemini API is the runtime inference service. ChatGPT, Google Antigravity and Claude were used for development assistance. The list reflects the tools disclosed by the team; any additional tools used before submission must also be declared. AI-assisted draft reference answers are not independently reviewed gold labels. The team is responsible for reviewing generated code, documentation, outputs, licensing and originality. Do not submit confidential organizer or supplier records to external AI services without authorization. Credentials must not be committed.
+Google Gemini API is the runtime inference service. ChatGPT, Google Antigravity and Claude were used for development assistance. The list reflects the tools disclosed by the contributors; any additional tools used in future iterations should also be declared. AI-assisted draft reference answers are not independently reviewed gold labels. Contributors and maintainers are responsible for reviewing generated code, documentation, outputs, licensing and originality. Do not submit confidential organizational or supplier records to external AI services without authorization. Credentials must not be committed.
 
 ## 8. Limitations and next steps
 

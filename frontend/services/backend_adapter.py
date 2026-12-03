@@ -1,4 +1,4 @@
-"""Backend adapter and document validation utilities for AllerGuard AI."""
+"""Backend adapter and document validation utilities for HoneyHive."""
 
 from __future__ import annotations
 

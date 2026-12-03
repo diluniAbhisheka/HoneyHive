@@ -1,4 +1,4 @@
-"""About the System page for AllerGuard AI."""
+"""About the System page for HoneyHive."""
 
 from __future__ import annotations
 
@@ -6,28 +6,35 @@ import html
 import streamlit as st
 
 from frontend.components.status_indicators import render_safety_notice
-from frontend.theme import APP_NAME, EVENT_NAME, TEAM_NAME, render_html
+from frontend.theme import (
+    APP_DOMAIN,
+    APP_NAME,
+    APP_SUBTITLE,
+    APP_TAGLINE,
+    honeyhive_logo_svg,
+    render_html,
+)
 
 _CAPABILITIES = [
     (
         "Ingredient Intelligence",
         "Extracts confirmed and precautionary allergens from supplier specifications, recipes, and proposed substitutions.",
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/></svg>',
     ),
     (
         "Production Risk",
         "Evaluates shared production lines, potential cross-contact exposure pathways, and cleaning verification adequacy.",
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     ),
     (
         "Independent Verification",
         "Audits upstream findings against original source records, checks draft labels for discrepancies, and requests targeted rechecks.",
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
     ),
     (
         "Human QA Review",
         "Presents traceable evidence and unresolved gaps in a structured sign-off workspace with exportable audit records.",
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ag-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
     ),
 ]
 
@@ -41,23 +48,32 @@ _WORKFLOW_STAGES = [
 
 
 def render_about() -> None:
-    """Render the executive product overview for AllerGuard AI."""
+    """Render the executive product overview for HoneyHive."""
     # 1. Product introduction
     render_html(
         f"""
-        <div class="ag-card" style="padding:1.5rem 1.75rem; margin-bottom:1.25rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.55rem;">
-                <div style="font-size:1.45rem; font-weight:700; color:var(--ag-text); letter-spacing:-0.015em;">
-                    {html.escape(APP_NAME)}
+        <div class="ag-card-hero">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.65rem;">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    {honeyhive_logo_svg(44)}
+                    <div>
+                        <div style="font-size:1.5rem; font-weight:700; color:var(--ag-text); letter-spacing:-0.015em; line-height:1.15;">
+                            {html.escape(APP_NAME)}
+                        </div>
+                        <div style="font-size:0.92rem; font-weight:600; color:var(--ag-accent-text); margin-top:0.15rem;">
+                            {html.escape(APP_SUBTITLE)}
+                        </div>
+                    </div>
                 </div>
                 <span class="ag-badge ag-badge-teal">Research Prototype</span>
             </div>
-            <div style="font-size:0.98rem; font-weight:500; color:var(--ag-accent); margin-bottom:0.75rem;">
-                Intelligent allergen verification for food manufacturing
+            <div style="font-size:0.9rem; font-weight:600; color:var(--ag-text); margin-bottom:0.45rem;">
+                {html.escape(APP_TAGLINE)}
             </div>
-            <div style="font-size:0.9rem; line-height:1.6; color:var(--ag-text-sec); max-width:78ch;">
-                AllerGuard AI supports quality assurance teams by verifying allergen profiles, shared-line
-                cross-contact exposure, and draft product labels whenever ingredients, suppliers, or recipes change.
+            <div style="font-size:0.89rem; line-height:1.6; color:var(--ag-text-sec); max-width:78ch;">
+                HoneyHive coordinates three specialized AI agents to help food manufacturing quality assurance
+                teams verify allergen profiles, shared-line cross-contact exposure, and draft product labels
+                whenever ingredients, suppliers, or recipes change.
             </div>
         </div>
         """
@@ -75,7 +91,7 @@ def render_about() -> None:
                 f"""
                 <div class="ag-card" style="padding:1.15rem 1.25rem; min-height:126px; display:flex; flex-direction:column; justify-content:flex-start; gap:0.5rem;">
                     <div style="display:flex; align-items:center; gap:0.6rem;">
-                        <div style="width:34px; height:34px; border-radius:8px; background:color-mix(in srgb, var(--ag-accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--ag-accent) 32%, transparent); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <div style="width:36px; height:36px; border-radius:8px; background:var(--ag-honey-tint); border:1px solid var(--ag-honey-border); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                             {icon_svg}
                         </div>
                         <div style="font-size:0.96rem; font-weight:600; color:var(--ag-text);">
@@ -95,8 +111,8 @@ def render_about() -> None:
     for idx, (num, label) in enumerate(_WORKFLOW_STAGES):
         stage_blocks.append(
             f"""
-            <div style="flex:1 1 150px; background:var(--ag-bg-card); border:1px solid var(--ag-border); border-top:3px solid var(--ag-accent); border-radius:10px; padding:0.85rem 0.95rem;">
-                <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; color:var(--ag-accent); margin-bottom:0.25rem;">
+            <div style="flex:1 1 150px; background:var(--ag-bg-card); border:1px solid var(--ag-border); border-top:3px solid var(--ag-accent); border-radius:10px; padding:0.85rem 0.95rem; box-shadow:var(--ag-shadow);">
+                <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; color:var(--ag-accent-text); margin-bottom:0.25rem;">
                     STEP {num}
                 </div>
                 <div style="font-size:0.86rem; font-weight:600; color:var(--ag-text); line-height:1.3;">
@@ -107,7 +123,7 @@ def render_about() -> None:
         )
         if idx < len(_WORKFLOW_STAGES) - 1:
             stage_blocks.append(
-                '<div style="display:flex; align-items:center; justify-content:center; color:var(--ag-text-muted); font-size:1rem; font-weight:600; padding:0 0.1rem;" aria-hidden="true">&rarr;</div>'
+                '<div style="display:flex; align-items:center; justify-content:center; color:var(--ag-text-sec); font-size:1rem; font-weight:600; padding:0 0.1rem;" aria-hidden="true">&rarr;</div>'
             )
 
     render_html(
@@ -138,10 +154,10 @@ def render_about() -> None:
         f"""
         <div style="border-top:1px solid var(--ag-border); padding-top:1rem; margin-top:0.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
             <div style="font-size:0.84rem; font-weight:600; color:var(--ag-text);">
-                Developed by {html.escape(TEAM_NAME)}
+                Originally developed by SLIIT contributors
             </div>
-            <div style="font-size:0.82rem; color:var(--ag-text-muted);">
-                SLIIT &nbsp;|&nbsp; {html.escape(EVENT_NAME)}
+            <div style="font-size:0.82rem; color:var(--ag-text-sec);">
+                {html.escape(APP_NAME)} &nbsp;|&nbsp; {html.escape(APP_DOMAIN)}
             </div>
         </div>
         """

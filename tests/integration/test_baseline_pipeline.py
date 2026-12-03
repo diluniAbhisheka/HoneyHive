@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from baseline.pipeline import run_baseline_pipeline
 
-from test_workflow_validation import (
+from tests.integration.test_workflow_validation import (
     MOCK_EVIDENCE,
     make_agent1_output,
     make_agent2_output,

@@ -1,7 +1,10 @@
 
 import json
 
-from workflow.graph import workflow
+from tools.case_evidence import build_evidence
+from agents.ingredient_recipe_agent import (
+    run_ingredient_recipe_agent
+)
 
 
 case = {
@@ -30,27 +33,24 @@ case = {
 }
 
 
-print("\nStarting multi-agent workflow...\n")
+def main() -> None:
+    print("\nCollecting evidence...")
+
+    evidence = build_evidence(case)
+
+    print("Evidence collected.")
+    print("\nRunning Agent 1...")
+
+    result = run_ingredient_recipe_agent(evidence)
+
+    print("\n--- AGENT 1 OUTPUT ---")
+
+    print(json.dumps(
+        result,
+        indent=4,
+        ensure_ascii=False
+    ))
 
 
-result = workflow.invoke(
-    {"case": case},
-    config={"recursion_limit": 25}
-)
-
-
-print("\n--- EXECUTION LOG ---")
-
-print(json.dumps(
-    result.get("execution_log", []),
-    indent=4
-))
-
-
-print("\n--- FINAL QA REPORT ---")
-
-print(json.dumps(
-    result["final_report"],
-    indent=4,
-    ensure_ascii=False
-))
+if __name__ == "__main__":
+    main()

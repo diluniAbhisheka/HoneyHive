@@ -5,12 +5,13 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from frontend.components.metric_cards import render_metric_row  
+from frontend.components.metric_cards import render_metric_row
 from frontend.components.status_indicators import render_empty_state
 from frontend.services.benchmark_loader import (
     get_simulated_benchmark_preview,
     load_benchmark_results,
 )
+from frontend.theme import get_palette, is_light_theme
 
 METRIC_COLUMNS = [
     ("allergen_accuracy", "Initial profile accuracy"),
@@ -31,9 +32,23 @@ METRIC_COLUMNS = [
 def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_preview: bool) -> None:
     if is_preview:
         st.warning(
-            "SIMULATED LAYOUT PREVIEW ONLY â€” Placeholder values are shown solely to verify "
+            "SIMULATED LAYOUT PREVIEW ONLY — Placeholder values are shown solely to verify "
             "dashboard layout and chart rendering. Actual evaluation metrics are pending."
         )
+
+    palette = get_palette()
+    light = is_light_theme()
+    chart_text = palette["text_primary"]
+    chart_grid = palette["border"]
+    chart_series = ["#D97706", "#442A17", "#0369A1"] if light else ["#FBBF24", "#A8A29E", "#38BDF8"]
+    axis_cfg = {
+        "labelColor": chart_text,
+        "titleColor": chart_text,
+        "gridColor": chart_grid,
+        "domainColor": chart_grid,
+        "tickColor": chart_grid,
+    }
+    legend_cfg = {"labelColor": chart_text, "titleColor": chart_text}
 
     render_metric_row(
         [
@@ -82,6 +97,7 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
     st.vega_lite_chart(
         melted,
         {
+            "config": {"axis": axis_cfg, "legend": legend_cfg, "view": {"stroke": "transparent"}},
             "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
             "encoding": {
                 "x": {"field": "Metric", "type": "nominal", "axis": {"labelAngle": -20}},
@@ -90,8 +106,9 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
                 "color": {
                     "field": "system",
                     "type": "nominal",
+                    "scale": {"range": chart_series},
                 },
-                "tooltip": ["system", "Metric", "Score"],       
+                "tooltip": ["system", "Metric", "Score"],
             },
             "background": "transparent",
             "height": 280,
@@ -101,15 +118,22 @@ def _render_benchmark_layout(metrics_rows: list[dict], metadata: dict, is_previe
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("### Execution Time Comparison (s)")        
+        st.markdown("### Execution Time Comparison (s)")
         st.vega_lite_chart(
             df,
             {
+                "config": {"axis": axis_cfg, "legend": legend_cfg, "view": {"stroke": "transparent"}},
                 "mark": {"type": "bar", "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4},
                 "encoding": {
                     "x": {"field": "system", "type": "nominal"},
                     "y": {"field": "avg_execution_seconds", "type": "quantitative"},
-                    
+                    "color": {
+                        "field": "system",
+                        "type": "nominal",
+                        "scale": {"range": chart_series},
+                        "legend": None,
+                    },
+                    "tooltip": ["system", "avg_execution_seconds"],
                 },
                 "background": "transparent",
                 "height": 220,

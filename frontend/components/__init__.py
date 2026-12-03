@@ -1,1 +1,1 @@
-"""Reusable UI components for AllerGuard AI."""
+"""Reusable UI components for HoneyHive."""

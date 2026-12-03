@@ -30,6 +30,7 @@ def _build_export_record(report: dict, qa_state: dict) -> dict:
         or {}
     )
     return {
+        "application": "HoneyHive",
         "case_id": report.get("case_id", "UNASSIGNED"),
         "trigger_type": report.get("trigger_type", "unknown"),
         "workflow_status": report.get("workflow_status"),
@@ -283,7 +284,7 @@ def render_qa_review() -> None:
             st.download_button(
                 "Export JSON",
                 data=json.dumps(export_obj, indent=2),
-                file_name=f"{export_obj['case_id']}_qa_review.json",
+                file_name=f"honeyhive_{export_obj['case_id']}_qa_review.json",
                 mime="application/json",
                 use_container_width=True,
             )
@@ -291,7 +292,7 @@ def render_qa_review() -> None:
             st.download_button(
                 "Export CSV",
                 data=_record_to_csv(export_obj),
-                file_name=f"{export_obj['case_id']}_qa_review.csv",
+                file_name=f"honeyhive_{export_obj['case_id']}_qa_review.csv",
                 mime="text/csv",
                 use_container_width=True,
             )

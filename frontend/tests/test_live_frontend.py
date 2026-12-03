@@ -1,5 +1,5 @@
 
-"""Mocked live execution tests for the AllerGuard AI frontend."""
+"""Mocked live execution tests for the HoneyHive frontend."""
 
 from copy import deepcopy
 from pathlib import Path

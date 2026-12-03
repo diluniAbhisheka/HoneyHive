@@ -1,10 +1,10 @@
-# AllerGuard AI — Workflow and Implementation
+# HoneyHive — Workflow and Implementation
 
-**Pocket Rockets – SLIIT | Innodata AI Catalyst ’26 | Manufacturing**
+**Intelligent Food Quality Assurance | Supplier-to-Label Allergen Change Verification**
 
 ## 1. Purpose and boundaries
 
-AllerGuard AI is a decision-support prototype for supplier-to-label allergen change verification in biscuit manufacturing. It connects supplier specifications, recipes, draft labels, shared production lines and cleaning records to identify discrepancies and potential cross-contact risks. It does not certify regulatory compliance, confirm absence of contamination or authorize production release.
+HoneyHive is a decision-support prototype for supplier-to-label allergen change verification in biscuit manufacturing. It connects supplier specifications, recipes, draft labels, shared production lines and cleaning records to identify discrepancies and potential cross-contact risks. It does not certify regulatory compliance, confirm absence of contamination or authorize production release.
 
 ## 2. End-to-end process
 

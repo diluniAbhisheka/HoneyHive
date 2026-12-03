@@ -4,16 +4,12 @@ import html
 import streamlit as st
 
 from frontend.components.status_indicators import status_badge_html
-from frontend.theme import APP_NAME, APP_TAGLINE, EVENT_NAME, TEAM_NAME, render_html
-
-_SHIELD_SVG = (
-    '<svg width="32" height="32" viewBox="0 0 36 36" fill="none" '
-    'xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">'
-    '<path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" '
-    'fill="var(--ag-bg-secondary)" stroke="var(--ag-accent)" stroke-width="2"/>'
-    '<path d="M12.5 18.2L16.2 21.9L23.8 14.3" stroke="var(--ag-accent)" stroke-width="2.4" '
-    'stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
+from frontend.theme import (
+    APP_NAME,
+    APP_SUBTITLE,
+    APP_TAGLINE,
+    honeyhive_logo_svg,
+    render_html,
 )
 
 
@@ -91,11 +87,11 @@ def render_header(on_reset_callback) -> None:
             f"""
             <div class="ag-header">
                 <div class="ag-brand">
-                    {_SHIELD_SVG}
+                    {honeyhive_logo_svg(36)}
                     <div>
                         <div class="ag-brand-title">
                             <span>{html.escape(APP_NAME)}</span>
-                            <span class="ag-brand-team">{html.escape(TEAM_NAME)} &bull; {html.escape(EVENT_NAME)}</span>
+                            <span class="ag-brand-team">{html.escape(APP_SUBTITLE)}</span>
                         </div>
                         <div class="ag-brand-sub">{html.escape(APP_TAGLINE)}</div>
                     </div>
